@@ -11,7 +11,6 @@ interface ContinueCardProps {
 }
 
 /**
- * Lands at: src/components/ContinueCard.tsx  (Dashboard, after the PlanWizard mount)
  *
  * The last five problems you had open, one click from being open again.
  *

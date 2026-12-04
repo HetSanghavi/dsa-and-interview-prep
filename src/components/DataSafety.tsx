@@ -17,16 +17,14 @@ import {
 } from '../utils/snapshots';
 
 /**
- * The SettingsPanel's "your data can always come back" section (features 35–36):
+ * The SettingsPanel's "your data can always come back" section:
  * the daily-snapshot restore list and the profile switcher, both riding the
  * same utils/snapshots store and the same restoreEntries() path every other
  * restore in the app uses - one replace-all semantic, one rollback guarantee.
  *
- * Every restore confirm embeds compareBackups()'s counts line (feature 39), so
+ * Every restore confirm embeds compareBackups()'s counts line, so
  * "which of these is the good one?" is answered inside the dialog instead of
  * after the reload.
- *
- * Lands at: src/components/DataSafety.tsx
  */
 
 const sectionLabel: React.CSSProperties = {
@@ -99,7 +97,7 @@ export const DataSafety: React.FC = () => {
       setNote('That snapshot could not be read - the browser may have evicted it. The other rows may still work.');
       return;
     }
-    // The diff guard (feature 39): counts + OLDER/NEWER verdict inside the
+    // The diff guard: counts + OLDER/NEWER verdict inside the
     // confirm, because a snapshot restore is exactly a restore of old data.
     if (
       !window.confirm(
@@ -198,7 +196,7 @@ export const DataSafety: React.FC = () => {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem', borderTop: '1px solid hsl(var(--border-color))', paddingTop: '0.6rem' }}>
-      {/* ---- Snapshots (feature 35) ---- */}
+      {/* ---- Snapshots ---- */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
         <span style={sectionLabel}>
           <Archive size={12} aria-hidden="true" /> Restore a snapshot
@@ -228,7 +226,7 @@ export const DataSafety: React.FC = () => {
         )}
       </div>
 
-      {/* ---- Profiles (feature 36) ---- */}
+      {/* ---- Profiles ---- */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
         <span style={sectionLabel}>
           <Users size={12} aria-hidden="true" /> Profiles

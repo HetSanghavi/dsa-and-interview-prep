@@ -5,7 +5,6 @@ import { readJson, writeJson } from '../utils/persistence';
 /**
  * Per-chapter system-design board - box, arrow, label. Not pixels.
  *
- * Lands at: src/components/SystemDesignBoard.tsx
  * Storage: 'hld-board-<sectionKey>' (a small Shape[] JSON array, not an image) -
  * registered in utils/backup.ts APP_KEY.
  *

@@ -15,8 +15,6 @@ import { maybeSnapshotNote } from './NoteHistory';
  * Scattered like that they are write-only memory. This card walks localStorage,
  * groups all three by question, and makes them searchable AND editable in place -
  * the edit writes straight back to the same key the problem page reads.
- *
- * Lands at: src/components/NotesHub.tsx  (mounted in the Stats grid)
  */
 
 interface NotesHubProps {

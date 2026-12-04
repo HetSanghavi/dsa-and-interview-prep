@@ -4,7 +4,6 @@ import { Boxes, SkipBack, SkipForward } from 'lucide-react';
 /**
  * Python memory diagrams - names, arrows, objects, stepped one statement at a time.
  *
- * Lands at: src/components/PyMemoryDiagram.tsx
  *
  * Half of every "why did my list change?!" bug is the same misconception: that a
  * Python variable IS a box holding a value. It is a name tag on an object. Four

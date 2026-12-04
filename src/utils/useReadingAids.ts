@@ -1,15 +1,13 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 
 /**
- * Reading aids for long theory pages (feature 49): how far the reader is through
+ * Reading aids for long theory pages: how far the reader is through
  * a content container, and whether they are deep enough to have earned a
  * back-to-top button. Rendered by components/ReadingAids.tsx; used in CoreHub
  * chapters and DSAHub's theory view.
  *
  * Window-based on purpose: the app scrolls the page itself (.main-content is in
  * normal flow, no inner overflow pane), so document scroll IS content scroll.
- *
- * Lands at: src/utils/useReadingAids.ts
  */
 export interface ReadingAids {
   /** Attach to the block whose read-through the progress bar reports. */

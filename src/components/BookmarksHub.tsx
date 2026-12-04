@@ -17,8 +17,6 @@ import { STORAGE_KEYS, readStringArray, readText } from '../utils/persistence';
  * only solvedDsaIds from App, and the bookmark keys are written by App's effects
  * before this card can possibly re-render (the Stats tab re-activates via the
  * `refresh` counter, same convention as RecordsCard/FriendCompare).
- *
- * Lands at: src/components/BookmarksHub.tsx  (mounted in the Stats grid)
  */
 
 interface BookmarksHubProps {

@@ -1,5 +1,5 @@
 /**
- * Density preference (feature 38) - the fifth comfort setting, kept in its own
+ * Density preference - the fifth comfort setting, kept in its own
  * module rather than grown onto utils/uiPrefs so this wave's file ownership
  * stays clean; the mechanism is a deliberate carbon copy of uiPrefs:
  *
@@ -13,8 +13,6 @@
  *
  * The CSS side (the exact selectors compact tightens) lives at the end of
  * index.css under the `[data-density="compact"]` block.
- *
- * Lands at: src/utils/density.ts
  */
 import { readText, writeText, removeStoredValue } from './persistence';
 

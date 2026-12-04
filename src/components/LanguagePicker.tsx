@@ -6,7 +6,6 @@ import { RunnableCode, type RunnableLanguage } from './RunnableCode';
  * "View in another language" - a language switch for an approach's code block,
  * where two of the four languages actually run.
  *
- * Lands at: src/components/LanguagePicker.tsx
  *
  * Python runs on Pyodide (utils/pythonRunner.ts) and Java on CheerpJ, a real
  * WebAssembly JVM, with OpenJDK's javac running inside it (utils/javaRunner.ts).

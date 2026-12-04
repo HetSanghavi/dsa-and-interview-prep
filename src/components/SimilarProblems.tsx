@@ -12,7 +12,6 @@ import { ResourceLinks } from './ResourceLinks';
  * ties - encoded as shared*2 + sameTopic so every 2-shared candidate outranks every
  * 1-shared one regardless of topic. Sheet order (a stable sort) settles what remains.
  *
- * Lands at: src/components/SimilarProblems.tsx  (mounted in ProblemViewer after the
  * edge-cases panel; ResourceLinks rides in the same card)
  */
 

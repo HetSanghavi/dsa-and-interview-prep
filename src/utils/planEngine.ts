@@ -2,7 +2,6 @@
  * Study plan engine - turns "interview on X, H hours a week, this focus mix"
  * into weekly targets, then measures the current week against them.
  *
- * Lands at: src/utils/planEngine.ts
  *
  * Two keys, split on purpose:
  *   'plan-config' - what the learner ASKED for (date/weeks, hours, mix). Small,

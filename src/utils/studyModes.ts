@@ -1,5 +1,5 @@
 /**
- * Study-mode settings (learning-science track) - warm-up gate + blind mode.
+ * Study-mode settings - warm-up gate + blind mode.
  *
  * Two opt-in behaviours the SettingsPanel registers:
  *
@@ -15,8 +15,6 @@
  * Both keys ride in backups via the APP_KEY regex (see utils/backup.ts wiring).
  * Absence IS the default (same stance as uiPrefs): the off state deletes its key,
  * so fresh devices and old backups agree without a migration.
- *
- * Lands at: src/utils/studyModes.ts
  */
 import { readText, writeText, removeStoredValue } from './persistence';
 

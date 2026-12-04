@@ -4,7 +4,6 @@ import { Sigma } from 'lucide-react';
 /**
  * Recurrence checker - the master theorem, shown working instead of recited.
  *
- * Lands at: src/components/RecurrenceChecker.tsx (mounted on the Stats tab,
  * directly under the Big-O growth explorer).
  *
  * Learners memorise "three cases" and still cannot say WHY merge sort is n log n

@@ -5,7 +5,7 @@ import type { Question } from '../data/dsaQuestions';
 import { readJson, readText, writeJson } from '../utils/persistence';
 
 /**
- * Error journal (learning-science track, feature 42) + the pre-mortem echo (43).
+ * Error journal + the pre-mortem echo.
  *
  * Every failed graded run is a data point most tools throw away the moment the
  * red banner scrolls off. This card keeps them: which question, which assertion

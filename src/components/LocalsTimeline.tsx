@@ -6,7 +6,6 @@ import { PythonHighlighter } from './PythonHighlighter';
 /**
  * Step through YOUR code - the guided player's scrubber, pointed at the learner's own run.
  *
- * Lands at: src/components/LocalsTimeline.tsx
  *
  * The guided dry-run player replays a hand-authored trace of the OPTIMAL solution.
  * That teaches the algorithm, but never answers "why did MY version put 3 in `left`?"

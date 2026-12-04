@@ -999,7 +999,7 @@ export const PythonPlayground: React.FC<PythonPlaygroundProps> = ({
 
             {allMineHold && gauntlet === null && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                {/* [learnsci] Named on purpose - see CalibrationPrompt.tsx for the other
+                {/* Named on purpose - see CalibrationPrompt.tsx for the other
                     half. Passing your own asserts FEELS like a finished problem the same
                     way a streak count feels like progress; neither checks whether the
                     thing underneath is actually solid. This does. */}

@@ -3,7 +3,7 @@ import { Printer } from 'lucide-react';
 import type { CoreSubject } from '../data/coreSubjects';
 
 /**
- * Print for Core CS (feature 50), part two: the flashcard deck on paper.
+ * Print for Core CS, part two: the flashcard deck on paper.
  *
  * The existing PrintButton prints the page you are looking at. This pair prints
  * something the screen never shows: the subject's whole deck as a front/back
@@ -14,8 +14,6 @@ import type { CoreSubject } from '../data/coreSubjects';
  * the FlashcardSheet (mounted always, display:none on screen). A DOM attribute
  * rather than React state because the swap must exist purely in the print
  * stylesheet - no re-render between "user clicked" and "browser snapshots".
- *
- * Lands at: src/components/PrintCards.tsx
  */
 
 export const PrintFlashcardsButton: React.FC = () => {

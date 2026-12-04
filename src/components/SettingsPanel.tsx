@@ -18,15 +18,13 @@ import {
 import { readBlindMode, readWarmupEnabled, setBlindMode, setWarmupEnabled } from '../utils/studyModes';
 
 /**
- * Display settings (features 45–48) - a gear in the Sidebar footer opening a small
+ * Display settings - a gear in the Sidebar footer opening a small
  * popover: text size, font, high contrast, reduce motion. Every change applies
  * instantly (utils/uiPrefs stamps <html>) and persists; main.tsx re-stamps the
  * saved choices before first paint, the same boot path the theme uses.
  *
  * Popover, not page: these are set once and left alone, so they must not cost a
  * whole screen - the same reasoning as the ThemeToggle living down here.
- *
- * Lands at: src/components/SettingsPanel.tsx
  */
 
 /** Shared look for segmented-choice buttons. Selection is carried by aria-pressed
@@ -66,10 +64,10 @@ export const SettingsPanel: React.FC = () => {
   const [font, setFont] = useState<UiFont>(readUiFont);
   const [highContrast, setHighContrast] = useState(() => readUiContrast() === 'high');
   const [motionOff, setMotionOff] = useState(() => readUiMotion() === 'off');
-  // [platform-safety] Compact density (feature 38) mirrors 'ui-density' the
+  // Compact density mirrors 'ui-density' the
   // same way; utils/density owns the truth and the <html> stamp.
   const [compact, setCompact] = useState(() => readDensity() === 'compact');
-  // [learnsci] Study modes - warm-up gate + blind mode. utils/studyModes owns the
+  // Study modes - warm-up gate + blind mode. utils/studyModes owns the
   // truth; these mirrors only drive re-renders (same stance as uiPrefs above).
   const [warmupOn, setWarmupOn] = useState(readWarmupEnabled);
   const [blindOn, setBlindOn] = useState(readBlindMode);
@@ -82,7 +80,7 @@ export const SettingsPanel: React.FC = () => {
     if (open) panelRef.current?.focus();
   }, [open]);
 
-  // [discover] The ⌘K palette's "Open display settings" action - the panel is
+  // The ⌘K palette's "Open display settings" action - the panel is
   // easy to miss down in the footer, and the palette is exactly how buried
   // things get found. Event, not lifted state: App shouldn't own this popover.
   useEffect(() => {
@@ -262,7 +260,7 @@ export const SettingsPanel: React.FC = () => {
             </span>
           </div>
 
-          {/* [platform-safety] Daily snapshots + profiles (features 35–36):
+          {/* Daily snapshots + profiles:
               the restore side of the safety net lives here because "settings"
               is where people look for it after something went wrong. */}
           <DataSafety />
@@ -302,7 +300,7 @@ export const SettingsPanel: React.FC = () => {
             className="btn btn-secondary"
             style={{ padding: '0.45rem 0.9rem', fontSize: '0.8rem' }}
             onClick={() => {
-              // [discover] GuidedTour (mounted app-wide) listens for this and
+              // GuidedTour (mounted app-wide) listens for this and
               // reopens even after 'tour-done'. Close the popover first so the
               // spotlight isn't sharing the screen with it.
               setOpen(false);

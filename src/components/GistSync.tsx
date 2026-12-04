@@ -20,7 +20,7 @@ import { buildBackupPayload, parseBackup, restoreEntries, compareBackups } from 
 
 const TOKEN_KEY = 'gist-token';
 const ID_KEY = 'gist-id';
-// Daily auto-backup bookkeeping (feature 31). Both keys ride along in backups
+// Daily auto-backup bookkeeping. Both keys ride along in backups
 // (see APP_KEY): a preference and a timestamp, nothing sensitive - unlike the
 // token, which stays excluded from every backup this app writes.
 const AUTO_KEY = 'gist-auto';
@@ -234,7 +234,7 @@ export const GistSync: React.FC = () => {
       }
 
       const when = (gist.updated_at ?? '').slice(0, 10) || 'an unknown date';
-      // Restore diff guard (feature 39): same comparison line as the file
+      // Restore diff guard: same comparison line as the file
       // import, from the same compareBackups - the escape hatches must agree.
       if (!window.confirm(`Restore the gist backup from ${when}? It replaces your current progress on this browser.\n\n${compareBackups(entries)}`)) {
         setStatus({ tone: 'info', text: 'Restore cancelled - nothing changed.' });

@@ -6,7 +6,6 @@ import { buildReviewRequestUrl } from '../utils/peerReview';
 /**
  * "Ask a friend to review this" - the sending half of async peer review.
  *
- * Lands at: src/components/PeerReviewComposer.tsx
  * Receiving half: PeerReviewInbox.tsx (mounted once in App).
  *
  * No accounts, no queue, no server: this generates a #pr=... link (utils/peerReview)

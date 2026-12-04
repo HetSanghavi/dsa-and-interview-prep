@@ -48,7 +48,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
 }) => {
   const fileInput = useRef<HTMLInputElement>(null);
 
-  // [learnsci] Bumped by utils/review's 'review-changed' event. The warm-up gate
+  // Bumped by utils/review's 'review-changed' event. The warm-up gate
   // grades three reviews BEFORE this content shows - without the re-read, the
   // due-queue below would list the cards the warm-up just cleared.
   const [reviewTick, setReviewTick] = React.useState(0);
@@ -80,7 +80,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       .filter((q): q is Question => !!q)
       .slice(0, 8);
     return { reviews, dueIds, dueQuestions, dueCoreCards, dueOtherCards };
-    // [learnsci] reviewTick (not []): see the listener above.
+    // reviewTick (not []): see the listener above.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reviewTick]);
 
@@ -137,7 +137,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   const importProgress = async (file: File) => {
     try {
       const entries = parseBackup(await file.text());
-      // Restore diff guard (feature 39): counts from BOTH payloads plus an
+      // Restore diff guard: counts from BOTH payloads plus an
       // explicit OLDER/NEWER verdict, so a stale file found in Downloads can't
       // silently roll months of live progress back.
       if (!window.confirm(`Restore this backup? It replaces your current progress on this browser.\n\n${compareBackups(entries)}`)) return;
@@ -152,7 +152,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   };
 
   return (
-    /* [learnsci] Warm-up gate (feature 44): with the opt-in setting on, the first
+    /* Warm-up gate: with the opt-in setting on, the first
        Dashboard mount of a day with 3+ reviews due shows a 60-second warm-up card
        INSTEAD of this content, which expands on finish or skip. Wrapper, not
        overlay - "before the dashboard" is structural, not a z-index trick. */
@@ -290,7 +290,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           <span style={{ fontSize: '0.8rem', color: 'hsl(var(--text-secondary))' }}>Flagged questions to review</span>
         </div>
 
-        {/* [learnsci] Deliberately the least visually loud of the four - a raw
+        {/* Deliberately the least visually loud of the four - a raw
             visit-streak rewards showing up, not getting better, and gamification
             research on burnout (Yu-kai Chou's "immersion to burnout" pattern) flags
             exactly this framing. Muted icon, last position, and - the actual
@@ -311,7 +311,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         </div>
       </div>
 
-      {/* [learnsci] Skill trajectory, promoted from the Stats tab to the Dashboard's
+      {/* Skill trajectory, promoted from the Stats tab to the Dashboard's
           top fold - "solved N problems" (and a visit streak even more so) hides the
           SHAPE of your prep; this is the shape. Still on Stats too, for anyone who
           wants it without the rest of the dashboard around it. */}
@@ -319,7 +319,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         <ReadinessRadar solvedDsaIds={solvedDsaIds} reviews={reviews} />
       </div>
 
-      {/* [discover] One rotating "did you know" per visit - the app has grown
+      {/* One rotating "did you know" per visit - the app has grown
           past what anyone discovers by accident, so features introduce themselves. */}
       <div style={{ marginTop: '1.5rem' }}>
         <DiscoveryCard />

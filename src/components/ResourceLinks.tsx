@@ -5,8 +5,6 @@ import { ExternalLink } from 'lucide-react';
  * Outbound study links for a problem - constructed SEARCHES, not direct links,
  * because guessing a slug ("/problems/two-sum") breaks silently the day a site
  * renames it. The labels say "search" so nobody expects a deep link.
- *
- * Lands at: src/components/ResourceLinks.tsx  (rendered inside SimilarProblems' card)
  */
 
 interface ResourceLinksProps {

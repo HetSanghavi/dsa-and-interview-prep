@@ -106,7 +106,7 @@ export const EditorialTab: React.FC<EditorialTabProps> = ({
           fix reads while the code it fixes is still fresh. Renders nothing when
           the title has no entries. */}
       <CommonMistakes title={question.title} />
-      {/* [learnsci] Why-chain - three chained whys while the mechanism they
+      {/* Why-chain - three chained whys while the mechanism they
           interrogate is still on screen. */}
       <WhyChain questionId={question.id} />
 

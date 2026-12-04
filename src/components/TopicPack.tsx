@@ -20,7 +20,6 @@ import commonMistakes from '../data/commonMistakes.json';
  * state because the swap must exist purely in the print stylesheet - no re-render
  * between "user clicked" and "browser snapshots".
  *
- * Lands at: src/components/TopicPack.tsx  (button in DSAHub's theory view; sheet
  * as a direct child of DSAHub's .dsa-screen root)
  */
 

@@ -4,7 +4,6 @@ import { TrendingUp, X } from 'lucide-react';
 /**
  * Big-O growth explorer - six canonical curves on one interactive chart.
  *
- * Lands at: src/components/BigOExplorer.tsx
  *
  * Complexity classes stay abstract until you SEE 2^n leave the chart while log n
  * hugs the floor. Everything is computed in log10 space because 2^n overflows a

@@ -8,7 +8,6 @@ interface TimeOfDayProps {
 }
 
 /**
- * Lands at: src/components/TimeOfDay.tsx  (Stats grid)
  *
  * When the work actually happens, from rows that carry a real clock time.
  *

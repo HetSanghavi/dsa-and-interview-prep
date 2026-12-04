@@ -3,7 +3,7 @@ import { Crosshair } from 'lucide-react';
 import { readJson, readText, removeStoredValue, writeJson, writeText } from '../utils/persistence';
 
 /**
- * Confidence calibration (learning-science track, feature 41) + pre-mortem (43).
+ * Confidence calibration + pre-mortem.
  *
  * Two components share this file because they share one data pipe:
  *
@@ -125,7 +125,7 @@ export const CalibrationPrompt: React.FC<CalibrationPromptProps> = ({ questionId
         border: '1px dashed hsl(var(--border-color))',
       }}
     >
-      {/* [learnsci] Named the same as the mutation gauntlet (PythonPlayground.tsx) on
+      {/* Named the same as the mutation gauntlet (PythonPlayground.tsx) on
           purpose - both exist to catch what a raw solve-count can't. Solving problem
           #200 feels like progress whether or not you actually knew what you were doing;
           this is the one that tells you which it was. */}

@@ -11,7 +11,6 @@ import { readReviews } from '../utils/review';
 import { readFocusLog } from '../utils/focusLog';
 
 /**
- * Lands at: src/components/SessionSummary.tsx  (mounted app-wide in App.tsx)
  *
  * Session bookend. When the tab goes hidden after 10+ minutes of actual visible
  * time, a summary of what moved this session (solves, reviews, focus minutes) is

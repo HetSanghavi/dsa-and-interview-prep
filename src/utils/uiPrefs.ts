@@ -1,5 +1,5 @@
 /**
- * Display preferences (features 45–48) - one tiny module that reads, persists and
+ * Display preferences - one tiny module that reads, persists and
  * applies the four comfort settings: text scale, font, contrast, motion.
  *
  * Shared by the pre-paint boot call in main.tsx (right after applyTheme, for the
@@ -7,8 +7,6 @@
  * the Sidebar's SettingsPanel. All four apply as attributes/inline style on <html>
  * so index.css does the actual work - components never know the settings exist,
  * exactly the same mechanism as theming.
- *
- * Lands at: src/utils/uiPrefs.ts
  */
 import { readText, writeText, removeStoredValue } from './persistence';
 

@@ -1,5 +1,5 @@
 /**
- * Focus sounds (feature 37) - brown / white / rain-ish noise straight out of
+ * Focus sounds - brown / white / rain-ish noise straight out of
  * WebAudio. No audio assets: each flavour is a 2-second looped buffer of
  * generated noise (rain = white noise pushed through a biquad band-pass), so
  * the PWA's precache grows by zero bytes and offline never matters.
@@ -14,8 +14,6 @@
  * state is NOT persisted - sound is strictly slaved to the running timer, and
  * an autoplaying page after reload would violate both autoplay policy and
  * common decency.
- *
- * Lands at: src/utils/focusSound.ts
  */
 import { readJson, writeJson } from './persistence';
 

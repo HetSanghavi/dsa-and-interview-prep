@@ -74,7 +74,7 @@ export const SolutionGate: React.FC<SolutionGateProps> = ({ question, plan, onPl
       }}
     />
     <ComplexityQuiz question={question} />
-    {/* [learnsci] Calibration: predict your first run BEFORE you can peek -
+    {/* Calibration: predict your first run BEFORE you can peek -
         scored by the Stats calibration card via dsa:tests-passed/-failed.
         Hard questions also get the optional pre-mortem line, echoed by the
         error journal if the predicted failure actually lands. */}

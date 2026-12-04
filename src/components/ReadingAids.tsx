@@ -3,7 +3,7 @@ import { ArrowUp, ChevronDown } from 'lucide-react';
 import { useReadingAids } from '../utils/useReadingAids';
 
 /**
- * Theory reading aids (feature 49), shared by CoreHub chapters and DSAHub theory:
+ * Theory reading aids, shared by CoreHub chapters and DSAHub theory:
  *   - ReadingAids: wraps a long read with a thin fixed progress bar (fraction of
  *     the wrapped container scrolled past) and a back-to-top button that appears
  *     after two screens of depth.
@@ -12,10 +12,8 @@ import { useReadingAids } from '../utils/useReadingAids';
  *     React state BY DESIGN - a fresh visit to a chapter starts fully open.
  *
  * Collapsed bodies stay MOUNTED and hide via the .reading-collapsed class, so
- * the print stylesheet can force every section open on paper (feature 50's
- * "sections expanded" rule) without React's involvement.
- *
- * Lands at: src/components/ReadingAids.tsx
+ * the print stylesheet can force every section open on paper without
+ * React's involvement.
  */
 
 export const ReadingAids: React.FC<{ children: React.ReactNode }> = ({ children }) => {

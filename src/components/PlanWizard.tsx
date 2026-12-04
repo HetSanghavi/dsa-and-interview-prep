@@ -20,7 +20,6 @@ interface PlanWizardProps {
 }
 
 /**
- * Lands at: src/components/PlanWizard.tsx
  *
  * Three questions - when, how many hours, what mix - become a weekly plan the
  * Dashboard can hold you to. The wizard exists because "I'll finish the sheet

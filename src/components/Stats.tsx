@@ -219,7 +219,7 @@ export const Stats: React.FC<StatsProps> = ({ solvedDsaIds, onOpenQuestion, acti
           </h3>
           <TopicTimeChart log={focusLog} />
         </div>
-        {/* [learnsci] Calibration + error journal. BOTH double as app-wide
+        {/* Calibration + error journal. BOTH double as app-wide
             listeners (scoring predictions, appending failures) - Stats staying
             mounted behind display:none is what keeps them hearing
             dsa:tests-passed / dsa:tests-failed from any problem page. */}

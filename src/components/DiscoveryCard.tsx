@@ -13,7 +13,6 @@ import { readStringArray, writeJson } from '../utils/persistence';
  * Showing IS seeing - the mount that put it on screen marks it, so a learner
  * who visits daily walks the whole bank in twenty visits, no bookkeeping.
  *
- * Lands at: src/components/DiscoveryCard.tsx (rendered by Dashboard, which
  * unmounts on tab switch - so each Dashboard visit deals the next tip).
  */
 

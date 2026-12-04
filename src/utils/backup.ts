@@ -103,7 +103,7 @@ export const restoreEntries = (entries: [string, string][]): boolean => {
   }
 };
 
-// ---- Restore diff guard (feature 39) --------------------------------------------
+// ---- Restore diff guard --------------------------------------------
 
 /**
  * Solved problems + tracked review records in one APP_KEY payload. These two

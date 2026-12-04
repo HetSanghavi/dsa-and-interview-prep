@@ -28,7 +28,7 @@ interface DailyThreeProps {
  * one doesn't reshuffle the rest from under you. Clearing all three marks the day
  * as a study day.
  *
- * Sibling mode - "Mixed 10" (learning-science track): ten problems interleaved
+ * Sibling mode - "Mixed 10": ten problems interleaved
  * across at least five DIFFERENT patterns, never two same-pattern rows adjacent.
  * Interleaving beats blocking (studying one pattern at a time) because blocked
  * practice lets you stop choosing the technique - the list itself has already told

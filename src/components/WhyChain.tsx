@@ -3,7 +3,7 @@ import { Link2 } from 'lucide-react';
 import { readJson, writeJson, removeStoredValue } from '../utils/persistence';
 
 /**
- * Why-chain (learning-science track, feature 45) - three chained prompts after the
+ * Why-chain - three chained prompts after the
  * approaches: "Why does this work?" → "Why is that true?" → "What breaks without it?"
  *
  * One "why" gets you the textbook line; the second forces the mechanism under it;

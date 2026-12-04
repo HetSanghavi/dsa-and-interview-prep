@@ -21,8 +21,6 @@ import { SolutionDiff } from './SolutionDiff';
  * The dropdown shows each snapshot with a SolutionDiff against the current text -
  * reusing the playground's diff with an honest caption, because "what did I change
  * since then?" is exactly a two-version line diff.
- *
- * Lands at: src/components/NoteHistory.tsx  (mounted inside ProblemViewer's My Notes card)
  */
 
 interface NoteVersion {

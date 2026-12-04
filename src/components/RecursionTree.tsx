@@ -4,7 +4,6 @@ import { ChevronDown, GitBranch } from 'lucide-react';
 /**
  * Recursion call tree - rebuilt from the guided trace's call-stack snapshots.
  *
- * Lands at: src/components/RecursionTree.tsx
  *
  * The stack column in the guided player shows one path at a time; what it can
  * never show is the SHAPE of the recursion - how many branches, how deep, where

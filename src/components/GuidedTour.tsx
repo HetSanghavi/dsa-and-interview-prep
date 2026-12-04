@@ -9,7 +9,7 @@ import { readText, writeText } from '../utils/persistence';
  * rating, Core CS decks, the mock drill and the stats tab.
  *
  * Mechanics, and the reasoning behind them:
- * - Targets are found by [data-tour="…"] attributes stamped in WIRING.md, not by
+ * - Targets are found by [data-tour="…"] attributes on each target element, not by
  *   component refs - the tour must not force six components to know it exists.
  * - The "spotlight" is ONE element: a div sitting exactly over the target whose
  *   huge box-shadow spread paints the dimmed page around it. No canvas, no SVG
@@ -19,14 +19,12 @@ import { readText, writeText } from '../utils/persistence';
  * - The root overlay swallows clicks on purpose: mid-tour clicks would tear the
  *   app out from under the next stop's navigation. Esc always exits - the
  *   overlay is never a trap, keyboard or otherwise.
- *
- * Lands at: src/components/GuidedTour.tsx
  */
 
 const DONE_KEY = 'tour-done';
 
 interface Stop {
-  /** data-tour attribute value to spotlight (see WIRING.md). */
+  /** data-tour attribute value to spotlight. */
   target: string;
   /** Where the app must be for that target to exist. */
   go: 'dashboard' | 'problem' | 'core' | 'drill' | 'stats';

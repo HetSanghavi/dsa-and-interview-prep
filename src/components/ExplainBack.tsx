@@ -4,7 +4,7 @@ import { readText, writeText } from '../utils/persistence';
 import { VoiceDictation } from './VoiceDictation';
 import { RubberDuck } from './RubberDuck';
 
-/** Broadcast by PythonPlayground when a graded run goes green (see wiring) - an event
+/** Broadcast by PythonPlayground when a graded run goes green - an event
  *  instead of a prop so the pass signal doesn't have to be drilled through the viewer. */
 export const TESTS_PASSED_EVENT = 'dsa:tests-passed';
 
@@ -23,7 +23,7 @@ interface ExplainBackProps {
  * revealed - and asks for the explanation in interviewer-facing words.
  *
  * The payoff is deferred on purpose: what you write here greets you inside RecallRating
- * when the problem next comes due (see wiring), so past-you does the warm-up for the
+ * when the problem next comes due, so past-you does the warm-up for the
  * rep that actually tests the memory.
  */
 export const ExplainBack: React.FC<ExplainBackProps> = ({ questionId, revealed }) => {

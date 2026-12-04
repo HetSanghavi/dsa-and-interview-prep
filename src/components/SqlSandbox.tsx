@@ -18,8 +18,6 @@ import { readJson, readText, writeJson, writeText } from '../utils/persistence';
  * exactly the kind of thing an interview wants you to ARGUE, not memorise. Draft SQL
  * and ticks persist per brief under 'design-<brief>'; the chosen lane and brief
  * persist under 'sandbox-mode'.
- *
- * Lands at: src/components/SqlSandbox.tsx  (mounted as SQLHub's Sandbox sub-tab)
  */
 
 const SAMPLE_SCHEMA = `CREATE TABLE Employees (id INTEGER, name TEXT, dept TEXT, salary INTEGER);
@@ -42,7 +40,7 @@ JOIN Departments d ON d.dept = e.dept
 GROUP BY e.dept, d.location
 ORDER BY headcount DESC;`;
 
-// ---- Design-brief data (16) -----------------------------------------------------------
+// ---- Design-brief data -----------------------------------------------------------
 
 interface DesignBrief {
   id: string;

@@ -20,8 +20,6 @@ import {
  *
  * Grades land in the SAME reviewSchedule ledger as problems and Core CS cards, so a
  * shaky window-function card resurfaces in 3 days exactly like a shaky DP problem.
- *
- * Lands at: src/components/SqlDeck.tsx  (mounted as SQLHub's Flashcards sub-tab)
  */
 
 interface SqlFlashcard {

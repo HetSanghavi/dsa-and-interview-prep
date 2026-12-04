@@ -1,5 +1,5 @@
 /**
- * Auto-snapshots + profiles (features 35–36) - the safety net UNDER every other
+ * Auto-snapshots + profiles - the safety net UNDER every other
  * restore feature.
  *
  * Every restore path this app has ever shipped (file import, gist pull, and now
@@ -21,8 +21,6 @@
  *
  * Everything here is fire-and-forget-safe: no function throws to its caller.
  * The safety net must never take the app down with it.
- *
- * Lands at: src/utils/snapshots.ts
  */
 import { buildBackupPayload, parseBackup, countProgress, type BackupPayload } from './backup';
 import { readText, writeText, removeStoredValue } from './persistence';
@@ -125,7 +123,7 @@ const metaFrom = (payload: BackupPayload) => {
   return { bytes, ...counts };
 };
 
-// ---- Daily snapshots (feature 35) ----------------------------------------------
+// ---- Daily snapshots ----------------------------------------------
 
 // Once per APP LOAD, not per mount: React StrictMode double-runs effects, and
 // two same-moment writes would race the trim below for no benefit.
@@ -187,7 +185,7 @@ export const readSnapshotEntries = async (date: string): Promise<[string, string
   }
 };
 
-// ---- Profiles (feature 36) ------------------------------------------------------
+// ---- Profiles ------------------------------------------------------
 
 /** Alphabetical, so the list order is stable across refreshes. */
 export const listProfiles = async (): Promise<ProfileMeta[]> => {

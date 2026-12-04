@@ -5,7 +5,7 @@ import type { Question } from '../data/dsaQuestions';
 import { todayISO } from '../utils/review';
 
 /**
- * Transfer test (learning-science track, feature 46) - the pattern-lens overview's
+ * Transfer test - the pattern-lens overview's
  * graduation exam.
  *
  * Finishing every problem under a pattern proves you can solve them WHEN TOLD the

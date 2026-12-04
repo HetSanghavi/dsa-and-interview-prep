@@ -1,7 +1,6 @@
 /**
  * Plan-week streak log - which planned weeks actually landed.
  *
- * Lands at: src/utils/planStreak.ts
  *
  * planEngine measures the CURRENT week live; it cannot reconstruct past weeks,
  * because solved ids are sets, not events. So "3 weeks met in a row" is only

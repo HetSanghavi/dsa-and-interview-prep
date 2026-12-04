@@ -64,7 +64,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       <nav style={{ flex: 1 }}>
-        {/* [discover] data-tour: the guided tour spotlights the whole rail (stop 1)
+        {/* data-tour: the guided tour spotlights the whole rail (stop 1)
             and single tabs (nav-drill / nav-stats) without knowing this markup. */}
         <ul ref={navRef} className="nav-links" data-tour="sidebar-tabs">
           {navItems.map((item) => {

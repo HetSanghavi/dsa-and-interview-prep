@@ -10,7 +10,6 @@ interface GoalStreakProps {
 }
 
 /**
- * Lands at: src/components/GoalStreak.tsx
  *
  * Consecutive plan-weeks met - the plan card's scoreboard, mounted right under it.
  *

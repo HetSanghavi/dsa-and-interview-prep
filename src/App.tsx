@@ -107,7 +107,7 @@ function App() {
     };
   }, []);
 
-  // [platform-safety] Feature 35: once per local day, bank the whole APP_KEY
+  // Feature 35: once per local day, bank the whole APP_KEY
   // payload into IndexedDB (7 kept, oldest out) - the net under every restore
   // button in the app. Fire-and-forget: the safety net must never take the app
   // down with it, so failures are swallowed inside and retried next open.
@@ -228,7 +228,7 @@ function App() {
     setSelectedSqlQuestion(null);
   };
 
-  // [discover] ⌘K quick actions. Every case maps onto behaviour the app already
+  // ⌘K quick actions. Every case maps onto behaviour the app already
   // has (drill tab, dashboard export, sidebar theme toggle) - the palette adds
   // reach, not machinery, so each verb keeps exactly one implementation.
   const handlePaletteAction = (actionId: PaletteActionId) => {
@@ -321,7 +321,7 @@ function App() {
         onAction={handlePaletteAction}
         onOpenTheory={(kind) => handleTabChange(kind === 'core' ? 'core' : 'dsa')}
       />
-      {/* [discover] First-run spotlight tour + the ? cheat sheet - both render
+      {/* First-run spotlight tour + the ? cheat sheet - both render
           nothing until summoned (first visit, 'start-tour' event, or the ? key). */}
       <GuidedTour
         onNavigate={handleTabChange}

@@ -5,7 +5,6 @@ import { runQuery, type SqlRunResult, type SqlTable } from '../utils/sqlRunner';
 /**
  * "How SQLite ran it" - EXPLAIN QUERY PLAN for the learner's own query.
  *
- * Lands at: src/components/SqlExplain.tsx
  *
  * Getting the rows right is half of SQL; knowing WHAT the engine did to get them
  * is the half interviewers probe ("would this scan the whole table?"). After a

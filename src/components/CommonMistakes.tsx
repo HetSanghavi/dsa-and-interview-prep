@@ -11,7 +11,6 @@ import commonMistakesJson from '../data/commonMistakes.json';
  * and rendered only when the title has entries - a problem without curated mistakes
  * gets no empty shell.
  *
- * Lands at: src/components/CommonMistakes.tsx  (mounted in ProblemViewer inside the
  * approaches section, after the approaches map)
  */
 

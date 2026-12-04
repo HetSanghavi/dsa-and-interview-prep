@@ -857,10 +857,10 @@ h1, h2, h3, h4, h5 {
   animation: fade-in 0.15s ease;
 }
 /* ============================================================================
-   RESPONSIVE PATCH - append-only block for the END of src/index.css
+   RESPONSIVE LAYOUT
    ----------------------------------------------------------------------------
-   Desktop styles above are untouched. Because this block sits LAST in the
-   file, equal-specificity selectors here win the cascade over the base rules
+   Desktop styles above are untouched. Because this block comes after them,
+   equal-specificity selectors here win the cascade over the base rules
    (.question-row, .sidebar, .dashboard-grid, and the earlier 768px/640px
    media queries) without needing !important.
 
@@ -1240,14 +1240,14 @@ h1, h2, h3, h4, h5 {
     width: min(300px, 84vw);
   }
 }
-/* ======================== end responsive patch ============================ */
+/* ======================== end responsive layout =========================== */
 /* ============================================================================
-   FLOW & DELIGHT - append-only block for the END of src/index.css
+   FLOW & DELIGHT
    ----------------------------------------------------------------------------
    One rule. The keyboard cursor (useListNavigation) needs a class because the
    highlighted row is not DOM-focused - :focus-visible can never paint it, and
    an inline style would be overwritten by the row's own style prop merge.
-   Everything else in this track styles itself inline, per house convention.
+   Everything else here styles itself inline.
    ========================================================================== */
 
 /* The row the j/k cursor is on. Outline rather than background alone so it
@@ -1261,16 +1261,16 @@ h1, h2, h3, h4, h5 {
   background: hsl(var(--primary) / 0.08);
   border-radius: 8px;
 }
-/* ====================== end flow & delight patch ========================== */
+/* ========================= end flow & delight ============================= */
 /* ============================================================================
-   PLATFORM PATCH - append-only block for the END of src/index.css
+   LIGHT THEME, INLINE-STYLE REPAIRS AND PRINT
    ----------------------------------------------------------------------------
    Three independent pieces:
      1. A light theme, switched by <html data-theme="light"> (ThemeToggle.tsx
         stamps it; main.tsx stamps the saved choice before first paint). Dark
         stays the default: the bare :root block above is untouched.
      2. Repairs for inline `color: white` written against dark surfaces -
-        attribute selectors + !important, the same trick the responsive patch
+        attribute selectors + !important, the same trick the responsive section
         above already uses to reach into inline styles.
      3. A print stylesheet: chrome and playgrounds off, ink-friendly colours,
         code kept together on the page.
@@ -1436,9 +1436,9 @@ h1, h2, h3, h4, h5 {
     border-bottom: none;
   }
 }
-/* ========================= end platform patch ============================= */
+/* ================= end light theme, repairs and print ===================== */
 
-/* ==== wave4/editor - CodeEditor (append-only additions to src/index.css) ============= */
+/* ==== CodeEditor ================================================================ */
 
 /* The CodeEditor textarea's glyphs are transparent - the coloured highlight layer
    behind it paints the text. An opaque native selection would blank the code out, so
@@ -1461,24 +1461,24 @@ h1, h2, h3, h4, h5 {
 }
 
 /* ============================================================================
-   COMFORT & ACCESS PATCH - append-only block for the END of src/index.css
+   COMFORT & ACCESS
    ----------------------------------------------------------------------------
-   Backing CSS for features 45–50:
-     45–48. Display preferences. utils/uiPrefs.ts stamps <html> attributes
-            before first paint (same boot path as the theme); these rules do
-            the actual work. Text size (45) needs no CSS - it is an inline
-            root font-size, and the rem-sized app scales itself.
-     49.    Reading aids: the collapse class CollapsibleSection hides bodies
-            with (kept mounted so print can reopen them).
-     50.    Core CS print: sections forced open, section titles restored
-            (they live inside toggle <button>s the base print block hides),
-            and the "Print flashcards" page-swap driven by data-print="cards".
+   Backing CSS for:
+     - Display preferences. utils/uiPrefs.ts stamps <html> attributes
+       before first paint (same boot path as the theme); these rules do
+       the actual work. Text size needs no CSS - it is an inline root
+       font-size, and the rem-sized app scales itself.
+     - Reading aids: the collapse class CollapsibleSection hides bodies
+       with (kept mounted so print can reopen them).
+     - Core CS print: sections forced open, section titles restored
+       (they live inside toggle <button>s the base print block hides),
+       and the "Print flashcards" page-swap driven by data-print="cards".
    New rules reuse existing tokens. Nothing here ADDS motion - the one
    motion-adjacent block below REMOVES it - so the base prefers-reduced-motion
    rules keep governing all animation.
    ========================================================================== */
 
-/* ------------------------------------------------------- font: system (46)
+/* ------------------------------------------------------- font: system
    Everything reads var(--font-*), so remapping the three stacks here reskins
    the whole app without any component knowing. system-ui also sidesteps the
    Google Fonts download entirely - familiar OS rendering for readers who
@@ -1489,7 +1489,7 @@ html[data-font="system"] {
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
 }
 
-/* ---------------------------------------------------- high contrast (47)
+/* ---------------------------------------------------- high contrast
    Only the tokens that sit BELOW body-text contrast move: secondary/muted
    text steps toward the primary text, borders stop being atmosphere and
    start being edges. Primary text and the brand hues already clear WCAG AA
@@ -1509,7 +1509,7 @@ html[data-contrast="high"][data-theme="light"] {
   --border-glow: 0 0% 36%;
 }
 
-/* ------------------------------------------------------- motion: off (48)
+/* ------------------------------------------------------- motion: off
    A verbatim replica of the prefers-reduced-motion block, behind the in-app
    switch (uiPrefs stamps data-motion="off") - for readers whose OS setting
    is out of reach: managed machines, shared computers, a borrowed laptop.
@@ -1529,12 +1529,12 @@ html[data-motion="off"] .nav-item:hover {
   transform: none;
 }
 
-/* ------------------------------------------------ settings popover (45–48)
+/* ------------------------------------------------ settings popover
    The panel styles itself inline; this class exists only for what inline
    styles cannot express - a media query. At <=900px the sidebar is a sticky
    top bar and the footer sits at its right edge, so "above the gear" would
    be off-screen: flip the popover to open downward, right-aligned. Same
-   !important-beats-inline-style idiom as the responsive patch. */
+   !important-beats-inline-style idiom as the responsive section. */
 @media (max-width: 900px) {
   .ui-settings-pop {
     bottom: auto !important;
@@ -1544,7 +1544,7 @@ html[data-motion="off"] .nav-item:hover {
   }
 }
 
-/* ------------------------------------------------------ reading aids (49)
+/* ------------------------------------------------------ reading aids
    A collapsed section keeps its content MOUNTED and hides it here instead of
    unmounting in React, so the print rules below can force every section back
    open. !important because the body carries its open-state display:flex
@@ -1553,14 +1553,14 @@ html[data-motion="off"] .nav-item:hover {
   display: none !important;
 }
 
-/* ---------------------------------------------------- Core CS print (50)
+/* ---------------------------------------------------- Core CS print
    The flashcard sheet exists only on paper; the screen never shows it. */
 .core-flashcard-sheet {
   display: none;
 }
 
 @media print {
-  /* (49) Paper gets every section, whatever the on-screen collapse state. */
+  /* Paper gets every section, whatever the on-screen collapse state. */
   .reading-collapsed {
     display: flex !important;
   }
@@ -1576,7 +1576,7 @@ html[data-motion="off"] .nav-item:hover {
     display: none !important;
   }
 
-  /* (50) "Print flashcards" mode. PrintCards.tsx stamps <html data-print="cards">
+  /* "Print flashcards" mode. PrintCards.tsx stamps <html data-print="cards">
      for the duration of the dialog: everything CoreHub shows on screen leaves
      the page, and the sheet - a direct child of .core-screen - comes back.
      The reveal rule sits after the hide rule and outranks it on specificity,
@@ -1588,7 +1588,7 @@ html[data-motion="off"] .nav-item:hover {
     display: block !important;
   }
 
-  /* (50) The sheet itself: a fold-down-the-middle two-column table. Fixed
+  /* The sheet itself: a fold-down-the-middle two-column table. Fixed
      layout keeps the fold line straight on every page, the header row repeats
      per sheet of paper (table-header-group), and no card is ever split across
      a page break. Explicit #666 borders because the base print block flattens
@@ -1616,7 +1616,7 @@ html[data-motion="off"] .nav-item:hover {
     page-break-inside: avoid;
   }
 }
-/* ===================== end comfort & access patch ========================= */
+/* ========================= end comfort & access ========================== */
 
 /* ============================================================================
    Icon rail sidebar (desktop) + hover tooltips
@@ -1860,10 +1860,9 @@ html[data-motion="off"] .nav-item:hover {
    The vocabulary behind the motion engine (utils/motion.ts). Groups:
    A entrances (20) · B hover (20) · C text (10) · D feedback (10)
    E ambient (8) · F layout (10) · G data (6) · H emphasis (12) · I cursor (4)
-   Counting note: effects already shipped in the earlier motion layer (aurora
-   orbs ×2, gradient shimmer, button sheen, nav pop, hero border, bar sheen,
-   focus breathe, card glow, tab rise) are members E1-2, C3, B20, H12, H11, D1,
-   B19, B18, F1 of these groups - listed here once, not restyled.
+   Aurora orbs, gradient shimmer, button sheen, nav pop, hero border, bar
+   sheen, focus breathe, card glow and tab rise (E1-2, C3, B20, H12, H11, D1,
+   B19, B18, F1) are defined earlier in this file and not restyled here.
    Global guards at the end silence EVERYTHING for reduced-motion users, the
    in-app Motion toggle, and print.
    ========================================================================== */
@@ -1980,7 +1979,7 @@ html[data-motion="off"] .nav-item:hover {
   animation: fxB19-spin 4s linear infinite; }
 @property --fx-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
 @keyframes fxB19-spin { to { --fx-angle: 360deg; } }
-/* B18 card-glow, B19 focus-breathe, B20 button-sheen shipped in the earlier layer. */
+/* B18 card-glow, B19 focus-breathe, B20 button-sheen are defined earlier in this file. */
 
 /* ---- C. Text effects ------------------------------------------------------- */
 .fx-typewriter { display: inline-block; overflow: hidden; white-space: nowrap;
@@ -2010,7 +2009,7 @@ html[data-motion="off"] .nav-item:hover {
   background-repeat: no-repeat; background-size: 0% 42%; background-position: 0 88%;
   animation: fxC8 0.8s ease 0.3s forwards; }
 @keyframes fxC8 { to { background-size: 100% 42%; } }
-/* C3 gradient shimmer shipped earlier; C9 count-up + C10 letter-stagger are engine-side. */
+/* C3 gradient shimmer is defined earlier; C9 count-up + C10 letter-stagger are engine-side. */
 
 /* ---- D. Feedback / progress ------------------------------------------------ */
 .fx-stripes { background-image: repeating-linear-gradient(45deg,
@@ -2043,7 +2042,7 @@ html[data-motion="off"] .nav-item:hover {
 @keyframes fxD9 { to { background-position: -200% 0; } }
 .fx-radial-sweep { background: conic-gradient(hsl(var(--primary)) calc(var(--p, 0) * 1%), hsl(var(--bg-tertiary)) 0); 
   transition: --p 0.6s ease; border-radius: 50%; }
-/* D1 bar sheen + confetti (D5) shipped earlier / in utils. */
+/* D1 bar sheen is defined earlier; confetti (D5) lives in utils. */
 
 /* ---- E. Ambient ------------------------------------------------------------ */
 .fx-grid-drift { background-image: linear-gradient(hsl(var(--border-color) / 0.5) 1px, transparent 1px),
@@ -2069,7 +2068,7 @@ html[data-motion="off"] .nav-item:hover {
   50% { box-shadow: inset 0 0 150px hsl(0 0% 0% / 0.5); } }
 .fx-twinkle { animation: fxE8 3.5s ease-in-out infinite; }
 @keyframes fxE8 { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-/* E1-E2 aurora orbs shipped earlier; E6 spotlight is engine-driven. */
+/* E1-E2 aurora orbs are defined earlier; E6 spotlight is engine-driven. */
 
 /* ---- F. Layout & page ------------------------------------------------------ */
 .fx-scroll-beam { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 200;
@@ -2086,7 +2085,7 @@ html[data-motion="off"] .nav-item:hover {
 .fx-crossfade { animation: fxA20-fade 0.3s ease both; }
 .fx-pop-top { animation: fxF10 0.35s cubic-bezier(0.34, 1.45, 0.64, 1) both; }
 @keyframes fxF10 { from { opacity: 0; transform: translateY(14px) scale(0.9); } to { opacity: 1; transform: none; } }
-/* F1 tab rise, toast slide (animate-in), modal pop (animate-pop), stagger cascade shipped earlier. */
+/* F1 tab rise, toast slide (animate-in), modal pop (animate-pop), stagger cascade are defined earlier. */
 
 /* ---- G. Data-viz ----------------------------------------------------------- */
 .fx-ring-draw circle { transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -2136,7 +2135,7 @@ html[data-motion="off"] .nav-item:hover {
   background: linear-gradient(105deg, transparent, hsl(0 0% 100% / 0.09), transparent);
   transform: rotate(12deg); animation: fxH10 6.5s ease-in-out infinite; }
 @keyframes fxH10 { 0%, 55% { left: -50%; } 85%, 100% { left: 130%; } }
-/* H11 attention pulse + H12 hero border cycle shipped earlier. */
+/* H11 attention pulse + H12 hero border cycle are defined earlier. */
 
 /* ---- I. Cursor ------------------------------------------------------------- */
 .fx-cursor-aura { position: fixed; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
@@ -2188,7 +2187,7 @@ body:has(input:focus, textarea:focus) .fx-cursor-aura { opacity: 0; }
   transform: scaleX(0); transition: transform 0.25s ease; }
 .tab:hover::after, .tab.active::after { transform: scaleX(1); }
 
-/* ---- Blind mode (learnsci, feature 47) ---------------------------------------
+/* ---- Blind mode ---------------------------------------
    utils/studyModes stamps data-blind on <html> when the SettingsPanel toggle is on
    (and main.tsx re-stamps it before first paint, the same boot path as theming).
    Reading "Hard" before the statement primes you to flinch or coast - interviews
@@ -2203,17 +2202,17 @@ body:has(input:focus, textarea:focus) .fx-cursor-aura { opacity: 0; }
 [data-blind] [data-diff-meta] { display: none; }
 
 /* ============================================================================
-   CONTENT ACCESS PATCH (wave 5) - append-only block for the END of src/index.css
+   CONTENT ACCESS
    ----------------------------------------------------------------------------
-   Backing CSS for feature 34 only (30–33 are inline styles + existing classes,
-   all already governed by the global prefers-reduced-motion / data-motion rules).
+   The other content-access features are inline styles + existing classes, all
+   already governed by the global prefers-reduced-motion / data-motion rules.
 
-   34. "Print topic pack": TopicPack.tsx stamps <html data-print="topic"> for the
-       duration of the print dialog - the same page-swap mechanism as the Core CS
-       flashcards' data-print="cards". DSAHub's root carries .dsa-screen; the
-       print-only .topic-pack-sheet is mounted as its DIRECT child, because an
-       ancestor hidden with display:none can never be re-revealed from inside -
-       siblings at one level are the only thing this trick can swap.
+   "Print topic pack": TopicPack.tsx stamps <html data-print="topic"> for the
+   duration of the print dialog - the same page-swap mechanism as the Core CS
+   flashcards' data-print="cards". DSAHub's root carries .dsa-screen; the
+   print-only .topic-pack-sheet is mounted as its DIRECT child, because an
+   ancestor hidden with display:none can never be re-revealed from inside -
+   siblings at one level are the only thing this trick can swap.
    ========================================================================== */
 
 /* The topic pack exists only on paper; the screen never shows it. */
@@ -2274,13 +2273,13 @@ body:has(input:focus, textarea:focus) .fx-cursor-aura { opacity: 0; }
     page-break-inside: avoid;
   }
 }
-/* ====================== end content access patch ========================== */
+/* ========================== end content access =========================== */
 
 /* ============================================================================
-   PLATFORM SAFETY PATCH (wave 5) - append-only block for the END of src/index.css
+   COMPACT DENSITY
    ----------------------------------------------------------------------------
-   Backing CSS for feature 38 only (35–37 and 39 are inline styles + existing
-   classes). utils/density.ts stamps <html data-density="compact"> pre-paint;
+   Backing CSS for the compact layout setting (the other data-safety features
+   are inline styles + existing classes). utils/density.ts stamps <html data-density="compact"> pre-paint;
    nothing below matches until it does, so the default layout stays selector-free
    exactly like data-font / data-contrast.
 
@@ -2704,7 +2703,7 @@ body:has(input:focus, textarea:focus) .fx-cursor-aura { opacity: 0; }
 }
 
 /* ============================================================================
-   FLAT FINISH (Mono Lime) - append-only block, must stay LAST in this file.
+   FLAT FINISH (Mono Lime) - keep this block near the end of the file.
    ----------------------------------------------------------------------------
    The earlier delight/glass layers paint brand surfaces with two-hue gradients,
    coloured glows, drifting blurred orbs and frosted glass. Under the mono
@@ -2780,7 +2779,7 @@ body:has(input:focus, textarea:focus) .fx-cursor-aura { opacity: 0; }
 /* ======================== end flat finish ================================= */
 
 /* ============================================================================
-   RESPONSIVE REPAIRS - append-only block, keep it LAST (after flat finish).
+   RESPONSIVE REPAIRS - keep this block last (after flat finish).
    ----------------------------------------------------------------------------
    Measured with an overflow audit at 375 / 820 / 1000 / 1100 px wide and a
    560 px-tall desktop window. Each section below names what was broken.

@@ -8,7 +8,7 @@ import { readText, writeText } from '../utils/persistence';
 import { WARMUP_DAY_KEY, readWarmupEnabled } from '../utils/studyModes';
 
 /**
- * 60-second warm-up gate (learning-science track, feature 44). Opt-in only:
+ * 60-second warm-up gate. Opt-in only:
  * SettingsPanel registers 'warmup-enabled' (utils/studyModes), default OFF.
  *
  * The first Dashboard mount of a day with 3+ reviews due opens with three of them

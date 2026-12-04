@@ -5,7 +5,6 @@ import { readText, removeStoredValue, writeText } from '../utils/persistence';
 /**
  * Per-question sketchpad - draw the diagram you would draw on a real whiteboard.
  *
- * Lands at: src/components/Whiteboard.tsx
  * Storage: 'sketch-<questionId>' (PNG data URL) - registered in utils/backup.ts APP_KEY.
  *
  * Interviews are drawn as much as they are spoken: two pointers converging, a

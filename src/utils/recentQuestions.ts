@@ -2,7 +2,6 @@
  * Recently-opened problems - the two-line memory behind the Dashboard's
  * "Continue where you left off" card.
  *
- * Lands at: src/utils/recentQuestions.ts
  *
  * Opening a problem page IS the signal (ProblemViewer pushes from its
  * question-open effect); no extra bookkeeping, no events to subscribe to.

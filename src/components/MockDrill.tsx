@@ -55,7 +55,7 @@ interface DrillState {
   problemStartedAt: number;
   /** Set once the drill ends; only ever lives in memory (storage is cleared by then). */
   finishedAt?: number;
-  /** Lockdown practice (feature 11: "Vegeta mode") - leaving the tab auto-submits,
+  /** Lockdown practice ("Vegeta mode") - leaving the tab auto-submits,
    *  and copy/paste are blocked for the duration. Stamped into the drill itself
    *  (not read from a separate setting) so a reload mid-drill still enforces it. */
   vegetaMode?: boolean;
@@ -181,13 +181,13 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
 
   const byId = useMemo(() => new Map(dsaQuestions.map((q) => [q.id, q])), []);
 
-  // An active drill claims the screen (feature 28): a display that dozes off
+  // An active drill claims the screen: a display that dozes off
   // mid-countdown is an accidental skip-ahead - the clock is a timestamp and
   // keeps bleeding while the screen sleeps. Released automatically on finish,
   // abandon, and unmount; silently absent where the API is unsupported.
   useWakeLock(!!drill);
 
-  // Fullscreen state (feature 30), kept honest by the browser's own event - Esc
+  // Fullscreen state, kept honest by the browser's own event - Esc
   // and F11 leave fullscreen without asking us, so the icon must follow
   // fullscreenElement instead of remembering what we last requested.
   const [isFullscreen, setIsFullscreen] = useState(
@@ -228,7 +228,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
     return () => window.clearInterval(t);
   }, [drill]);
 
-  // App hides this component with display:none instead of unmounting it (see wiring),
+  // App hides this component with display:none instead of unmounting it,
   // so the drill survives navigation. When our inline panel loses its offsetParent it is
   // invisible - that's the moment the floating bar must take over as the only clock.
   useEffect(() => {
@@ -293,7 +293,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
 
   // ---- Vegeta mode: lockdown enforcement ---------------------------------------
   // Every listener here is gated on drill?.vegetaMode and stays live even while
-  // this component is display:none (App hides, never unmounts it - see wiring),
+  // this component is display:none (App hides, never unmounts it),
   // which is exactly what lets a learner tab away to ProblemViewer to solve while
   // this keeps watching. Honest about its own limits: a browser tab cannot
   // actually PREVENT navigation or app-switching, only detect it and react -
@@ -571,7 +571,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
               </div>
             </div>
 
-            {/* [learnsci] Lockdown practice - named after the user's own request for
+            {/* Lockdown practice - named after the user's own request for
                 "what test platforms have": leave the tab and it submits itself,
                 copy/paste are blocked. Off by default; a friend's casual practice
                 shouldn't accidentally get harsher than they wanted. */}

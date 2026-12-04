@@ -73,7 +73,7 @@ export const FocusTimer: React.FC<FocusTimerProps> = ({ onLogged }) => {
   // Bumped after every commit so "banked today" re-reads the log.
   const [logVersion, setLogVersion] = useState(0);
 
-  // [platform-safety] Focus sound (feature 37): the pref mirrors 'focus-sound';
+  // Focus sound: the pref mirrors 'focus-sound';
   // playback itself is slaved to the running timer in the effects below.
   const [sound, setSound] = useState<FocusSoundPref>(readFocusSoundPref);
   const pickSoundKind = (kind: SoundKind) => {
@@ -144,12 +144,12 @@ export const FocusTimer: React.FC<FocusTimerProps> = ({ onLogged }) => {
     return () => window.clearInterval(t);
   }, [session?.running]);
 
-  // A running work phase claims the screen (feature 28): the 25 minutes are the
+  // A running work phase claims the screen: the 25 minutes are the
   // point, and a dozing display quietly pauses what should not pause. Breaks and
   // pauses release the claim - resting eyes deserve the normal screen-off rules.
   useWakeLock(!!session && session.running && session.phase === 'work');
 
-  // [platform-safety] Sound runs exactly while the timer runs - work AND break
+  // Sound runs exactly while the timer runs - work AND break
   // (the noise is a room, not a reward) - and stops on pause, stop, or unmount.
   // Volume changes ride setSoundVolume live instead of restarting the source,
   // which is why volume is deliberately absent from the deps.
@@ -280,7 +280,7 @@ export const FocusTimer: React.FC<FocusTimerProps> = ({ onLogged }) => {
         </span>
       </div>
 
-      {/* Focus sound (feature 37): generated brown/white/rain noise - WebAudio
+      {/* Focus sound: generated brown/white/rain noise - WebAudio
           only, zero assets. Plays only while the timer runs; volume is live. */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', borderTop: '1px solid hsl(var(--border-color))', paddingTop: '0.8rem' }}>
         <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.78rem', fontWeight: 700, color: 'hsl(var(--text-secondary))' }}>

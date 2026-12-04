@@ -48,7 +48,7 @@ export const DSAHub: React.FC<DSAHubProps> = ({
   // grid with that pattern's deck (PatternDeck.tsx); its back button clears this.
   const [deckPattern, setDeckPattern] = useState<string | null>(null);
 
-  // [discover] ⌘K Theory hits land here - same consume-then-listen shape as
+  // ⌘K Theory hits land here - same consume-then-listen shape as
   // CoreHub: sessionStorage covers "picked before this hub mounted", the
   // 'open-theory' event covers "picked while it was already on screen".
   const [theoryScrollIdx, setTheoryScrollIdx] = useState<number | null>(null);
@@ -246,7 +246,7 @@ export const DSAHub: React.FC<DSAHubProps> = ({
       </div>
       )}
 
-      {/* [learnsci] Transfer test - on the pattern overview, any 100%-solved
+      {/* Transfer test - on the pattern overview, any 100%-solved
           pattern earns a congratulation plus one of its own problems dealt back
           in disguise ("Mystery problem"). Renders nothing until then. */}
       {lens === 'pattern' && !selectedPattern && (
@@ -314,7 +314,7 @@ export const DSAHub: React.FC<DSAHubProps> = ({
           })}
         </div>
       ) : activeSubTab === 'theory' && lens === 'topic' && theory ? (
-        /* Academic Theory view - wrapped in ReadingAids (feature 49) for the
+        /* Academic Theory view - wrapped in ReadingAids for the
            progress bar, per-section collapse and back-to-top on this long read */
         <ReadingAids>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
@@ -332,11 +332,11 @@ export const DSAHub: React.FC<DSAHubProps> = ({
             </p>
           </div>
 
-          {/* Layered deep-dive sections - collapsible for skimming (feature 49);
+          {/* Layered deep-dive sections - collapsible for skimming;
               CollapsibleSection reproduces the exact glass-card + h3 header this
               card had. Collapse state is session-only useState by design. */}
           {(theory.sections || []).map((section, idx) => (
-            /* [discover] data-theory-section - ⌘K Theory hits scroll here */
+            /* data-theory-section - ⌘K Theory hits scroll here */
             <div key={idx} data-theory-section={idx}>
               <CollapsibleSection title={section.title}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>

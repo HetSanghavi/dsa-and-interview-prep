@@ -4,7 +4,6 @@ import React, { useMemo } from 'react';
  * ER diagram - the question's CREATE TABLE schema drawn as entity boxes and
  * foreign-key arrows.
  *
- * Lands at: src/components/ErDiagram.tsx
  *
  * Join questions live or die on seeing which column ties which table to which -
  * and a DDL string makes the reader reverse-engineer that in their head. This

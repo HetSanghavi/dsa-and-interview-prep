@@ -5,7 +5,6 @@ import { readJson, writeJson } from '../utils/persistence';
 import { dueQuestionIds } from '../utils/review';
 
 /**
- * Lands at: src/components/DailyReminder.tsx  (mounted on the Stats tab)
  *
  * A daily "your reviews are waiting" ping at a time the learner picks.
  *

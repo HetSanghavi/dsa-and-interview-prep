@@ -16,7 +16,7 @@ export const applyTheme = (theme: Theme) => {
   document.documentElement.dataset.theme = theme;
 };
 
-/** [discover] Flip + persist + apply from anywhere (the ⌘K palette's theme
+/** Flip + persist + apply from anywhere (the ⌘K palette's theme
  *  action). The 'theme-changed' event keeps the sidebar toggle's label truthful
  *  - its local state would otherwise keep showing the stale direction. */
 export const toggleTheme = () => {
@@ -34,7 +34,7 @@ export const toggleTheme = () => {
 export const ThemeToggle: React.FC = () => {
   const [theme, setTheme] = useState<Theme>(readTheme);
 
-  // [discover] Re-read when toggleTheme() (the ⌘K palette) flips the key -
+  // Re-read when toggleTheme() (the ⌘K palette) flips the key -
   // otherwise this button points the wrong way until it is clicked itself.
   useEffect(() => {
     const onChanged = () => setTheme(readTheme());

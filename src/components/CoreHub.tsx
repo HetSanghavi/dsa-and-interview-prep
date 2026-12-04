@@ -43,8 +43,6 @@ import { consumePendingTheoryOpen } from './CommandPalette';
  * sibling library (see DevOpsHub) gets the identical UI by passing its own subject
  * list and id prefix. The prefix is what keeps the two review ladders apart in the
  * one shared ledger - see the `idPrefix` note.
- *
- * Lands at: src/components/CoreHub.tsx
  */
 
 /** Review-ladder id for a flashcard. Index-based, so content updates must APPEND
@@ -170,7 +168,7 @@ export const CoreHub: React.FC<CoreHubProps> = ({
   const [pos, setPos] = useState(0);
   const [showBack, setShowBack] = useState(false);
 
-  // [discover] ⌘K Theory hits land here. The pending request lives in
+  // ⌘K Theory hits land here. The pending request lives in
   // sessionStorage (consumePendingTheoryOpen) so a pick made BEFORE this hub
   // mounted still applies - mount consumes it, no event-timing luck involved.
   // The 'open-theory' event is just the "check now" ping for the mounted case.
@@ -326,7 +324,7 @@ export const CoreHub: React.FC<CoreHubProps> = ({
       </div>
 
       {/* Subject pill row - same navigator pattern as DSAHub's topic strip. The
-          print buttons (feature 50) sit OUTSIDE the scrolling strip so they can
+          print buttons sit OUTSIDE the scrolling strip so they can
           never scroll out of reach; the whole row is chrome, so .no-print keeps
           it off paper. */}
       <div
@@ -362,7 +360,7 @@ export const CoreHub: React.FC<CoreHubProps> = ({
           </button>
         ))}
         </div>
-        {/* Paper revision (feature 50): this page as-is, or the whole deck as a
+        {/* Paper revision: this page as-is, or the whole deck as a
             fold-in-half front/back table (see PrintCards.tsx). */}
         <PrintButton />
         <PrintFlashcardsButton />
@@ -431,7 +429,7 @@ export const CoreHub: React.FC<CoreHubProps> = ({
       </div>
 
       {subTab === 'chapters' && (
-        /* ReadingAids (feature 49): progress bar + back-to-top around the long read */
+        /* ReadingAids: progress bar + back-to-top around the long read */
         <ReadingAids>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
           {/* Summary card, then sections - DSAHub's theory view, applied to a subject */}
@@ -445,11 +443,11 @@ export const CoreHub: React.FC<CoreHubProps> = ({
             </p>
           </div>
 
-          {/* Collapsible per-section (feature 49): CollapsibleSection reproduces the
+          {/* Collapsible per-section: CollapsibleSection reproduces the
               exact glass-card + h3 header this block had. Collapse state is
               session-only useState by design - a fresh visit starts fully open. */}
           {subject.sections.map((section, idx) => (
-            /* [discover] data-theory-section - ⌘K Theory hits scroll here */
+            /* data-theory-section - ⌘K Theory hits scroll here */
             <div key={idx} data-theory-section={idx}>
               <CollapsibleSection title={section.title}>
               <FencedProse text={section.content} />
@@ -682,7 +680,7 @@ export const CoreHub: React.FC<CoreHubProps> = ({
         </div>
       )}
 
-      {/* Print-only paper deck (feature 50) - revealed by the "Print flashcards"
+      {/* Print-only paper deck - revealed by the "Print flashcards"
           button's data-print="cards" stamp; invisible on screen and in normal print. */}
       <FlashcardSheet subject={subject} />
     </div>

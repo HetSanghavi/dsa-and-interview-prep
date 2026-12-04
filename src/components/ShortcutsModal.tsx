@@ -13,8 +13,6 @@ import { Keyboard, X } from 'lucide-react';
  *  - Esc …… every overlay (palette, settings popover, dialogs, this sheet)
  * If a shortcut isn't wired somewhere, it doesn't get a row - a cheat sheet
  * that flatters the app teaches people to stop trusting it.
- *
- * Lands at: src/components/ShortcutsModal.tsx (mounted once, app-wide, in App)
  */
 
 interface Row {

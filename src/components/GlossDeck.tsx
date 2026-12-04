@@ -22,8 +22,6 @@ import {
  * (shared-nothing across tracks): ~the same queue/grade mechanics, re-derived from
  * the same utils/review ledger, so a shaky "invariant" card comes back in 3 days
  * exactly like a shaky DP problem.
- *
- * Lands at: src/components/GlossDeck.tsx  (button atop DSAHub's theory-view glossary card)
  */
 
 /** ORDER IS IDENTITY: review ids are `gloss-<index>`, so a learner's grades live

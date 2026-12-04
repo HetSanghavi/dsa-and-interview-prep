@@ -18,7 +18,6 @@ interface WeeklyCardProps {
 }
 
 /**
- * Lands at: src/components/WeeklyCard.tsx  (Stats grid)
  *
  * The week as one shareable 1200x630 PNG - solves, reviews, focus time, top
  * pattern, streak - drawn in ShareCard's visual language (canvas + live CSS

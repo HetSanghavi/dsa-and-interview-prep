@@ -4,16 +4,14 @@ import { readText, writeText } from '../utils/persistence';
 
 /**
  * "What's new" - a bell beside the sidebar logo with an unread dot, opening a
- * hardcoded changelog. Five waves of features shipped into this app and nothing
- * ever announced itself; a learner who was here in week one has no reason to
+ * hardcoded changelog. Features land in this app without announcing
+ * themselves; a learner who was here in week one has no reason to
  * suspect the palette now runs actions or that flashcards print.
  *
  * The dot compares 'whatsnew-seen' against LATEST and nothing else - no dates,
  * no counts, no server. Opening the panel writes LATEST and the dot dies until
  * a genuinely new release entry lands. Hardcoded is the honest choice here:
  * the changelog ships WITH the code it describes, so they can never disagree.
- *
- * Lands at: src/components/WhatsNew.tsx (rendered from the Sidebar logo row)
  */
 
 const SEEN_KEY = 'whatsnew-seen';
