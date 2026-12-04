@@ -3,17 +3,17 @@ import { Check, Copy } from 'lucide-react';
 import { RunnableCode, type RunnableLanguage } from './RunnableCode';
 
 /**
- * "View in another language" — a language switch for an approach's code block,
+ * "View in another language" - a language switch for an approach's code block,
  * where two of the four languages actually run.
  *
  * Lands at: src/components/LanguagePicker.tsx
  *
  * Python runs on Pyodide (utils/pythonRunner.ts) and Java on CheerpJ, a real
  * WebAssembly JVM, with OpenJDK's javac running inside it (utils/javaRunner.ts).
- * Both are in-browser: this project has no backend judge and wants none — peer
+ * Both are in-browser: this project has no backend judge and wants none - peer
  * review runs off share-links for the same reason.
  *
- * C++ and JavaScript stay read-only, and for different reasons — see the captions
+ * C++ and JavaScript stay read-only, and for different reasons - see the captions
  * below, which say which reason applies rather than repeating one blanket excuse.
  * Every port here was hand-translated and execution-verified against the same test
  * assertions as the Python version before shipping, whether or not this app can run
@@ -21,7 +21,7 @@ import { RunnableCode, type RunnableLanguage } from './RunnableCode';
  *
  * `translations` is sparse by design (dsaCodeTranslations.json covers Java and C++
  * for all 191 questions but JavaScript for only a handful, and every entry hangs off
- * that question's Optimal approach alone) — a language with no entry for this approach
+ * that question's Optimal approach alone) - a language with no entry for this approach
  * shows an honest empty state, never a silent fallback.
  */
 
@@ -41,9 +41,9 @@ const READ_ONLY_REASON: Record<string, string> = {
     'Read-only. No C++ engine runs these correctly in a browser: the lightweight in-browser ' +
     'compilers ship no standard library, and every solution here leans on <vector>, <string> ' +
     'or <algorithm>. A full Clang/WASM toolchain would be a bigger download than the JVM and ' +
-    'still needs a server to build against — so this is a port to read and copy, not to run.',
+    'still needs a server to build against - so this is a port to read and copy, not to run.',
   javascript:
-    'Read-only. Nothing technical stops a browser running its own language — the app just has ' +
+    'Read-only. Nothing technical stops a browser running its own language - the app just has ' +
     'no test harness for JavaScript, and a Run button with nothing checking the answer would ' +
     'promise more than it delivers. Python and Java are the two tracks that get executed.',
 };
@@ -51,7 +51,7 @@ const READ_ONLY_REASON: Record<string, string> = {
 interface LanguagePickerProps {
   pythonCode: string;
   translations?: Record<string, string>;
-  /** Seeds the Java harness's `main` call — see RunnableCode / javaHarness. */
+  /** Seeds the Java harness's `main` call - see RunnableCode / javaHarness. */
   examples?: { input: string; output?: string }[];
 }
 
@@ -129,8 +129,8 @@ export const LanguagePicker: React.FC<LanguagePickerProps> = ({ pythonCode, tran
           }}
         >
           Not yet translated into {LANGUAGES.find((l) => l.key === lang)?.label} for this approach.
-          Ports are written against each question's <em>Optimal</em> approach — Java and C++ cover
-          all 191 of those, JavaScript only a handful — so the Brute Force and Better cards stay
+          Ports are written against each question's <em>Optimal</em> approach - Java and C++ cover
+          all 191 of those, JavaScript only a handful - so the Brute Force and Better cards stay
           Python-only.
         </div>
       )}

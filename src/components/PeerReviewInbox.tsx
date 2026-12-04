@@ -13,7 +13,7 @@ interface PeerReviewInboxProps {
 }
 
 /**
- * The receiving end of a peer-review link (utils/peerReview.ts) — both directions
+ * The receiving end of a peer-review link (utils/peerReview.ts) - both directions
  * of it. A request (#pr=..., kind:'request') shows a friend's code and their
  * question, with a feedback box that generates a reply link back. A response
  * (kind:'response') shows that reply once it comes back.
@@ -30,7 +30,7 @@ export const PeerReviewInbox: React.FC<PeerReviewInboxProps> = ({ onOpenDsa, onO
   if (!payload) return null;
 
   // Drop #pr=... so a reload (or a copied address bar) doesn't re-offer the same
-  // review forever — same reasoning and shape as ChallengeInvite's clearHash,
+  // review forever - same reasoning and shape as ChallengeInvite's clearHash,
   // called from action handlers rather than unconditionally every render.
   const clearHash = () => {
     try {
@@ -57,7 +57,7 @@ export const PeerReviewInbox: React.FC<PeerReviewInboxProps> = ({ onOpenDsa, onO
   const sendReply = () => {
     const url = buildReviewResponseUrl(payload.questionTitle, payload.code, feedback);
     const fallback = () => { window.prompt('Copy this reply link:', url ?? ''); };
-    clearHash(); // the reply is generated — a reload shouldn't re-offer the same request
+    clearHash(); // the reply is generated - a reload shouldn't re-offer the same request
     if (!url) { fallback(); return; }
     if (navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(url).then(() => {
@@ -71,7 +71,7 @@ export const PeerReviewInbox: React.FC<PeerReviewInboxProps> = ({ onOpenDsa, onO
 
   const codeBlockStyle: React.CSSProperties = {
     width: '100%', maxHeight: '260px', overflow: 'auto', padding: '0.85rem',
-    borderRadius: '8px', background: '#090d16', border: '1px solid hsl(var(--border-color))',
+    borderRadius: '8px', background: '#0d0d0d', border: '1px solid hsl(var(--border-color))',
     fontFamily: 'var(--font-mono, monospace)', fontSize: '0.8rem', lineHeight: 1.5,
     color: 'hsl(var(--secondary))', whiteSpace: 'pre-wrap', wordBreak: 'break-word',
   };
@@ -87,7 +87,7 @@ export const PeerReviewInbox: React.FC<PeerReviewInboxProps> = ({ onOpenDsa, onO
         zIndex: 145, width: 'min(94vw, 560px)', maxHeight: '85vh', overflowY: 'auto',
         padding: '1.25rem 1.5rem', borderRadius: '16px',
         border: '1px solid hsl(var(--secondary))',
-        boxShadow: '0 12px 32px hsl(var(--secondary) / 0.25)',
+        boxShadow: '0 12px 32px hsl(0 0% 0% / 0.4)',
         display: 'flex', flexDirection: 'column', gap: '0.85rem',
       }}
     >

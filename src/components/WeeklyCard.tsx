@@ -13,15 +13,15 @@ import { readReviews, todayISO } from '../utils/review';
 import { readFocusLog } from '../utils/focusLog';
 
 interface WeeklyCardProps {
-  /** Bumped by Stats whenever the tab re-activates — cue to re-read storage. */
+  /** Bumped by Stats whenever the tab re-activates - cue to re-read storage. */
   refresh: number;
 }
 
 /**
  * Lands at: src/components/WeeklyCard.tsx  (Stats grid)
  *
- * The week as one shareable 1200x630 PNG — solves, reviews, focus time, top
- * pattern, streak — drawn in ShareCard's visual language (canvas + live CSS
+ * The week as one shareable 1200x630 PNG - solves, reviews, focus time, top
+ * pattern, streak - drawn in ShareCard's visual language (canvas + live CSS
  * tokens) but answering a different question: ShareCard is "how far am I
  * overall", this is "what did THIS week cost me". Weekly numbers are the ones
  * an accountability partner can actually check you on.
@@ -32,7 +32,7 @@ interface WeeklyCardProps {
  *  - solved counts are SETS with no timeline, so "solved this week" is measured
  *    against a baseline stamped under 'weekly-mark' on the first visit of each
  *    week (same trick planEngine uses). Open the app on Wednesday for the first
- *    time and the count starts from Wednesday — it undercounts rather than
+ *    time and the count starts from Wednesday - it undercounts rather than
  *    invents, and the card's caption says so.
  */
 
@@ -65,7 +65,7 @@ const isWeeklyMark = (v: unknown): v is WeeklyMark =>
   typeof (v as WeeklyMark).dsa === 'number' &&
   typeof (v as WeeklyMark).sql === 'number';
 
-// Monday-anchored week, local time — calendar-component arithmetic so a DST
+// Monday-anchored week, local time - calendar-component arithmetic so a DST
 // switch can't shift the boundary (same reasoning as StudyHeatmap's shiftDays).
 const mondayISO = (): string => {
   const now = new Date();
@@ -87,7 +87,7 @@ const fmtMinutes = (m: number): string =>
   m >= 60 ? `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m` : `${m}m`;
 
 /** Resolve a design token at draw time (ShareCard's approach, duplicated on
- *  purpose — ShareCard keeps its helper private, and a two-line copy beats a
+ *  purpose - ShareCard keeps its helper private, and a two-line copy beats a
  *  cross-component export for something this small). */
 const token = (name: string, alpha?: number): string => {
   const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -95,7 +95,7 @@ const token = (name: string, alpha?: number): string => {
   return alpha !== undefined ? `hsl(${v} / ${alpha})` : `hsl(${v})`;
 };
 
-/** Ellipsize to fit — canvas text does not wrap, it just runs off the card. */
+/** Ellipsize to fit - canvas text does not wrap, it just runs off the card. */
 const fitText = (ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string => {
   if (ctx.measureText(text).width <= maxWidth) return text;
   let t = text;
@@ -104,7 +104,7 @@ const fitText = (ctx: CanvasRenderingContext2D, text: string, maxWidth: number):
 };
 
 /** Read every source, stamp the weekly baseline if this is the week's first
- *  visit, and return the numbers. Called from an effect — it can write. */
+ *  visit, and return the numbers. Called from an effect - it can write. */
 const computeWeek = (): WeekSummary => {
   const weekStart = mondayISO();
   const weekEnd = addDaysISO(weekStart, 6);
@@ -128,7 +128,7 @@ const computeWeek = (): WeekSummary => {
     (r?.history ?? []).forEach((h) => {
       if (!h || h.on < weekStart || h.on > weekEnd) return;
       reviewCount += 1;
-      // Primary pattern, topic as fallback — same labeling stance as the digest.
+      // Primary pattern, topic as fallback - same labeling stance as the digest.
       const label = byId.get(id)?.patterns?.[0] ?? byId.get(id)?.topic;
       if (label) patternCounts.set(label, (patternCounts.get(label) ?? 0) + 1);
     });
@@ -210,7 +210,7 @@ const draw = (s: WeekSummary): HTMLCanvasElement => {
     ['Reviews cleared', `${s.reviews}`],
     ['Focused time', fmtMinutes(s.focusMin)],
     ['Current streak', `${s.streak} day${s.streak === 1 ? '' : 's'}`],
-    ['Busiest pattern', s.topPattern ?? '—'],
+    ['Busiest pattern', s.topPattern ?? '-'],
   ];
   let y = 150;
   rows.forEach(([label, value]) => {
@@ -222,7 +222,7 @@ const draw = (s: WeekSummary): HTMLCanvasElement => {
     ctx.font = '700 38px system-ui, sans-serif';
     ctx.fillText(fitText(ctx, value, colW), colX, y + 44);
 
-    // Hairline under each row — structure without chrome.
+    // Hairline under each row - structure without chrome.
     ctx.strokeStyle = token('--border-color', 0.8);
     ctx.beginPath();
     ctx.moveTo(colX, y + 62);
@@ -264,7 +264,7 @@ export const WeeklyCard: React.FC<WeeklyCardProps> = ({ refresh }) => {
   }, [refresh]);
 
   // Same share-or-download probe as ShareCard: files-capable navigator.share on
-  // most mobile browsers, a plain PNG download everywhere else — and the button
+  // most mobile browsers, a plain PNG download everywhere else - and the button
   // says which one it will do before it is pressed.
   const canShareFiles = useMemo(() => {
     try {
@@ -305,7 +305,7 @@ export const WeeklyCard: React.FC<WeeklyCardProps> = ({ refresh }) => {
     a.download = 'striver-weekly.png';
     a.click();
     URL.revokeObjectURL(url);
-    setNote('Saved striver-weekly.png — the week, in one image.');
+    setNote('Saved striver-weekly.png - the week, in one image.');
   };
 
   return (
@@ -350,7 +350,7 @@ export const WeeklyCard: React.FC<WeeklyCardProps> = ({ refresh }) => {
 
       <p style={{ fontSize: '0.68rem', color: 'hsl(var(--text-muted))', lineHeight: 1.5 }}>
         Reviews and focus time are exact (dated logs). Solves are counted from your first
-        visit each week — solved ids carry no dates, so a week you started on Wednesday is
+        visit each week - solved ids carry no dates, so a week you started on Wednesday is
         undercounted, never invented. Week runs Mon–Sun.
       </p>
     </div>

@@ -2,14 +2,14 @@ import React, { useState } from 'react';
 import { Boxes, SkipBack, SkipForward } from 'lucide-react';
 
 /**
- * Python memory diagrams — names, arrows, objects, stepped one statement at a time.
+ * Python memory diagrams - names, arrows, objects, stepped one statement at a time.
  *
  * Lands at: src/components/PyMemoryDiagram.tsx
  *
  * Half of every "why did my list change?!" bug is the same misconception: that a
  * Python variable IS a box holding a value. It is a name tag on an object. Four
- * curated scenarios walk the classic traps — aliasing, .copy(), shallow copy of
- * nested lists, string rebinding — with the actual name→object arrows drawn, one
+ * curated scenarios walk the classic traps - aliasing, .copy(), shallow copy of
+ * nested lists, string rebinding - with the actual name→object arrows drawn, one
  * honest sentence per step. Curated and hardcoded on purpose: these four cover
  * the misconception; a general-purpose memory tracer would bury it.
  */
@@ -32,7 +32,7 @@ interface MemStep {
   sentence: string;
   names: { name: string; ref: string }[];
   objects: MemObj[];
-  /** Object ids / names whose state this step changed — drawn hot. */
+  /** Object ids / names whose state this step changed - drawn hot. */
   changed: string[];
 }
 
@@ -56,14 +56,14 @@ const SCENARIOS: Scenario[] = [
       },
       {
         code: 'b = a',
-        sentence: 'No copy happened — b is a second label on the SAME object.',
+        sentence: 'No copy happened - b is a second label on the SAME object.',
         names: [{ name: 'a', ref: 'L1' }, { name: 'b', ref: 'L1' }],
         objects: [{ id: 'L1', label: 'list', cells: [{ text: '1' }, { text: '2' }, { text: '3' }] }],
         changed: ['b'],
       },
       {
         code: 'b.append(4)',
-        sentence: 'Mutating through b changed the one shared list — a sees the 4 too.',
+        sentence: 'Mutating through b changed the one shared list - a sees the 4 too.',
         names: [{ name: 'a', ref: 'L1' }, { name: 'b', ref: 'L1' }],
         objects: [{ id: 'L1', label: 'list', cells: [{ text: '1' }, { text: '2' }, { text: '3' }, { text: '4' }] }],
         changed: ['L1'],
@@ -83,7 +83,7 @@ const SCENARIOS: Scenario[] = [
       },
       {
         code: 'b = a.copy()',
-        sentence: 'copy() builds a NEW list object with the same elements — two boxes now.',
+        sentence: 'copy() builds a NEW list object with the same elements - two boxes now.',
         names: [{ name: 'a', ref: 'L1' }, { name: 'b', ref: 'L2' }],
         objects: [
           { id: 'L1', label: 'list', cells: [{ text: '1' }, { text: '2' }, { text: '3' }] },
@@ -93,7 +93,7 @@ const SCENARIOS: Scenario[] = [
       },
       {
         code: 'b.append(4)',
-        sentence: 'Only the copy changed — a’s object was never touched.',
+        sentence: 'Only the copy changed - a’s object was never touched.',
         names: [{ name: 'a', ref: 'L1' }, { name: 'b', ref: 'L2' }],
         objects: [
           { id: 'L1', label: 'list', cells: [{ text: '1' }, { text: '2' }, { text: '3' }] },
@@ -120,7 +120,7 @@ const SCENARIOS: Scenario[] = [
       },
       {
         code: 'b = a.copy()',
-        sentence: 'The copy is a new OUTER list — but its slots point at the SAME inner lists.',
+        sentence: 'The copy is a new OUTER list - but its slots point at the SAME inner lists.',
         names: [{ name: 'a', ref: 'O1' }, { name: 'b', ref: 'O2' }],
         objects: [
           { id: 'O1', label: 'list', cells: [{ text: '•', ref: 'I1' }, { text: '•', ref: 'I2' }] },
@@ -157,14 +157,14 @@ const SCENARIOS: Scenario[] = [
       },
       {
         code: 't = s',
-        sentence: 'Two names, one string object — exactly like the list aliasing case.',
+        sentence: 'Two names, one string object - exactly like the list aliasing case.',
         names: [{ name: 's', ref: 'S1' }, { name: 't', ref: 'S1' }],
         objects: [{ id: 'S1', label: 'str', cells: [{ text: '"hi"' }] }],
         changed: ['t'],
       },
       {
         code: 's = s + "!"',
-        sentence: 'Strings are immutable: + built a NEW object and s was REBOUND to it. t still points at "hi" — nothing was mutated.',
+        sentence: 'Strings are immutable: + built a NEW object and s was REBOUND to it. t still points at "hi" - nothing was mutated.',
         names: [{ name: 's', ref: 'S2' }, { name: 't', ref: 'S1' }],
         objects: [
           { id: 'S1', label: 'str', cells: [{ text: '"hi"' }] },

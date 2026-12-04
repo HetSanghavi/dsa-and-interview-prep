@@ -3,7 +3,7 @@ import { GitCompare, ChevronUp } from 'lucide-react';
 
 interface SolutionDiffProps {
   /** Context line above the diff. The default speaks for the playground's passing
-   *  case; BugHunt overrides it — its learner code may still be the buggy one. */
+   *  case; BugHunt overrides it - its learner code may still be the buggy one. */
   caption?: React.ReactNode;
   /** The attempt that just passed the tests. */
   learnerCode: string;
@@ -14,7 +14,7 @@ interface SolutionDiffProps {
 /**
  * Passing the tests proves the solution is CORRECT; it says nothing about whether it
  * is the solution you would want to produce on a whiteboard. Once the green banner is
- * up, this offers a line-level look at what the reference does differently — the point
+ * up, this offers a line-level look at what the reference does differently - the point
  * is not "yours is wrong" but "here is a tighter phrasing you might steal".
  */
 
@@ -25,7 +25,7 @@ interface DiffOp {
 }
 
 /**
- * Longest-common-subsequence over lines — the textbook diff. Both inputs are
+ * Longest-common-subsequence over lines - the textbook diff. Both inputs are
  * solution-sized (tens of lines), so the O(n·m) table is a few thousand cells and
  * costs microseconds; nothing fancier is warranted. Suffix formulation (lcs[i][j] =
  * LCS of a[i..] vs b[j..]) so the walk that emits ops runs forward, in display order.
@@ -77,7 +77,7 @@ const ROW_STYLE: Record<DiffKind, { bg: string; border: string; marker: string; 
 export const SolutionDiff: React.FC<SolutionDiffProps> = ({
   learnerCode,
   solutionCode,
-  caption = 'Both are correct — the tests said so. Read the violet lines for phrasings worth adopting; different is not wrong.',
+  caption = 'Both are correct - the tests said so. Read the violet lines for phrasings worth adopting; different is not wrong.',
 }) => {
   const [open, setOpen] = useState(false);
 
@@ -135,7 +135,7 @@ export const SolutionDiff: React.FC<SolutionDiffProps> = ({
 
       {identical ? (
         <p style={{ fontSize: '0.8rem', color: 'hsl(var(--easy))', fontWeight: 600 }}>
-          Line for line, your solution matches the reference. Nothing to steal — this one is yours.
+          Line for line, your solution matches the reference. Nothing to steal - this one is yours.
         </p>
       ) : (
         <>
@@ -168,7 +168,7 @@ export const SolutionDiff: React.FC<SolutionDiffProps> = ({
                   }}
                 >
                   {/* The tint carries the meaning; the marker is a bonus for anyone
-                      who can't tell the tints apart. Hidden from screen readers —
+                      who can't tell the tints apart. Hidden from screen readers -
                       "+ minus plus" read aloud per line is noise, not information. */}
                   <span aria-hidden="true" style={{ width: '1ch', flexShrink: 0, color: s.border === 'transparent' ? 'transparent' : s.border }}>
                     {s.marker}

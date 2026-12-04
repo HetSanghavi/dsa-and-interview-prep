@@ -20,7 +20,7 @@ import {
  * The SettingsPanel's "your data can always come back" section (features 35–36):
  * the daily-snapshot restore list and the profile switcher, both riding the
  * same utils/snapshots store and the same restoreEntries() path every other
- * restore in the app uses — one replace-all semantic, one rollback guarantee.
+ * restore in the app uses - one replace-all semantic, one rollback guarantee.
  *
  * Every restore confirm embeds compareBackups()'s counts line (feature 39), so
  * "which of these is the good one?" is answered inside the dialog instead of
@@ -96,7 +96,7 @@ export const DataSafety: React.FC = () => {
   const restoreSnapshot = async (date: string) => {
     const entries = await readSnapshotEntries(date);
     if (!entries) {
-      setNote('That snapshot could not be read — the browser may have evicted it. The other rows may still work.');
+      setNote('That snapshot could not be read - the browser may have evicted it. The other rows may still work.');
       return;
     }
     // The diff guard (feature 39): counts + OLDER/NEWER verdict inside the
@@ -122,14 +122,14 @@ export const DataSafety: React.FC = () => {
       return;
     }
     if (!(await saveProfile(name))) {
-      setNote('Could not save the profile — this browser may be blocking IndexedDB (private window?).');
+      setNote('Could not save the profile - this browser may be blocking IndexedDB (private window?).');
       return;
     }
     // Naming the current data ALSO claims it: this browser's live progress now
     // belongs to that profile, which is what makes switching later safe.
     setActiveProfile(name);
     setDraft('');
-    setNote(`Saved what's here as "${name}" — now the active profile.`);
+    setNote(`Saved what's here as "${name}" - now the active profile.`);
     refresh();
   };
 
@@ -137,24 +137,24 @@ export const DataSafety: React.FC = () => {
     if (!active) {
       // Refusing is the safety: with no active profile there is nowhere to
       // save the current data, so switching would silently destroy it.
-      setNote('First save what is here as a profile (box below) — otherwise switching would overwrite it with no way back.');
+      setNote('First save what is here as a profile (box below) - otherwise switching would overwrite it with no way back.');
       return;
     }
     const entries = await readProfileEntries(name);
     if (!entries) {
-      setNote(`Profile "${name}" could not be read — nothing was changed.`);
+      setNote(`Profile "${name}" could not be read - nothing was changed.`);
       return;
     }
     if (
       !window.confirm(
-        `Switch to "${name}"?\n\nEverything on this browser is saved into "${active}" first, then "${name}" takes over and the page reloads. Nothing is merged — profiles trade places whole.\n\n${compareBackups(entries)}`,
+        `Switch to "${name}"?\n\nEverything on this browser is saved into "${active}" first, then "${name}" takes over and the page reloads. Nothing is merged - profiles trade places whole.\n\n${compareBackups(entries)}`,
       )
     )
       return;
-    // Save BEFORE restore, and abort if it fails — the whole promise of the
+    // Save BEFORE restore, and abort if it fails - the whole promise of the
     // switcher is that the outgoing person's progress is banked first.
     if (!(await saveProfile(active))) {
-      setNote(`Could not bank the current data into "${active}" — switch cancelled, nothing changed.`);
+      setNote(`Could not bank the current data into "${active}" - switch cancelled, nothing changed.`);
       return;
     }
     if (!restoreEntries(entries)) {
@@ -168,11 +168,11 @@ export const DataSafety: React.FC = () => {
   const removeProfile = async (name: string) => {
     const suffix =
       name === active
-        ? ' Your live progress on this browser stays — only the banked copy goes.'
+        ? ' Your live progress on this browser stays - only the banked copy goes.'
         : ' The copy banked under that name is gone for good.';
     if (!window.confirm(`Delete profile "${name}"?${suffix}`)) return;
     if (!(await deleteProfile(name))) {
-      setNote('Could not delete — this browser may be blocking IndexedDB.');
+      setNote('Could not delete - this browser may be blocking IndexedDB.');
       return;
     }
     // The pointer must not name a profile that no longer exists; clearing it
@@ -205,10 +205,10 @@ export const DataSafety: React.FC = () => {
         </span>
         <span style={hint}>
           Once a day, opening the app quietly banks a full copy of your progress here. The last 7 are
-          kept — the net under every restore button in this app.
+          kept - the net under every restore button in this app.
         </span>
         {snaps.length === 0 ? (
-          <span style={hint}>No snapshots yet — the next app open writes the first one.</span>
+          <span style={hint}>No snapshots yet - the next app open writes the first one.</span>
         ) : (
           snaps.map(s => (
             <div key={s.date} style={rowStyle}>
@@ -235,10 +235,10 @@ export const DataSafety: React.FC = () => {
         </span>
         <span style={hint}>
           Sharing this laptop? Each person keeps a named copy. Switching banks everything into the
-          active profile, loads the other one whole, and reloads — nothing is merged.
+          active profile, loads the other one whole, and reloads - nothing is merged.
         </span>
         <span style={{ ...hint, fontWeight: 700, color: 'hsl(var(--text-secondary))' }}>
-          Active: {active ? `"${active}"` : 'none yet — what is here has no profile'}
+          Active: {active ? `"${active}"` : 'none yet - what is here has no profile'}
         </span>
         {profiles.map(p => (
           <div key={p.name} style={rowStyle}>

@@ -3,13 +3,13 @@
  *
  * The review queue answers "what should I do next?"; this answers "what actually
  * happened?". The window is seven days because one bad day reads as noise and one bad
- * week reads as a pattern — and naming the pattern ("all three blanks are Monotonic
+ * week reads as a pattern - and naming the pattern ("all three blanks are Monotonic
  * Stack") is what turns a list of failures into tomorrow's session plan.
  *
  * Everything here is read-only. Review history is this codebase's own; focus and drill
  * logs belong to their features and may be absent or shaped differently across
  * versions, so the extractors duck-type dates and durations and silently drop what
- * they cannot read — a digest that crashes on someone else's key is worse than a
+ * they cannot read - a digest that crashes on someone else's key is worse than a
  * digest missing a line.
  */
 import { dsaQuestions } from '../data/dsaQuestions';
@@ -67,12 +67,12 @@ const minutesOf = (entry: unknown): number => {
   return 0;
 };
 
-// "all three are Monotonic Stack" lands harder than "all 3" — but only for counts
+// "all three are Monotonic Stack" lands harder than "all 3" - but only for counts
 // small enough that a word still reads faster than a numeral.
 const spell = (n: number): string =>
   ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] ?? String(n);
 
-/** Pure core — takes its inputs, touches no storage, so it is directly testable. */
+/** Pure core - takes its inputs, touches no storage, so it is directly testable. */
 export const buildWeeklyDigest = (inputs: DigestInputs, today = todayISO()): string[] => {
   const days = windowDays(today);
   const byId = new Map(dsaQuestions.map(q => [q.id, q]));
@@ -96,7 +96,7 @@ export const buildWeeklyDigest = (inputs: DigestInputs, today = todayISO()): str
   const headlines: string[] = [];
 
   if (events.length === 0) {
-    headlines.push('No recall ratings in the last 7 days — the review ladder only schedules what you grade.');
+    headlines.push('No recall ratings in the last 7 days - the review ladder only schedules what you grade.');
   } else {
     // Group the blanks by pattern: three scattered failures are noise, three failures
     // on one pattern are a diagnosis.
@@ -105,10 +105,10 @@ export const buildWeeklyDigest = (inputs: DigestInputs, today = todayISO()): str
     const top = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
 
     let clause = '';
-    if (blanked.length === 0) clause = " — nothing blanked. That's the week you want";
-    else if (blanked.length === 1) clause = ` — the one that got away is ${byId.get(blanked[0])?.title ?? 'no longer on the sheet'}`;
-    else if (top && top[1] === blanked.length) clause = ` — all ${spell(blanked.length)} are ${top[0]}`;
-    else if (top && top[1] >= 2) clause = ` — ${spell(top[1])} of them are ${top[0]}`;
+    if (blanked.length === 0) clause = " - nothing blanked. That's the week you want";
+    else if (blanked.length === 1) clause = ` - the one that got away is ${byId.get(blanked[0])?.title ?? 'no longer on the sheet'}`;
+    else if (top && top[1] === blanked.length) clause = ` - all ${spell(blanked.length)} are ${top[0]}`;
+    else if (top && top[1] >= 2) clause = ` - ${spell(top[1])} of them are ${top[0]}`;
     headlines.push(`You reviewed ${events.length} and blanked on ${blanked.length}${clause}.`);
 
     if (shaky.length > 0) {
@@ -117,7 +117,7 @@ export const buildWeeklyDigest = (inputs: DigestInputs, today = todayISO()): str
       const sTop = [...sCounts.entries()].sort((a, b) => b[1] - a[1])[0]!;
       headlines.push(
         sTop[1] >= 2
-          ? `${shaky.length} came out shaky — ${sTop[0]} keeps needing a second look.`
+          ? `${shaky.length} came out shaky - ${sTop[0]} keeps needing a second look.`
           : `${shaky.length} came out shaky; the spacing is holding ${shaky.length === 1 ? 'it' : 'them'} right at the edge, which is where it works.`,
       );
     }
@@ -131,7 +131,7 @@ export const buildWeeklyDigest = (inputs: DigestInputs, today = todayISO()): str
   if (focus.length > 0) {
     const mins = Math.round(focus.reduce<number>((sum, e) => sum + minutesOf(e), 0));
     headlines.push(
-      `${focus.length} focus session${focus.length === 1 ? '' : 's'} logged${mins > 0 ? ` — about ${mins} minutes of deliberate work` : ''}.`,
+      `${focus.length} focus session${focus.length === 1 ? '' : 's'} logged${mins > 0 ? ` - about ${mins} minutes of deliberate work` : ''}.`,
     );
   }
 
@@ -154,7 +154,7 @@ export const buildWeeklyDigest = (inputs: DigestInputs, today = todayISO()): str
 const isUnknownArray = (v: unknown): v is unknown[] => Array.isArray(v);
 
 /** First non-empty array among the candidate keys wins. The keys are owned by the
- *  focus/drill features — the digest reads whichever exists and shrugs if none do. */
+ *  focus/drill features - the digest reads whichever exists and shrugs if none do. */
 const readFirstLog = (...keys: string[]): unknown[] => {
   for (const key of keys) {
     const v = readJson<unknown[]>(key, [], isUnknownArray);

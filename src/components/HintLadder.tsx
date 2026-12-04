@@ -10,19 +10,19 @@ interface HintLadderProps {
 }
 
 /**
- * Three hints, each cut AT RUNTIME from explanations the question already ships —
+ * Three hints, each cut AT RUNTIME from explanations the question already ships -
  * the brute-force intuition, the optimal intuition, the optimal algorithm's opening
  * steps. Slicing existing prose keeps hints honest (they cannot drift from the
  * solution they summarise) and free (nobody writes or maintains hint copy).
  *
  * The ladder is strictly sequential and every unlock is counted, because a hint you
- * took is information the interviewer did not give you — the rating card surfaces
+ * took is information the interviewer did not give you - the rating card surfaces
  * the count so "Got it" cannot quietly mean "got it after three hints".
  */
 
 const HINT_COUNT = 3;
 
-/** How many hints were taken on this question — RecallRating shows this via the
+/** How many hints were taken on this question - RecallRating shows this via the
  *  page, so the count has to survive a reload the same way the rating does. */
 export const readHintsUsed = (questionId: string): number => {
   const n = Number.parseInt(readText(`hints-${questionId}`), 10);
@@ -30,7 +30,7 @@ export const readHintsUsed = (questionId: string): number => {
 };
 
 /** First `count` sentences. Abbreviations like "e.g." occasionally end a sentence
- *  early — for a hint, stopping a little short is the right failure mode. */
+ *  early - for a hint, stopping a little short is the right failure mode. */
 const firstSentences = (text: string, count: number): string => {
   const sentences = text.match(/[^.!?]*[.!?]+(?:\s+|$)/g);
   if (!sentences || sentences.length === 0) return text.trim();
@@ -45,7 +45,7 @@ const firstNumberedSteps = (algorithm: string, count: number): string => {
   return picked.map(s => s.trim()).join('\n');
 };
 
-/** Real, non-blank, non-boilerplate lines — a stub with just `pass` or a bare
+/** Real, non-blank, non-boilerplate lines - a stub with just `pass` or a bare
  *  signature has nothing to analyze yet, and guessing at it would just be noise. */
 const isSparse = (code: string): boolean => {
   const real = code
@@ -57,7 +57,7 @@ const isSparse = (code: string): boolean => {
 
 const hasReturn = (code: string): boolean => code.split('\n').some(l => /\breturn\b/.test(l.replace(/#.*/, '')));
 
-/** Max simultaneous loop nesting by indentation — a heuristic, not a parser, but a
+/** Max simultaneous loop nesting by indentation - a heuristic, not a parser, but a
  *  conservative one: it only counts a loop as nested inside another when its own
  *  indent is strictly deeper than the still-open outer loop's header. Sequential
  *  (non-nested) loops at the same indent correctly come back as depth 1. */
@@ -67,7 +67,7 @@ const maxLoopDepth = (code: string): number => {
   for (const raw of code.split('\n')) {
     const line = raw.replace(/#.*/, '');
     // A blank line (or one that was nothing but a comment) has indent 0, which would
-    // otherwise close every open loop — so normally-formatted code with a breather
+    // otherwise close every open loop - so normally-formatted code with a breather
     // between an outer loop and its inner one measured as depth 1. Nothing that
     // carries no code carries block structure either, so skip it outright.
     if (!line.trim()) continue;
@@ -88,7 +88,7 @@ const hasLengthOrEmptinessCheck = (code: string): boolean => /\blen\s*\(|\bnot\s
 
 type AttemptAnalysis = { kind: 'sparse' } | { kind: 'clean' } | { kind: 'nudge'; message: string };
 
-/** Rule-based, not AI — every check here is mechanical and explainable, which is
+/** Rule-based, not AI - every check here is mechanical and explainable, which is
  *  the deliberate trade: no server, no API key, nothing about the learner's code
  *  ever leaves this browser, and a nudge can be wrong but never invents a claim
  *  about code it didn't actually look at. Checks run in priority order; the first
@@ -96,24 +96,24 @@ type AttemptAnalysis = { kind: 'sparse' } | { kind: 'clean' } | { kind: 'nudge';
 const analyzeAttempt = (code: string, optimal: Approach, edgeCases: string[]): AttemptAnalysis => {
   if (isSparse(code)) return { kind: 'sparse' };
   if (!hasReturn(code)) {
-    return { kind: 'nudge', message: "This doesn't return anything yet — even a placeholder return keeps you honest about what the final answer should look like." };
+    return { kind: 'nudge', message: "This doesn't return anything yet - even a placeholder return keeps you honest about what the final answer should look like." };
   }
   const optimalText = `${optimal.intuition} ${optimal.algorithm}`;
   // A nested loop is EXPECTED wherever the optimal complexity itself already implies
-  // multiplicative or worse work — any of ^, **, *, or ! in the Big-O string, which
+  // multiplicative or worse work - any of ^, **, *, or ! in the Big-O string, which
   // covers self-quadratic (N^2), genuinely 2D problems (M * N, common in this sheet's
   // matrix questions), cubic, exponential and factorial alike. Only flag a nested loop
-  // against a complexity with NONE of those — the ones that are plausibly linear/log
+  // against a complexity with NONE of those - the ones that are plausibly linear/log
   // and shouldn't have earned a nested loop at all.
   const nestedLoopExpected = /[*^!]/.test(optimal.complexity.time);
   if (maxLoopDepth(code) >= 2 && !nestedLoopExpected) {
-    return { kind: 'nudge', message: `There's a nested loop in your code, but the optimal approach here runs in ${optimal.complexity.time} — see if a lookup structure can replace the inner loop.` };
+    return { kind: 'nudge', message: `There's a nested loop in your code, but the optimal approach here runs in ${optimal.complexity.time} - see if a lookup structure can replace the inner loop.` };
   }
   if (mentionsHashStructure(optimalText) && !usesHashStructure(code)) {
-    return { kind: 'nudge', message: 'The optimal approach leans on a hash-based structure (a dict or a set) — nothing in your code references one yet.' };
+    return { kind: 'nudge', message: 'The optimal approach leans on a hash-based structure (a dict or a set) - nothing in your code references one yet.' };
   }
   if (mentionsEmptyEdgeCase(edgeCases) && !hasLengthOrEmptinessCheck(code)) {
-    return { kind: 'nudge', message: "One of this problem's known edge cases is an empty input — nothing in your code seems to check for that yet." };
+    return { kind: 'nudge', message: "One of this problem's known edge cases is an empty input - nothing in your code seems to check for that yet." };
   }
   return { kind: 'clean' };
 };
@@ -121,18 +121,18 @@ const analyzeAttempt = (code: string, optimal: Approach, edgeCases: string[]): A
 export const HintLadder: React.FC<HintLadderProps> = ({ question, onUnlock }) => {
   const [unlocked, setUnlocked] = useState<number>(() => readHintsUsed(question.id));
   // null = not checked yet this visit. Read on demand (a button, not a live
-  // watcher) — code-aware hints reacting to every keystroke would be noisy, and
+  // watcher) - code-aware hints reacting to every keystroke would be noisy, and
   // it sidesteps needing a cross-component event just to know the editor changed.
   const [analysis, setAnalysis] = useState<AttemptAnalysis | null>(null);
 
-  // The page can jump between problems while this stays mounted — a stale count
+  // The page can jump between problems while this stays mounted - a stale count
   // (or a stale analysis of a DIFFERENT question's code) would leak across them.
   useEffect(() => {
     setUnlocked(readHintsUsed(question.id));
     setAnalysis(null);
   }, [question.id]);
 
-  // Approaches ship brute-force first, optimal last — the same ordering the page
+  // Approaches ship brute-force first, optimal last - the same ordering the page
   // renders them in. Single-approach questions collapse both onto the one they have.
   const brute = question.approaches[0];
   const optimal =
@@ -193,7 +193,7 @@ export const HintLadder: React.FC<HintLadderProps> = ({ question, onUnlock }) =>
 
       <p style={{ fontSize: '0.78rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.55 }}>
         Each rung gives away less than the solution would. They are counted, and the rating
-        card will remind you — "got it with three hints" and "got it" are different answers.
+        card will remind you - "got it with three hints" and "got it" are different answers.
       </p>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
@@ -231,7 +231,7 @@ export const HintLadder: React.FC<HintLadderProps> = ({ question, onUnlock }) =>
                   }}
                 >
                   <Lightbulb size={13} color="hsl(var(--medium))" />
-                  <span>Unlock hint {i + 1} — {h.label.toLowerCase()}</span>
+                  <span>Unlock hint {i + 1} - {h.label.toLowerCase()}</span>
                 </button>
               ) : (
                 <span
@@ -250,7 +250,7 @@ export const HintLadder: React.FC<HintLadderProps> = ({ question, onUnlock }) =>
         })}
       </div>
 
-      {/* Rule-based, on-demand, reads whatever is in the editor right now — see
+      {/* Rule-based, on-demand, reads whatever is in the editor right now - see
           analyzeAttempt above for exactly what it checks and why. Separate from
           the numbered ladder's count on purpose: this looks at code that's
           already yours, not at a rung of the solution nobody wrote yet. */}
@@ -264,12 +264,12 @@ export const HintLadder: React.FC<HintLadderProps> = ({ question, onUnlock }) =>
         </button>
         {analysis?.kind === 'sparse' && (
           <p className="animate-in" style={{ fontSize: '0.78rem', color: 'hsl(var(--text-muted))', lineHeight: 1.55 }}>
-            There's not enough written yet to say anything useful — write a bit more and check again.
+            There's not enough written yet to say anything useful - write a bit more and check again.
           </p>
         )}
         {analysis?.kind === 'clean' && (
           <p className="animate-in" style={{ fontSize: '0.78rem', color: 'hsl(var(--easy))', lineHeight: 1.55 }}>
-            Nothing obvious jumped out. That's a good sign — or it's early enough that a gap hasn't shown up yet.
+            Nothing obvious jumped out. That's a good sign - or it's early enough that a gap hasn't shown up yet.
           </p>
         )}
         {analysis?.kind === 'nudge' && (
@@ -278,7 +278,7 @@ export const HintLadder: React.FC<HintLadderProps> = ({ question, onUnlock }) =>
           </p>
         )}
         <span style={{ fontSize: '0.68rem', color: 'hsl(var(--text-muted))' }}>
-          A few mechanical checks against what's in the editor right now — not AI, nothing sent
+          A few mechanical checks against what's in the editor right now - not AI, nothing sent
           anywhere. It can miss things or be wrong; it never invents a claim about code it didn't read.
         </span>
       </div>

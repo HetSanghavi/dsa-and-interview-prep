@@ -1136,14 +1136,14 @@
   {
    "input": "root = [1, null, 2, null, 3]\noperations: next(), next(), next(), hasNext()",
    "output": "[1,2,3,False]",
-   "explanation": "This right-skewed tree (1 -> right 2 -> right 3) is already in sorted order, so the three next() calls return 1, 2 and 3, and hasNext() is False once the stack empties — note the stack never holds more than one node here, which is exactly why the iterator needs only O(h) memory."
+   "explanation": "This right-skewed tree (1 -> right 2 -> right 3) is already in sorted order, so the three next() calls return 1, 2 and 3, and hasNext() is False once the stack empties - note the stack never holds more than one node here, which is exactly why the iterator needs only O(h) memory."
   }
  ],
  "dsa-idx-146": [
   {
    "input": "V = 4, adj = [[2], [2], [3], []]  (edges: 0->2, 1->2, 2->3)",
    "output": "[1,0,2,3]",
-   "explanation": "Vertices 0 and 1 are two independent roots that both feed into 2, which feeds into 3; the DFS starts at 0 and finishes 3, then 2, then 0 before it ever visits 1, so reversing the finish order puts 1 first — every edge still points left-to-right (0 at index 1 before 2 at index 2, 1 at index 0 before 2, and 2 before 3), and other orders such as [0, 1, 2, 3] would be equally valid."
+   "explanation": "Vertices 0 and 1 are two independent roots that both feed into 2, which feeds into 3; the DFS starts at 0 and finishes 3, then 2, then 0 before it ever visits 1, so reversing the finish order puts 1 first - every edge still points left-to-right (0 at index 1 before 2 at index 2, 1 at index 0 before 2, and 2 before 3), and other orders such as [0, 1, 2, 3] would be equally valid."
   }
  ],
  "dsa-idx-147": [
@@ -1157,7 +1157,7 @@
   {
    "input": "graph = [[], [], [3], [2]]  (vertices 0 and 1 isolated, single edge 2-3)",
    "output": "True",
-   "explanation": "The graph is disconnected, so the BFS restarts on every component: isolated vertices 0 and 1 have no edges to violate, and the lone edge 2-3 simply puts 2 on RED and 3 on BLUE — with no odd cycle anywhere, the whole graph is bipartite."
+   "explanation": "The graph is disconnected, so the BFS restarts on every component: isolated vertices 0 and 1 have no edges to violate, and the lone edge 2-3 simply puts 2 on RED and 3 on BLUE - with no odd cycle anywhere, the whole graph is bipartite."
   }
  ],
  "dsa-idx-149": [
@@ -1178,28 +1178,28 @@
   {
    "input": "mat = [[0, 2, INF], [INF, 0, -1], [INF, INF, 0]]  (INF = 10^8)",
    "output": "[[0,2,1],[100000000,0,-1],[100000000,100000000,0]]",
-   "explanation": "Allowing vertex 1 as a stopover lets the path 0 -> 1 -> 2 combine into 2 + (-1) = 1, so mat[0][2] drops from INF to 1 — negative edge weights are perfectly fine here as long as no negative cycle exists, and vertex 2 has no outgoing edges so every remaining sentinel stays put."
+   "explanation": "Allowing vertex 1 as a stopover lets the path 0 -> 1 -> 2 combine into 2 + (-1) = 1, so mat[0][2] drops from INF to 1 - negative edge weights are perfectly fine here as long as no negative cycle exists, and vertex 2 has no outgoing edges so every remaining sentinel stays put."
   }
  ],
  "dsa-idx-153": [
   {
    "input": "V = 2, edges = [[0, 1, 7], [0, 1, 2]]  (two parallel edges between 0 and 1)",
    "output": "2",
-   "explanation": "Both edges join the same pair, so after vertex 0 enters the tree the heap holds offers of weight 7 and 2 for vertex 1 and pops the cheaper one first — vertex 1 joins for 2, and the stale 7 offer is skipped because 1 is already visited."
+   "explanation": "Both edges join the same pair, so after vertex 0 enters the tree the heap holds offers of weight 7 and 2 for vertex 1 and pops the cheaper one first - vertex 1 joins for 2, and the stale 7 offer is skipped because 1 is already visited."
   }
  ],
  "dsa-idx-154": [
   {
    "input": "V = 3, edges = [[0, 1, 10], [1, 2, 1], [2, 0, 1]]  (a triangle)",
    "output": "2",
-   "explanation": "Scanning by weight accepts 1-2 (1) and 2-0 (1), which already connects all three vertices with V-1 = 2 edges, so the heaviest edge 0-1 (10) is dropped — its endpoints share a DSU root by then and it would only close a cycle."
+   "explanation": "Scanning by weight accepts 1-2 (1) and 2-0 (1), which already connects all three vertices with V-1 = 2 edges, so the heaviest edge 0-1 (10) is dropped - its endpoints share a DSU root by then and it would only close a cycle."
   }
  ],
  "dsa-idx-161": [
   {
    "input": "amount = 0, coins = [7]",
    "output": "1",
-   "explanation": "There is exactly one way to make 0 — take no coins at all — which is why the DP seeds dp[0] = 1, the base case every larger amount is ultimately counted from."
+   "explanation": "There is exactly one way to make 0 - take no coins at all - which is why the DP seeds dp[0] = 1, the base case every larger amount is ultimately counted from."
   }
  ],
  "dsa-idx-162": [
@@ -1366,7 +1366,7 @@
   {
    "input": "root = [2,35,10]",
    "output": "[45,35,10]",
-   "explanation": "The children already sum to 45, which exceeds the parent's 2, so the parent is lifted to 45 — values may only ever be increased."
+   "explanation": "The children already sum to 45, which exceeds the parent's 2, so the parent is lifted to 45 - values may only ever be increased."
   },
   {
    "input": "root = [50,7,2]",
@@ -1390,7 +1390,7 @@
   {
    "input": "root = [10,5,8]",
    "output": "[8,5,10]",
-   "explanation": "The inorder walk reads 5, 10, 8 — the drop from 10 to 8 exposes the swapped pair, and exchanging just those two values restores the ascending order 5, 8, 10 without changing the tree's shape."
+   "explanation": "The inorder walk reads 5, 10, 8 - the drop from 10 to 8 exposes the swapped pair, and exchanging just those two values restores the ascending order 5, 8, 10 without changing the tree's shape."
   }
  ]
 }

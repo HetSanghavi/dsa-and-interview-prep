@@ -1,9 +1,9 @@
 /**
- * Focus session log — where the pomodoro's minutes land.
+ * Focus session log - where the pomodoro's minutes land.
  *
  * The timer itself is disposable UI; the minutes are the data. Each committed work
  * segment becomes { day, question, minutes }, and same-day segments on the same
- * question merge into one entry — so the log grows with your habits, not with your
+ * question merge into one entry - so the log grows with your habits, not with your
  * clock ticks, and "time per topic" stays a cheap sum instead of an event replay.
  */
 import { readJson, writeJson } from './persistence';
@@ -17,7 +17,7 @@ export interface FocusEntry {
 }
 
 const KEY = 'focus-log';
-// Roughly a year of daily entries across a rotating handful of questions — enough
+// Roughly a year of daily entries across a rotating handful of questions - enough
 // history for the topic chart without letting localStorage grow without bound.
 const MAX_ENTRIES = 500;
 

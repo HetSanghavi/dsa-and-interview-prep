@@ -10,7 +10,7 @@
     /* Bundler mode */
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
-    /* Off deliberately — see src/data/json-modules.d.ts. Literal-typing the multi-MB
+    /* Off deliberately - see src/data/json-modules.d.ts. Literal-typing the multi-MB
        content files cost minutes per cold build and bought nothing. */
     "resolveJsonModule": false,
     "verbatimModuleSyntax": true,

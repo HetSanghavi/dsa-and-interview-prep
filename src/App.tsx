@@ -95,7 +95,7 @@ function App() {
 
 
   // Installed-app icon badge = due-review count. Refreshed on load, after every
-  // grade (utils/review dispatches 'review-changed'), and on tab return — "due"
+  // grade (utils/review dispatches 'review-changed'), and on tab return - "due"
   // rolls over at midnight while the tab sleeps. No-ops in a plain browser tab.
   useEffect(() => {
     updateAppBadge();
@@ -108,7 +108,7 @@ function App() {
   }, []);
 
   // [platform-safety] Feature 35: once per local day, bank the whole APP_KEY
-  // payload into IndexedDB (7 kept, oldest out) — the net under every restore
+  // payload into IndexedDB (7 kept, oldest out) - the net under every restore
   // button in the app. Fire-and-forget: the safety net must never take the app
   // down with it, so failures are swallowed inside and retried next open.
   // Guarded against StrictMode's double effect run by a module-level flag.
@@ -129,7 +129,7 @@ function App() {
 
   // Two tabs open, each holding its own in-memory copy of these five arrays: tab 2
   // solving a problem writes its OWN copy (which never learned about tab 1's solve)
-  // straight over localStorage, silently erasing tab 1's work — confirmed by a real
+  // straight over localStorage, silently erasing tab 1's work - confirmed by a real
   // two-tab repro. The native `storage` event fires in every OTHER tab the instant
   // one tab writes, so re-reading on that event keeps every tab's in-memory state
   // caught up before its own next write could stomp a sibling's.
@@ -202,10 +202,10 @@ function App() {
 
   const handleToggleSqlSolved = (id: string) => {
     const wasSolved = solvedSqlIds.includes(id);
-    // First solve of the day fires here too — the streak doesn't care which
+    // First solve of the day fires here too - the streak doesn't care which
     // half of the site kept it alive.
     if (!wasSolved && !studyDays.includes(getTodayKey())) fireConfetti();
-    // Same achievement signal as the DSA toggle — SQL solves count too.
+    // Same achievement signal as the DSA toggle - SQL solves count too.
     if (!wasSolved) window.dispatchEvent(new Event('progress-changed'));
     setSolvedSqlIds((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
@@ -229,7 +229,7 @@ function App() {
   };
 
   // [discover] ⌘K quick actions. Every case maps onto behaviour the app already
-  // has (drill tab, dashboard export, sidebar theme toggle) — the palette adds
+  // has (drill tab, dashboard export, sidebar theme toggle) - the palette adds
   // reach, not machinery, so each verb keeps exactly one implementation.
   const handlePaletteAction = (actionId: PaletteActionId) => {
     switch (actionId) {
@@ -239,13 +239,13 @@ function App() {
       case 'random-unsolved': {
         const pool = dsaQuestions.filter((q) => !solvedDsaIds.includes(q.id));
         if (pool.length === 0) {
-          // Everything is solved — the hub's own states say that better than a
+          // Everything is solved - the hub's own states say that better than a
           // "random unsolved" pick that could only lie.
           handleTabChange('dsa');
           break;
         }
         const q = pool[Math.floor(Math.random() * pool.length)];
-        // Deliberately NOT handleTabChange — that clears the selection this sets.
+        // Deliberately NOT handleTabChange - that clears the selection this sets.
         setCurrentTab('dsa');
         setSelectedSqlQuestion(null);
         setSelectedDsaQuestion(q);
@@ -255,7 +255,7 @@ function App() {
         handleTabChange('core');
         break;
       case 'export-progress':
-        // Same payload, same filename shape as the Dashboard's export button —
+        // Same payload, same filename shape as the Dashboard's export button -
         // both go through utils/backup, so the files stay interchangeable.
         downloadFile(
           `striver-sde-progress-${new Date().toISOString().slice(0, 10)}.json`,
@@ -321,13 +321,13 @@ function App() {
         onAction={handlePaletteAction}
         onOpenTheory={(kind) => handleTabChange(kind === 'core' ? 'core' : 'dsa')}
       />
-      {/* [discover] First-run spotlight tour + the ? cheat sheet — both render
+      {/* [discover] First-run spotlight tour + the ? cheat sheet - both render
           nothing until summoned (first visit, 'start-tour' event, or the ? key). */}
       <GuidedTour
         onNavigate={handleTabChange}
         onOpenSampleProblem={() => {
           // The tour's "Your Turn" stops need a real problem page on screen.
-          // Deliberately NOT handleTabChange — that clears the selection this sets.
+          // Deliberately NOT handleTabChange - that clears the selection this sets.
           setCurrentTab('dsa');
           setSelectedSqlQuestion(null);
           setSelectedDsaQuestion(dsaQuestions[0]);
@@ -338,7 +338,7 @@ function App() {
           Mounted app-wide so it fires on load whichever tab the learner lands on. */}
       <DueReviewNudge onJump={() => {
         // A tab switch alone left the review card 724px below the fold on a
-        // 900px viewport — clicking "Review now" visibly did nothing. Scroll
+        // 900px viewport - clicking "Review now" visibly did nothing. Scroll
         // to it once the Dashboard has actually mounted.
         handleTabChange('dashboard');
         requestAnimationFrame(() => {
@@ -348,7 +348,7 @@ function App() {
       {/* Friend-challenge links (#ch=...) surface here as a one-shot banner;
           accepting arms MockDrill through the 'drill-preset' key + event. */}
       <ChallengeInvite onStart={() => handleTabChange('drill')} />
-      {/* Peer-review links (#pr=...) — the receiving half of PeerReviewComposer
+      {/* Peer-review links (#pr=...) - the receiving half of PeerReviewComposer
           (mounted per-question in ProblemViewer/SQLViewer). Same one-shot-banner
           shape, same onOpenDsa/onOpenSql pattern CommandPalette already uses. */}
       <PeerReviewInbox
@@ -367,7 +367,7 @@ function App() {
           minutes ('session-mark'), and greets the NEXT open with one small
           "Last session: …" toast. */}
       <SessionSummary />
-      {/* Motion chrome: the top scroll beam. (The cursor aura was tried and cut —
+      {/* Motion chrome: the top scroll beam. (The cursor aura was tried and cut -
           a ring chasing the pointer reads as lag, not delight.) */}
       <ScrollProgressBar />
       <Sidebar
@@ -378,7 +378,7 @@ function App() {
         installPrompt={installEvt}
       />
       
-      <main className="main-content" style={currentTab === 'dsa' || currentTab === 'devops' ? { minWidth: 0 } : undefined}>
+      <main className="main-content">
         {currentTab === 'dashboard' && (
           <Dashboard 
             dsaProgress={dsaProgress}
@@ -392,7 +392,7 @@ function App() {
             onNavigate={handleTabChange}
             solvedDsaIds={solvedDsaIds}
             onOpenDsaQuestion={(q) => {
-              // Deliberately NOT handleTabChange — that clears the selection this sets.
+              // Deliberately NOT handleTabChange - that clears the selection this sets.
               setCurrentTab('dsa');
               setSelectedSqlQuestion(null);
               setSelectedDsaQuestion(q);
@@ -453,7 +453,7 @@ function App() {
           )
         )}
 
-        {/* Core CS is a plain conditional mount — unlike MockDrill/Stats below, it
+        {/* Core CS is a plain conditional mount - unlike MockDrill/Stats below, it
             owns no timers or portals that must survive a tab switch, and unmounting
             on leave means every visit re-reads the review schedule, so the flashcard
             deck rebuilds from whatever came due since the last look. */}
@@ -481,7 +481,7 @@ function App() {
         <div style={{ display: currentTab === 'drill' ? 'block' : 'none' }}>
           <MockDrill
             onOpenQuestion={(q) => {
-              // Deliberately NOT handleTabChange — that clears the selection this sets.
+              // Deliberately NOT handleTabChange - that clears the selection this sets.
               setCurrentTab('dsa');
               setSelectedSqlQuestion(null);
               setSelectedDsaQuestion(q);
@@ -498,7 +498,7 @@ function App() {
             active={currentTab === 'stats'}
             solvedDsaIds={solvedDsaIds}
             onOpenQuestion={(q) => {
-              // Deliberately NOT handleTabChange — that clears the selection this sets.
+              // Deliberately NOT handleTabChange - that clears the selection this sets.
               setCurrentTab('dsa');
               setSelectedSqlQuestion(null);
               setSelectedDsaQuestion(q);

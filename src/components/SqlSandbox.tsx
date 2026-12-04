@@ -4,14 +4,14 @@ import { decodeSqlError, runFreeform, type SqlRunResult } from '../utils/sqlRunn
 import { readJson, readText, writeJson, writeText } from '../utils/persistence';
 
 /**
- * SQL Sandbox — a freeform scratch database inside the SQL hub, now with two lanes:
+ * SQL Sandbox - a freeform scratch database inside the SQL hub, now with two lanes:
  *
- * SCRATCH — the learner brings BOTH halves: a schema (CREATE TABLE + INSERTs) and a
+ * SCRATCH - the learner brings BOTH halves: a schema (CREATE TABLE + INSERTs) and a
  * query. The two texts persist across visits ('sandbox-schema' / 'sandbox-query'); the
- * database itself is deliberately rebuilt from the schema on every run — a scratch db
+ * database itself is deliberately rebuilt from the schema on every run - a scratch db
  * that accumulated state across runs would make "why is this row here?" unanswerable.
  *
- * DESIGN BRIEF — six hardcoded product briefs (library, ride-sharing, hospital…). The
+ * DESIGN BRIEF - six hardcoded product briefs (library, ride-sharing, hospital…). The
  * learner writes only CREATE TABLEs against the requirements, checks they parse, then
  * interrogates the design with a self-review checklist. The checklist is questions,
  * never judgments: nothing here grades a schema, because normalisation trade-offs are
@@ -58,7 +58,7 @@ const DESIGN_BRIEFS: DesignBrief[] = [
     scenario: 'A city library wants to track its collection and lending.',
     requirements: [
       'Books exist as titles; the library owns multiple physical copies of a title, each with its own barcode and shelf location.',
-      'Members borrow copies (not titles); a loan has a checkout date, a due date, and — eventually — a return date.',
+      'Members borrow copies (not titles); a loan has a checkout date, a due date, and - eventually - a return date.',
       'Late returns accrue a fine, and a fine must be payable in several partial payments.',
       'Staff will ask: "which copies of title X are on the shelf right now?" and "which member owes the most?"',
     ],
@@ -82,7 +82,7 @@ const DESIGN_BRIEFS: DesignBrief[] = [
       'Doctors belong to a department and have consulting hours.',
       'Patients book appointments with a doctor; an appointment can produce a diagnosis and zero or more prescriptions.',
       'A prescription lists one or more drugs, each with its own dosage and duration.',
-      'Drug names must stay consistent — free-text spellings of the same drug are a safety bug, not a style issue.',
+      'Drug names must stay consistent - free-text spellings of the same drug are a safety bug, not a style issue.',
     ],
   },
   {
@@ -91,7 +91,7 @@ const DESIGN_BRIEFS: DesignBrief[] = [
     scenario: 'A restaurant marketplace with couriers.',
     requirements: [
       'Restaurants publish menus; item prices CHANGE over time, but an old order must still show exactly what was paid.',
-      'An order has line items (item + quantity), one customer, one restaurant, and — once accepted — one courier.',
+      'An order has line items (item + quantity), one customer, one restaurant, and - once accepted - one courier.',
       'Status history matters: placed → accepted → picked up → delivered, each transition with its own timestamp.',
       'Finance will ask: "revenue per restaurant per month", priced as at order time.',
     ],
@@ -124,11 +124,11 @@ const DESIGN_BRIEFS: DesignBrief[] = [
 const DESIGN_CHECKLIST: { q: string; hint: string }[] = [
   {
     q: 'Does every table have a primary key?',
-    hint: 'And could you say out loud WHY that column — or pair — uniquely identifies a row?',
+    hint: 'And could you say out loud WHY that column - or pair - uniquely identifies a row?',
   },
   {
     q: 'Does every foreign key column have the same type as the column it points at?',
-    hint: 'INTEGER referencing INTEGER, TEXT referencing TEXT — mixed pairs "work" until a join silently misses.',
+    hint: 'INTEGER referencing INTEGER, TEXT referencing TEXT - mixed pairs "work" until a join silently misses.',
   },
   {
     q: '1NF: could any single column ever hold more than one value?',
@@ -152,7 +152,7 @@ const DESIGN_CHECKLIST: { q: string; hint: string }[] = [
   },
   {
     q: 'Is every fact stored exactly once?',
-    hint: 'If a price lives in two tables, one of them is already wrong — derive, don\'t copy.',
+    hint: 'If a price lives in two tables, one of them is already wrong - derive, don\'t copy.',
   },
 ];
 
@@ -173,7 +173,7 @@ const isDesignDraft = (v: unknown): v is DesignDraft =>
 
 // ---------------------------------------------------------------------------------------
 
-/** Same rendering as SqlPlayground's result grid — kept local so the sandbox stays
+/** Same rendering as SqlPlayground's result grid - kept local so the sandbox stays
  *  self-contained (SqlPlayground does not export its table). */
 const ResultTable: React.FC<{ headers: string[]; rows: (string | number | null)[][] }> = ({ headers, rows }) => (
   <div style={{ overflowX: 'auto', borderRadius: '8px', border: '1px solid hsl(var(--border-color))' }}>
@@ -194,7 +194,7 @@ const ResultTable: React.FC<{ headers: string[]; rows: (string | number | null)[
   </div>
 );
 
-/** Plain-language decoding under the raw engine error — duplicated from SqlPlayground
+/** Plain-language decoding under the raw engine error - duplicated from SqlPlayground
  *  the same way ResultTable is, deliberately. */
 const ErrorHint: React.FC<{ error?: string }> = ({ error }) => {
   const hint = decodeSqlError(error);
@@ -239,7 +239,7 @@ export const SqlSandbox: React.FC = () => {
     readJson<DesignDraft>(`design-${readText('sandbox-mode').startsWith('design:') ? readText('sandbox-mode').slice('design:'.length) : DESIGN_BRIEFS[0].id}`, EMPTY_DRAFT, isDesignDraft));
   const [running, setRunning] = useState(false);
   const [result, setResult] = useState<SqlRunResult | null>(null);
-  // The WASM engine load can outlive the tab the learner is looking at — never
+  // The WASM engine load can outlive the tab the learner is looking at - never
   // setState after unmount.
   const alive = useRef(true);
   useEffect(() => {
@@ -248,7 +248,7 @@ export const SqlSandbox: React.FC = () => {
   }, []);
 
   // Load the stored draft whenever the brief changes (the mount run re-reads the same
-  // data the initializer read — a harmless no-op).
+  // data the initializer read - a harmless no-op).
   useEffect(() => {
     setDraft(readJson<DesignDraft>(`design-${briefId}`, EMPTY_DRAFT, isDesignDraft));
   }, [briefId]);
@@ -285,7 +285,7 @@ export const SqlSandbox: React.FC = () => {
       if (!draft.sql.trim()) {
         res = { ok: false, headers: [], rows: [], error: 'Write your CREATE TABLE statements first.', elapsedMs: 0 };
       } else {
-        // Probe run: apply the learner's DDL, then list what actually got created —
+        // Probe run: apply the learner's DDL, then list what actually got created -
         // "did my tables parse, and what are they called?" is the design-mode question.
         res = await runFreeform(
           draft.sql,
@@ -333,7 +333,7 @@ export const SqlSandbox: React.FC = () => {
           : <FlaskConical size={18} color="hsl(var(--secondary))" />}
         <div style={{ flex: 1, minWidth: '200px' }}>
           <h3 style={{ fontSize: '1.05rem', fontWeight: 700 }}>
-            {mode === 'design' ? 'Design brief — schema from a blank page' : 'Sandbox — your own tables, your own queries'}
+            {mode === 'design' ? 'Design brief - schema from a blank page' : 'Sandbox - your own tables, your own queries'}
           </h3>
           <p style={{ fontSize: '0.78rem', color: 'hsl(var(--text-muted))' }}>
             {mode === 'design'
@@ -363,7 +363,7 @@ export const SqlSandbox: React.FC = () => {
       </div>
 
       <div style={{ padding: '1.25rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-        {/* Lane switch — a mode toggle, not navigation, hence buttons with aria-pressed. */}
+        {/* Lane switch - a mode toggle, not navigation, hence buttons with aria-pressed. */}
         <div role="group" aria-label="Sandbox mode" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
           {(['scratch', 'design'] as const).map(m => (
             <button
@@ -391,7 +391,7 @@ export const SqlSandbox: React.FC = () => {
                 htmlFor="sandbox-schema-input"
                 style={{ fontSize: '0.7rem', fontWeight: 600, color: 'hsl(var(--text-muted))', letterSpacing: '0.04em' }}
               >
-                SCHEMA — CREATE TABLE and INSERT statements
+                SCHEMA - CREATE TABLE and INSERT statements
               </label>
               <textarea
                 id="sandbox-schema-input"
@@ -410,7 +410,7 @@ export const SqlSandbox: React.FC = () => {
                 htmlFor="sandbox-query-input"
                 style={{ fontSize: '0.7rem', fontWeight: 600, color: 'hsl(var(--text-muted))', letterSpacing: '0.04em' }}
               >
-                QUERY — runs against the schema above; the last statement's rows are shown
+                QUERY - runs against the schema above; the last statement's rows are shown
               </label>
               <textarea
                 id="sandbox-query-input"
@@ -465,7 +465,7 @@ export const SqlSandbox: React.FC = () => {
                 htmlFor="design-sql-input"
                 style={{ fontSize: '0.7rem', fontWeight: 600, color: 'hsl(var(--text-muted))', letterSpacing: '0.04em' }}
               >
-                YOUR SCHEMA — CREATE TABLE statements only; "Check schema" verifies they parse
+                YOUR SCHEMA - CREATE TABLE statements only; "Check schema" verifies they parse
               </label>
               <textarea
                 id="design-sql-input"
@@ -486,7 +486,7 @@ export const SqlSandbox: React.FC = () => {
         </span>
 
         {/* A MySQL-only construct is the learner being RIGHT and the browser engine being
-            limited — shown as a limitation, never as their mistake. */}
+            limited - shown as a limitation, never as their mistake. */}
         {result?.unsupportedDialect && (
           <div className="animate-fade" style={{
             display: 'flex', gap: '0.6rem', padding: '0.75rem 1rem', borderRadius: '10px',
@@ -518,9 +518,9 @@ export const SqlSandbox: React.FC = () => {
           <div className="animate-fade" style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
             <span style={{ fontSize: '0.7rem', fontWeight: 600, color: 'hsl(var(--text-muted))' }}>
               {mode === 'design'
-                ? `SCHEMA PARSED — ${result.rows.length} table${result.rows.length === 1 ? '' : 's'} created · ${result.elapsedMs.toFixed(0)}ms`
+                ? `SCHEMA PARSED - ${result.rows.length} table${result.rows.length === 1 ? '' : 's'} created · ${result.elapsedMs.toFixed(0)}ms`
                 : result.headers.length === 0
-                  ? `STATEMENTS RAN — no result set to show · ${result.elapsedMs.toFixed(0)}ms`
+                  ? `STATEMENTS RAN - no result set to show · ${result.elapsedMs.toFixed(0)}ms`
                   : `RESULT · ${result.rows.length} row${result.rows.length === 1 ? '' : 's'} · ${result.elapsedMs.toFixed(0)}ms`}
             </span>
             {result.headers.length > 0 && (
@@ -540,7 +540,7 @@ export const SqlSandbox: React.FC = () => {
             </span>
             <p style={{ fontSize: '0.72rem', color: 'hsl(var(--text-muted))', lineHeight: 1.5, margin: 0 }}>
               Tick a box once you have asked that question of every table you wrote. The tick
-              is your record of having looked — nothing here grades the answer.
+              is your record of having looked - nothing here grades the answer.
             </p>
             {DESIGN_CHECKLIST.map((item, i) => (
               <label key={i} style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-start', cursor: 'pointer', fontSize: '0.8rem', lineHeight: 1.5 }}>

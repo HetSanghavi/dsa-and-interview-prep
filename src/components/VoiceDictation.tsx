@@ -4,13 +4,13 @@ import { Mic, MicOff } from 'lucide-react';
 /**
  * Dictate instead of type.
  *
- * The Feynman box asks you to explain a solution "as if to your interviewer" — but in
+ * The Feynman box asks you to explain a solution "as if to your interviewer" - but in
  * the room you will be SAYING it, and spoken sentences fall apart in places typed ones
  * don't. This mic transcribes speech into the host's textarea so saying it counts as
  * writing it. Appends only, never replaces: dictation must not eat typed work.
  *
  * Uses the browser's SpeechRecognition (webkit-prefixed in Chrome). No support means
- * no button — an honest absence, not a dead control.
+ * no button - an honest absence, not a dead control.
  */
 
 interface VoiceDictationProps {
@@ -21,7 +21,7 @@ interface VoiceDictationProps {
 }
 
 // The lib.dom typings don't ship SpeechRecognition, so declare just the surface we
-// touch — events stay loose because the two vendor implementations disagree anyway.
+// touch - events stay loose because the two vendor implementations disagree anyway.
 interface RecognitionLike {
   continuous: boolean;
   interimResults: boolean;
@@ -86,15 +86,15 @@ const Dictation: React.FC<VoiceDictationProps> = ({ onAppend, targetLabel }) => 
       setInterim(interimText);
     };
     rec.onerror = e => {
-      // Permission problems are terminal — auto-restarting would loop the prompt.
+      // Permission problems are terminal - auto-restarting would loop the prompt.
       if (e?.error === 'not-allowed' || e?.error === 'service-not-allowed' || e?.error === 'audio-capture') {
-        setMicError('Microphone unavailable or permission denied — typing still works.');
+        setMicError('Microphone unavailable or permission denied - typing still works.');
         stop();
       }
       // Chrome's recogniser is cloud-backed: offline it errors 'network', onend
       // fires, the re-arm restarts it, and the pair loops forever. Terminal too.
       if (e?.error === 'network') {
-        setMicError('Speech recognition needs a connection — you look offline. Typing still works.');
+        setMicError('Speech recognition needs a connection - you look offline. Typing still works.');
         stop();
       }
       // 'no-speech' and friends: onend fires next and the re-arm below handles it.
@@ -106,7 +106,7 @@ const Dictation: React.FC<VoiceDictationProps> = ({ onAppend, targetLabel }) => 
         try {
           rec.start();
         } catch {
-          /* engine already restarting — the next onend re-arms again */
+          /* engine already restarting - the next onend re-arms again */
         }
       }
     };
@@ -137,7 +137,7 @@ const Dictation: React.FC<VoiceDictationProps> = ({ onAppend, targetLabel }) => 
         onClick={listening ? stop : start}
         aria-label={listening ? `Stop dictating into ${targetLabel}` : `Dictate into ${targetLabel}`}
         aria-pressed={listening}
-        title={listening ? 'Stop dictating' : 'Dictate — speech becomes text'}
+        title={listening ? 'Stop dictating' : 'Dictate - speech becomes text'}
         style={{
           display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
           width: '28px', height: '28px', borderRadius: '8px', cursor: 'pointer', flexShrink: 0,
@@ -149,15 +149,15 @@ const Dictation: React.FC<VoiceDictationProps> = ({ onAppend, targetLabel }) => 
         {listening ? <MicOff size={14} /> : <Mic size={14} />}
       </button>
       {listening ? (
-        // Interim words render muted and italic HERE, outside the textarea — only
+        // Interim words render muted and italic HERE, outside the textarea - only
         // finalised speech is committed, so the box never shows text that might
         // still be retracted by the recognizer.
         <span style={{ fontSize: '0.78rem', color: 'hsl(var(--text-muted))', fontStyle: 'italic' }}>
-          {interim || 'Listening — speak your explanation…'}
+          {interim || 'Listening - speak your explanation…'}
         </span>
       ) : (
         <span style={{ fontSize: '0.72rem', color: 'hsl(var(--text-muted))' }}>
-          {micError || 'Or say it out loud — the mic appends what you speak.'}
+          {micError || 'Or say it out loud - the mic appends what you speak.'}
         </span>
       )}
     </div>

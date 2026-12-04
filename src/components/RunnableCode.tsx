@@ -26,19 +26,19 @@ const looksRunnable = (code: string, language: RunnableLanguage) =>
  *  it helped (`//` is not a comment to it), so the harness box goes uncoloured. */
 const noHighlight = (line: string): React.ReactNode[] => [line];
 
-/** javac points at a column with a `^` on its own line — wrapping moves the caret off
+/** javac points at a column with a `^` on its own line - wrapping moves the caret off
  *  the character it accuses, so error text scrolls sideways instead of wrapping. */
 const hasCaretMarker = (text: string) => /\n\s*\^/.test(text);
 
 /**
  * Every code block in the app becomes a tiny lab: read it highlighted, hit Run to
  * execute it as-is (most reference blocks carry their own asserts/demos), or Edit
- * to fork a scratch copy and experiment. Edits are deliberately session-only —
+ * to fork a scratch copy and experiment. Edits are deliberately session-only -
  * the canonical teaching code stays canonical; curiosity gets a sandbox, not a pen.
  *
  * Java goes through one extra step, because a LeetCode-shaped `class Solution` is not
  * a program: javaHarness.ts wraps it in a compilation unit, and the `main` body that
- * calls it is editable here rather than guessed silently — see that file for why.
+ * calls it is editable here rather than guessed silently - see that file for why.
  */
 export const RunnableCode: React.FC<RunnableCodeProps> = ({ code, language = 'python', examples }) => {
   const [editing, setEditing] = useState(false);
@@ -60,7 +60,7 @@ export const RunnableCode: React.FC<RunnableCodeProps> = ({ code, language = 'py
 
   // Monotonic token, LocalsTimeline's idiom: this instance outlives the snippet it was
   // showing (see the reset effect below), and Pyodide's first load is ~10s while the
-  // JVM's is ~30s — long enough to switch question mid-run. Without the token the old
+  // JVM's is ~30s - long enough to switch question mid-run. Without the token the old
   // code's output prints under the new code, and the new Run button stays disabled.
   // A token beats comparing `code` here because `code` is the only identity this
   // component has, and two approaches can legitimately carry the same source.
@@ -68,7 +68,7 @@ export const RunnableCode: React.FC<RunnableCodeProps> = ({ code, language = 'py
 
   // One RunnableCode instance is reused across questions (SolutionsTab keys its cards
   // by approach name, which repeats), so a new `code` has to reset everything derived
-  // from the old one — otherwise the previous question's harness and verdict linger.
+  // from the old one - otherwise the previous question's harness and verdict linger.
   useEffect(() => {
     runToken.current += 1;
     setDraft(code);
@@ -86,7 +86,7 @@ export const RunnableCode: React.FC<RunnableCodeProps> = ({ code, language = 'py
     setOut(null);
     if (isJava) {
       // javaRunner keeps a single progress slot, so claim it for the run about to start
-      // rather than at mount — several of these are on screen at once. Gate it on the
+      // rather than at mount - several of these are on screen at once. Gate it on the
       // token too, so a superseded run's "Compiling…" cannot caption the new snippet.
       onJavaProgress(msg => { if (runToken.current === token) setStatus(msg); });
       if (!isJavaReady()) setStatus('Fetching the Java runtime (about 20 MB, one time)…');
@@ -96,7 +96,7 @@ export const RunnableCode: React.FC<RunnableCodeProps> = ({ code, language = 'py
       setOut({
         ok: res.ok,
         text: res.ok
-          ? res.stdout.trim() || 'Compiled and ran, printed nothing — add a System.out.println(...) to see a value'
+          ? res.stdout.trim() || 'Compiled and ran, printed nothing - add a System.out.println(...) to see a value'
           : res.error || 'failed',
         tookMs: res.elapsedMs,
       });
@@ -105,7 +105,7 @@ export const RunnableCode: React.FC<RunnableCodeProps> = ({ code, language = 'py
       if (runToken.current !== token) return; // code changed mid-run; this output is stale
       setOut(
         res.ok
-          ? { ok: true, text: res.stdout.trim() || '✓ ran clean, printed nothing — add a print(...) to inspect values' }
+          ? { ok: true, text: res.stdout.trim() || '✓ ran clean, printed nothing - add a print(...) to inspect values' }
           : { ok: false, text: res.error || 'failed' },
       );
     }
@@ -150,7 +150,7 @@ export const RunnableCode: React.FC<RunnableCodeProps> = ({ code, language = 'py
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
             <Wrench size={13} color="hsl(var(--secondary))" />
             <strong style={{ fontSize: '0.78rem' }}>How it gets called</strong>
-            <span style={caption}>editable — this becomes the body of <code>main</code></span>
+            <span style={caption}>editable - this becomes the body of <code>main</code></span>
           </div>
           <p style={caption}>
             Java starts at <code>main</code>, and <code>class Solution</code> has none. The lines below
@@ -182,7 +182,7 @@ export const RunnableCode: React.FC<RunnableCodeProps> = ({ code, language = 'py
           {programShown && (
             <>
               <span style={caption}>
-                Exactly what javac receives — imports, the types LeetCode would have supplied, your
+                Exactly what javac receives - imports, the types LeetCode would have supplied, your
                 code, then <code>Main</code>. Compile errors count lines against this, not the block above.
               </span>
               <pre
@@ -223,7 +223,7 @@ export const RunnableCode: React.FC<RunnableCodeProps> = ({ code, language = 'py
             </button>
           )}
           {editing && (
-            <span style={caption}>scratch copy — the original stays untouched</span>
+            <span style={caption}>scratch copy - the original stays untouched</span>
           )}
         </div>
       )}
@@ -232,8 +232,8 @@ export const RunnableCode: React.FC<RunnableCodeProps> = ({ code, language = 'py
         <span style={caption} aria-live="polite">
           {status ||
             (isJavaReady()
-              ? 'Java runtime loaded — runs take a second or two.'
-              : 'The first run downloads a real JVM (CheerpJ, about 20 MB) from a CDN and takes roughly half a minute; later runs are quick. It needs a connection — so does Python the first time; the difference is that Python\'s runtime is then cached for offline use and this one is not.')}
+              ? 'Java runtime loaded - runs take a second or two.'
+              : 'The first run downloads a real JVM (CheerpJ, about 20 MB) from a CDN and takes roughly half a minute; later runs are quick. It needs a connection - so does Python the first time; the difference is that Python\'s runtime is then cached for offline use and this one is not.')}
         </span>
       )}
 

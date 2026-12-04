@@ -4,7 +4,7 @@
  * Celebration is the reward half of a habit loop. The site asks for months of
  * daily, honest, often demoralising work; the three moments wired to this burst
  * (a topic fully solved, a drill finished with zero timeouts, the first solve
- * of a day) are exactly the ones worth reinforcing — and ONLY those three, so
+ * of a day) are exactly the ones worth reinforcing - and ONLY those three, so
  * the burst stays a signal instead of becoming noise.
  *
  * WHY one canvas instead of ~120 animated DOM nodes: the burst lands on top of
@@ -17,7 +17,7 @@ const PARTICLES = 120;
 const DURATION_MS = 1200;
 
 /** Live design tokens, so a future palette change carries into the confetti
- *  without anyone remembering this file exists. Plain hue triples only — the
+ *  without anyone remembering this file exists. Plain hue triples only - the
  *  -glow variants carry a "/ alpha" suffix this template doesn't expect. */
 const TOKEN_HUES = ['--primary', '--secondary', '--accent', '--easy', '--medium'];
 
@@ -47,7 +47,7 @@ export const fireConfetti = (): void => {
   canvas.width = w * dpr;
   canvas.height = h * dpr;
   ctx.scale(dpr, dpr);
-  // pointer-events:none — a celebration that eats a click teaches people to dread it.
+  // pointer-events:none - a celebration that eats a click teaches people to dread it.
   canvas.style.cssText =
     'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:200;';
   canvas.setAttribute('aria-hidden', 'true'); // purely visual; silence for screen readers
@@ -65,7 +65,7 @@ export const fireConfetti = (): void => {
     rot: number; vr: number;
     size: number;
     color: string;
-    /** Rectangles read as paper, discs as sparks — the mix is what sells it. */
+    /** Rectangles read as paper, discs as sparks - the mix is what sells it. */
     disc: boolean;
   }
 
@@ -81,9 +81,9 @@ export const fireConfetti = (): void => {
       rot: Math.random() * Math.PI * 2,
       vr: (Math.random() - 0.5) * 0.4,
       size: 6 + Math.random() * 7,
-      // Falls back to the brand purple if the tokens ever go missing (tests, SSR
-      // shells) — a broken celebration is worse than none.
-      color: colors[Math.floor(Math.random() * colors.length)] ?? '#8b5cf6',
+      // Falls back to the brand lime if the tokens ever go missing (tests, SSR
+      // shells) - a broken celebration is worse than none.
+      color: colors[Math.floor(Math.random() * colors.length)] ?? '#a3e635',
       disc: Math.random() < 0.25,
     };
   });
@@ -104,7 +104,7 @@ export const fireConfetti = (): void => {
 
     for (const p of particles) {
       p.vy += 0.32 * dt;              // gravity
-      p.vx *= Math.pow(0.985, dt);    // horizontal drag — paper flutters, it doesn't glide
+      p.vx *= Math.pow(0.985, dt);    // horizontal drag - paper flutters, it doesn't glide
       p.x += p.vx * dt;
       p.y += p.vy * dt;
       p.rot += p.vr * dt;

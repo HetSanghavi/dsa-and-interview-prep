@@ -5,11 +5,11 @@ import { readText } from '../utils/persistence';
 import commonMistakes from '../data/commonMistakes.json';
 
 /**
- * Feature 34 — "Print topic pack": one topic's revision kit on paper.
+ * Feature 34 - "Print topic pack": one topic's revision kit on paper.
  *
  * The existing PrintButton prints whatever page is on screen. This prints something
  * no screen ever shows in one place: the topic's theory, YOUR notes and plans for
- * that topic's questions, and the curated common-mistakes entries — the exact bundle
+ * that topic's questions, and the curated common-mistakes entries - the exact bundle
  * you'd want on the train before an interview, and the one that survives a dead
  * battery.
  *
@@ -17,7 +17,7 @@ import commonMistakes from '../data/commonMistakes.json';
  * <html data-print="topic"> for the duration of the print dialog; the print CSS
  * then hides every direct child of .dsa-screen and reveals the TopicPackSheet
  * (mounted always, display:none on screen). A DOM attribute rather than React
- * state because the swap must exist purely in the print stylesheet — no re-render
+ * state because the swap must exist purely in the print stylesheet - no re-render
  * between "user clicked" and "browser snapshots".
  *
  * Lands at: src/components/TopicPack.tsx  (button in DSAHub's theory view; sheet
@@ -60,7 +60,7 @@ export const TopicPackButton: React.FC<{ topic: string }> = ({ topic }) => {
       disabled={!canPrint}
       title={
         canPrint
-          ? `Print a ${topic} revision pack — the theory, your own notes, and the known slip-ups`
+          ? `Print a ${topic} revision pack - the theory, your own notes, and the known slip-ups`
           : 'Printing is not available in this browser'
       }
     >
@@ -70,7 +70,7 @@ export const TopicPackButton: React.FC<{ topic: string }> = ({ topic }) => {
   );
 };
 
-/** Theory section content may embed ASCII diagrams inside ``` fences — same
+/** Theory section content may embed ASCII diagrams inside ``` fences - same
  *  alternating-segment trick DSAHub's screen renderer uses, minus the styling
  *  (the print stylesheet owns the look on paper). */
 const FencedText: React.FC<{ content: string }> = ({ content }) => (
@@ -87,7 +87,7 @@ const FencedText: React.FC<{ content: string }> = ({ content }) => (
 
 /**
  * The paper pack. Never visible on screen (.topic-pack-sheet is display:none
- * outside topic-mode printing), so it costs DOM weight only — and it must stay
+ * outside topic-mode printing), so it costs DOM weight only - and it must stay
  * mounted, because the mode flag lives on <html>, outside React's knowledge.
  *
  * Notes are read at render time, not cached: DSAHub re-renders on every topic
@@ -108,11 +108,11 @@ export const TopicPackSheet: React.FC<{ topic: string }> = ({ topic }) => {
 
   return (
     <div className="topic-pack-sheet">
-      <h2>{topic} — topic pack</h2>
+      <h2>{topic} - topic pack</h2>
       <p>
         Printed {new Date().toISOString().slice(0, 10)} · theory, your own notes for{' '}
         {noted.length} of {questions.length} problems, and curated slip-ups for {mistakes.length}.
-        Full code listings stay on screen — this pack keeps to concepts, your words, and known traps.
+        Full code listings stay on screen - this pack keeps to concepts, your words, and known traps.
       </p>
 
       {/* ---- 1. Theory ------------------------------------------------------- */}
@@ -137,7 +137,7 @@ export const TopicPackSheet: React.FC<{ topic: string }> = ({ topic }) => {
           ))}
         </>
       ) : (
-        <p>No broad theory is written for this topic yet — the pack carries your notes and the known slip-ups.</p>
+        <p>No broad theory is written for this topic yet - the pack carries your notes and the known slip-ups.</p>
       )}
 
       {/* ---- 2. Your notes ---------------------------------------------------- */}
@@ -145,7 +145,7 @@ export const TopicPackSheet: React.FC<{ topic: string }> = ({ topic }) => {
       {noted.length === 0 ? (
         <p>
           Nothing written for {topic} yet. Plans and notes you type on any problem
-          page would print here — your own words are the best revision material this
+          page would print here - your own words are the best revision material this
           pack could carry.
         </p>
       ) : (
@@ -153,7 +153,7 @@ export const TopicPackSheet: React.FC<{ topic: string }> = ({ topic }) => {
           <div key={q.id} className="pack-block">
             <h4>{q.title} ({q.difficulty})</h4>
             {/* The plan came first chronologically (written before the reveal), so
-                it reads first here too — same order as the Markdown export. */}
+                it reads first here too - same order as the Markdown export. */}
             {plan && (
               <>
                 <p><strong>My plan before coding</strong></p>

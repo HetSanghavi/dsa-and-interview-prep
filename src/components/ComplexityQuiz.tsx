@@ -14,7 +14,7 @@ interface ComplexityQuizProps {
  * optimal solution cost in time?
  *
  * Asked here on purpose. After reading the solution the answer is recognition; before
- * it, the guess sets the bar the learner's own plan has to clear — and interviewers
+ * it, the guess sets the bar the learner's own plan has to clear - and interviewers
  * ask "what's the target complexity?" at exactly this moment, before a line is
  * written. Right or wrong is recorded per question, so a bound that keeps fooling
  * you shows up as a streak of wrong marks, not a vague feeling.
@@ -29,7 +29,7 @@ interface CxStore {
   attempts: CxAttempt[];
 }
 
-// Strict shape check before trusting localStorage — bad data degrades to "no
+// Strict shape check before trusting localStorage - bad data degrades to "no
 // history", never to a crash inside the recall gate.
 const isCxStore = (v: unknown): v is CxStore => {
   if (!v || typeof v !== 'object') return false;
@@ -48,7 +48,7 @@ const emptyStore: CxStore = { attempts: [] };
 // like O(n^1.5) would flag themselves as fakes.
 const POOL = ['O(1)', 'O(log n)', 'O(n)', 'O(n log n)', 'O(n^2)', 'O(2^n)'];
 
-// "O(N Log N)", "O(n·log n)" and "O(n log n)" are the same claim — compare the
+// "O(N Log N)", "O(n·log n)" and "O(n log n)" are the same claim - compare the
 // claim, not the typography.
 const normalise = (s: string) => s.toLowerCase().replace(/[\s*·×]/g, '').replace(/²/g, '^2');
 
@@ -76,7 +76,7 @@ export const ComplexityQuiz: React.FC<ComplexityQuizProps> = ({ question }) => {
   const truth = optimal ? extractBigO(optimal.complexity.time) : null;
 
   // Seeded from the question id so this problem always offers the same four options
-  // in the same order — a re-visit is a re-test, not a reshuffle.
+  // in the same order - a re-visit is a re-test, not a reshuffle.
   const options = useMemo(() => {
     if (!truth) return [];
     const rng = mulberry32(hashSeed('cxquiz:' + question.id));
@@ -92,7 +92,7 @@ export const ComplexityQuiz: React.FC<ComplexityQuizProps> = ({ question }) => {
     readJson(`cxquiz-${question.id}`, emptyStore, isCxStore),
   );
 
-  // The gate card can swap questions while mounted — a stale pick would color the
+  // The gate card can swap questions while mounted - a stale pick would color the
   // WRONG question's options.
   useEffect(() => {
     setPicked(null);
@@ -191,7 +191,7 @@ export const ComplexityQuiz: React.FC<ComplexityQuizProps> = ({ question }) => {
         >
           {wasRight ? <Check size={13} /> : <X size={13} />}
           {wasRight
-            ? 'Right — that is the bar your plan above has to clear.'
+            ? 'Right - that is the bar your plan above has to clear.'
             : `It's ${truth}. Knowing the target cost before peeking is half the plan.`}
         </span>
       )}

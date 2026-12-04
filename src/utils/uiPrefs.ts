@@ -1,18 +1,18 @@
 /**
- * Display preferences (features 45–48) — one tiny module that reads, persists and
+ * Display preferences (features 45–48) - one tiny module that reads, persists and
  * applies the four comfort settings: text scale, font, contrast, motion.
  *
  * Shared by the pre-paint boot call in main.tsx (right after applyTheme, for the
  * same reason: applying after render flashes the default look for a frame) and by
  * the Sidebar's SettingsPanel. All four apply as attributes/inline style on <html>
- * so index.css does the actual work — components never know the settings exist,
+ * so index.css does the actual work - components never know the settings exist,
  * exactly the same mechanism as theming.
  *
  * Lands at: src/utils/uiPrefs.ts
  */
 import { readText, writeText, removeStoredValue } from './persistence';
 
-// All four keys ride along in backups — see the APP_KEY regex in utils/backup.ts
+// All four keys ride along in backups - see the APP_KEY regex in utils/backup.ts
 // ($-anchored exact matches, the same idiom as 'gist-id$').
 const SCALE_KEY = 'ui-scale';
 const FONT_KEY = 'ui-font';
@@ -26,7 +26,7 @@ export type UiFont = 'app' | 'system';
 export type UiContrast = 'normal' | 'high';
 export type UiMotion = 'full' | 'off';
 
-/** Anything unrecognised — including "nothing saved yet" — lands on the value every
+/** Anything unrecognised - including "nothing saved yet" - lands on the value every
  *  screen was designed at. Same defaulting stance as readTheme. */
 export const readUiScale = (): UiScale => {
   const n = Number(readText(SCALE_KEY));
@@ -40,7 +40,7 @@ const applyScale = (scale: UiScale) => {
   // The app is sized in rem, so scaling the root font-size scales everything in
   // proportion. 100 clears the inline style entirely rather than writing "100%":
   // the browser's own font-size setting is a user preference this app must not
-  // sit on top of, and an inline value — even a matching one — would pin it.
+  // sit on top of, and an inline value - even a matching one - would pin it.
   document.documentElement.style.fontSize = scale === 100 ? '' : `${scale}%`;
 };
 
@@ -58,13 +58,13 @@ const applyContrast = (contrast: UiContrast) => {
 
 const applyMotion = (motion: UiMotion) => {
   // data-motion="off" drives a CSS replica of the prefers-reduced-motion rules.
-  // The media query itself stays untouched in index.css — OS setting OR in-app
+  // The media query itself stays untouched in index.css - OS setting OR in-app
   // switch is enough, whichever one the reader can actually reach.
   if (motion === 'off') document.documentElement.dataset.motion = 'off';
   else delete document.documentElement.dataset.motion;
 };
 
-/** Persist + apply in one move — what the SettingsPanel calls per change. The
+/** Persist + apply in one move - what the SettingsPanel calls per change. The
  *  default value deletes its key instead of writing it: absence IS the default,
  *  so backups and fresh devices agree without a migration. */
 export const setUiScale = (scale: UiScale) => {

@@ -5,16 +5,16 @@ interface State {
 }
 
 /**
- * The app had ZERO error boundaries anywhere — a runtime bug review confirmed
+ * The app had ZERO error boundaries anywhere - a runtime bug review confirmed
  * that ANY uncaught throw during React's commit phase (a full localStorage
  * quota was one concrete trigger, but far from the only possible one) unmounts
  * the entire tree. A learner mid-problem gets a blank white page with no
- * indication anything went wrong, no way back, and — worse — no guarantee
+ * indication anything went wrong, no way back, and - worse - no guarantee
  * their answer was saved before the crash.
  *
  * This does not fix the underlying throw (writeJson/writeText are guarded at
  * the source now); it is the backstop for whatever the next one turns out to
- * be. "Reload" is offered, never "keep going" — React's own state is already
+ * be. "Reload" is offered, never "keep going" - React's own state is already
  * unreliable once an error escaped a render, so pretending to recover in place
  * would risk a corrupted second failure.
  */
@@ -27,7 +27,7 @@ export class ErrorBoundary extends React.Component<React.PropsWithChildren, Stat
 
   componentDidCatch(error: Error, info: React.ErrorInfo) {
     // eslint-disable-next-line no-console
-    console.error('Uncaught render error — the app would otherwise have gone blank:', error, info.componentStack);
+    console.error('Uncaught render error - the app would otherwise have gone blank:', error, info.componentStack);
   }
 
   render() {
@@ -49,7 +49,7 @@ export class ErrorBoundary extends React.Component<React.PropsWithChildren, Stat
           <h1 style={{ fontSize: '1.3rem', fontWeight: 700 }}>Something broke on this screen</h1>
           <p style={{ fontSize: '0.9rem', opacity: 0.8, lineHeight: 1.6 }}>
             Your progress up to your last graded run or note is already saved. Reloading almost
-            always clears this — if it keeps happening on the same page, your browser storage may
+            always clears this - if it keeps happening on the same page, your browser storage may
             be full; Settings → Export progress frees it up safely.
           </p>
           <pre
@@ -71,8 +71,8 @@ export class ErrorBoundary extends React.Component<React.PropsWithChildren, Stat
               padding: '0.65rem 1.5rem',
               borderRadius: '8px',
               border: 'none',
-              background: 'hsl(210 90% 55%)',
-              color: 'white',
+              background: 'hsl(var(--primary))',
+              color: 'hsl(var(--on-brand))',
               fontWeight: 600,
               cursor: 'pointer',
             }}

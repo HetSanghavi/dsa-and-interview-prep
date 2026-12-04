@@ -28,7 +28,7 @@ interface ManualTraceData {
 
 // `manual-trace-` is in backup.ts's allowlist, so a restored (or hand-edited) backup
 // writes this key back verbatim with no per-key checks. Every field below is read
-// unguarded during render — `rows.map`, `row.varValues[v]` — and there is no
+// unguarded during render - `rows.map`, `row.varValues[v]` - and there is no
 // ErrorBoundary in the app, so one malformed blob white-screens the whole page.
 // Validate the shape the way ClozeRecall/BugHunt do and let a bad blob fall back to
 // the default template instead.
@@ -61,7 +61,7 @@ const isManualTrace = (v: unknown): v is ManualTraceData => {
 
 export const DryRunSimulator: React.FC<DryRunSimulatorProps> = ({ questionId, optimalCode, trace }) => {
   const [activeTab, setActiveTab] = useState<'guided' | 'manual'>('guided');
-  // "Quiz me" swaps passive watching for prediction. Off by default — the first
+  // "Quiz me" swaps passive watching for prediction. Off by default - the first
   // pass through a trace is for understanding; the quiz is for the second visit.
   const [quizMode, setQuizMode] = useState<boolean>(false);
 
@@ -738,7 +738,7 @@ export const DryRunSimulator: React.FC<DryRunSimulatorProps> = ({ questionId, op
           </span>
         </div>
 
-        {/* "Quiz me" flips the guided player from watching to predicting — recognising
+        {/* "Quiz me" flips the guided player from watching to predicting - recognising
             a state as it scrolls past is not the same as producing it first. */}
         {activeTab === 'guided' && hasGuidedTrace && (
           <button

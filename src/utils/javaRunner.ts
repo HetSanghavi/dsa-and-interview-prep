@@ -2,8 +2,8 @@
  * In-browser Java compile + run, via CheerpJ (a WebAssembly JVM).
  *
  * Unlike pythonRunner.ts (Pyodide), nothing here is a language runtime we control:
- * CheerpJ is a real JVM that must be loaded from Leaning Technologies' CDN — their
- * Community License forbids self-hosting the runtime — and `javac` is not part of
+ * CheerpJ is a real JVM that must be loaded from Leaning Technologies' CDN - their
+ * Community License forbids self-hosting the runtime - and `javac` is not part of
  * it. The compiler is OpenJDK's own `tools.jar`, served from our public/ folder and
  * run as an ordinary Java program inside the JVM, exactly as Leaning Technologies'
  * own JavaFiddle demo does it.
@@ -12,7 +12,7 @@
  * the program's text, because CheerpJ writes stdout/stderr straight into a DOM node
  * with id="console". So capturing output means owning that node: we create it once,
  * clear it before each run, and read `innerText` back afterwards. It is deliberately
- * kept off-screen rather than `display:none` — CheerpJ writes into it either way,
+ * kept off-screen rather than `display:none` - CheerpJ writes into it either way,
  * but a `display:none` subtree is not guaranteed to expose innerText.
  */
 
@@ -57,7 +57,7 @@ let cheerpjBooted = false;
 
 // A <script> that has already fired `error` never fires another event, so a dead tag
 // left in the head would make every later attempt await a promise that can never
-// settle — the button would sit on "Running…" forever. Dropping the element on failure
+// settle - the button would sit on "Running…" forever. Dropping the element on failure
 // is what lets `loadJava`'s `ready = null` retry actually mean something.
 const dropOnError = (el: HTMLScriptElement, reject: (e: Error) => void) =>
   el.addEventListener('error', () => {
@@ -103,7 +103,7 @@ const ensureConsole = (): HTMLElement => {
   return el;
 };
 
-/** Loads the CDN runtime and boots the JVM. Idempotent — the promise is cached. */
+/** Loads the CDN runtime and boots the JVM. Idempotent - the promise is cached. */
 export const loadJava = (): Promise<void> => {
   if (ready) return ready;
   ready = (async () => {
@@ -111,7 +111,7 @@ export const loadJava = (): Promise<void> => {
     await loadScript(CHEERPJ_LOADER);
     if (!window.cheerpjInit) throw new Error('CheerpJ loaded but cheerpjInit is missing');
     ensureConsole();
-    // status:'none' suppresses CheerpJ's own floating progress widget — this app
+    // status:'none' suppresses CheerpJ's own floating progress widget - this app
     // reports progress through its own UI.
     await window.cheerpjInit({ status: 'none' });
     cheerpjBooted = true;
@@ -146,7 +146,7 @@ const hasMain = (source: string): boolean =>
 /**
  * Compile and run one self-contained Java source.
  *
- * `expect`, when given, is compared against trimmed stdout — the Java track has no
+ * `expect`, when given, is compared against trimmed stdout - the Java track has no
  * assertion harness like Python's, so "did it print the right thing" is the honest
  * check available, and the result shape mirrors PyRunResult so the same UI consumes
  * both.
@@ -159,7 +159,7 @@ export const runJava = async (source: string, expect?: string): Promise<JavaRunR
 
   if (!hasMain(source)) {
     return fail(
-      'No entry point found. Java runs from `public static void main(String[] args)` — ' +
+      'No entry point found. Java runs from `public static void main(String[] args)` - ' +
       'add one that calls your method and prints the result.',
     );
   }
@@ -169,7 +169,7 @@ export const runJava = async (source: string, expect?: string): Promise<JavaRunR
   } catch {
     return fail(
       'The Java runtime could not be loaded. It is fetched from CheerpJ\'s CDN, so this ' +
-      'usually means no connection — Python runs offline once its own runtime has been ' +
+      'usually means no connection - Python runs offline once its own runtime has been ' +
       'fetched once.',
     );
   }

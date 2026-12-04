@@ -5,7 +5,7 @@ import { readText } from '../utils/persistence';
 
 interface RecallRatingProps {
   questionId: string;
-  /** Hints unlocked on this problem (see HintLadder) — context for an honest rating. */
+  /** Hints unlocked on this problem (see HintLadder) - context for an honest rating. */
   hintsUsed?: number;
 }
 
@@ -17,14 +17,14 @@ const OPTIONS: { key: Recall; label: string; hint: string; icon: React.ReactNode
 
 /**
  * A "solved" checkbox records that you once got it out. It cannot tell you whether you
- * still could — which is the only thing the interview measures. One honest answer here
+ * still could - which is the only thing the interview measures. One honest answer here
  * schedules the problem to come back before you have forgotten it.
  */
 export const RecallRating: React.FC<RecallRatingProps> = ({ questionId, hintsUsed }) => {
   const [state, setState] = useState(() => readReviews());
   const [justRated, setJustRated] = useState<Recall | null>(null);
 
-  // The palette can jump between problems while this stays mounted — stale highlight
+  // The palette can jump between problems while this stays mounted - stale highlight
   // and stale schedule would then describe the WRONG question.
   useEffect(() => {
     setJustRated(null);
@@ -46,7 +46,7 @@ export const RecallRating: React.FC<RecallRatingProps> = ({ questionId, hintsUse
     : `Back in ${days} days`;
 
   // The Feynman box's saved explanation resurfaces exactly when the memory is being
-  // tested — when the problem is due — so past-you briefs present-you before the grade.
+  // tested - when the problem is due - so past-you briefs present-you before the grade.
   const explained = days !== null && days <= 0 ? readText(`explain-${questionId}`).trim() : '';
 
   return (
@@ -144,7 +144,7 @@ export const RecallRating: React.FC<RecallRatingProps> = ({ questionId, hintsUse
           {record.history.slice(-8).map((h, i) => (
             <span
               key={i}
-              title={`${h.on} — ${h.recall}`}
+              title={`${h.on} - ${h.recall}`}
               style={{
                 width: '10px', height: '10px', borderRadius: '50%',
                 background: `hsl(var(--${h.recall === 'easy' ? 'easy' : h.recall === 'shaky' ? 'medium' : 'hard'}))`,

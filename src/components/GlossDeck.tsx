@@ -11,7 +11,7 @@ import {
 } from '../utils/review';
 
 /**
- * Feature 33 — the glossary as a flashcard deck (front = term, back = definition).
+ * Feature 33 - the glossary as a flashcard deck (front = term, back = definition).
  *
  * Hover tooltips make the glossary AVAILABLE; they do not make it KNOWN. Being able
  * to say what "amortized" means before the interviewer finishes the sentence is
@@ -28,7 +28,7 @@ import {
 
 /** ORDER IS IDENTITY: review ids are `gloss-<index>`, so a learner's grades live
  *  against a term's position in data/glossary.ts. Content updates must APPEND new
- *  terms, never reorder or delete — same contract as sqlFlashcards/coreSubjects. */
+ *  terms, never reorder or delete - same contract as sqlFlashcards/coreSubjects. */
 const cardId = (index: number) => `gloss-${index}`;
 
 /** Same opt-in cap as the other decks, same reason: unbounded "new" buries the due
@@ -56,7 +56,7 @@ const GRADES: { key: Recall; label: string; hint: string; icon: React.ReactNode;
 export const GlossDeck: React.FC = () => {
   const [open, setOpen] = useState(false);
   const [reviews, setReviews] = useState<ReviewState>(() => readReviews());
-  // Session queue is a snapshot advanced by position, NOT recomputed per grade —
+  // Session queue is a snapshot advanced by position, NOT recomputed per grade -
   // a live-derived queue would reshuffle under the learner's hands mid-session.
   const [queue, setQueue] = useState<string[]>([]);
   const [pos, setPos] = useState(0);
@@ -83,7 +83,7 @@ export const GlossDeck: React.FC = () => {
     setOpen(true);
   };
 
-  // Grading is the ONLY way a card advances — never on flip, never on close —
+  // Grading is the ONLY way a card advances - never on flip, never on close -
   // because an auto-grade is a schedule built on data the learner never gave.
   const grade = (recall: Recall) => {
     const id = queue[pos];
@@ -117,10 +117,10 @@ export const GlossDeck: React.FC = () => {
           className="btn btn-secondary lift"
           style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.82rem' }}
           onClick={startSession}
-          title="Drill these definitions as flashcards — grades feed the same review ladder as your problems"
+          title="Drill these definitions as flashcards - grades feed the same review ladder as your problems"
         >
           <Layers size={14} />
-          <span>Drill these as flashcards{dueCount > 0 ? ` — ${dueCount} due` : ''}</span>
+          <span>Drill these as flashcards{dueCount > 0 ? ` - ${dueCount} due` : ''}</span>
         </button>
       </div>
     );
@@ -168,7 +168,7 @@ export const GlossDeck: React.FC = () => {
           {!showBack ? (
             <>
               <p style={{ fontSize: '0.78rem', color: 'hsl(var(--text-muted))' }}>
-                Say the definition before you flip — recognising it is not recalling it.
+                Say the definition before you flip - recognising it is not recalling it.
               </p>
               <button
                 type="button"
@@ -190,7 +190,7 @@ export const GlossDeck: React.FC = () => {
               >
                 {currentCard.definition}
               </div>
-              {/* Grading is the only exit — flipping never schedules anything */}
+              {/* Grading is the only exit - flipping never schedules anything */}
               <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                 {GRADES.map(g => (
                   <button
@@ -220,13 +220,13 @@ export const GlossDeck: React.FC = () => {
         </div>
       ) : (
         /* Session over (or nothing to do). New cards only mix in AFTER due ones,
-           and only up to the cap — "keep going" is the explicit opt-in for more. */
+           and only up to the cap - "keep going" is the explicit opt-in for more. */
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
           <p style={{ fontSize: '0.85rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.6 }}>
             {queue.length > 0 && `You graded ${queue.length} term${queue.length === 1 ? '' : 's'}. `}
             {freshBeyondQueue > 0
               ? `${freshBeyondQueue} new term${freshBeyondQueue === 1 ? ' is' : 's are'} waiting beyond this session's cap of ${NEW_PER_SESSION}.`
-              : 'Every term is scheduled — graded cards come back when the ladder says so, not sooner.'}
+              : 'Every term is scheduled - graded cards come back when the ladder says so, not sooner.'}
           </p>
           <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
             {freshBeyondQueue > 0 && (
@@ -235,7 +235,7 @@ export const GlossDeck: React.FC = () => {
               </button>
             )}
             {/* Rebuild covers grades recorded elsewhere and the card sitting open
-                across midnight — the ledger is shared with the whole site. */}
+                across midnight - the ledger is shared with the whole site. */}
             <button type="button" className="btn btn-secondary lift" onClick={startSession}>
               <RotateCcw size={14} /> Rebuild deck
             </button>

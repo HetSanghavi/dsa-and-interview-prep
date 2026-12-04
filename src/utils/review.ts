@@ -4,9 +4,9 @@
  * Ticking "solved" records that you once got it out. It says nothing about whether you
  * could get it out again next week, which is the only thing an interview measures. This
  * schedules each problem to come back, and pushes it further away each time you clear it
- * cleanly — or drags it back to tomorrow when you blank.
+ * cleanly - or drags it back to tomorrow when you blank.
  *
- * Scheduling runs on FSRS (utils/fsrs.ts) — each item tracks a stability (days until
+ * Scheduling runs on FSRS (utils/fsrs.ts) - each item tracks a stability (days until
  * recall probability decays to 90%) and a difficulty, and the next interval grows by
  * how much slack the last review actually had rather than climbing a fixed rung. `step`
  * is kept as a plain "consecutive successful reviews" counter (no longer a ladder
@@ -21,9 +21,9 @@ export type Recall = 'easy' | 'shaky' | 'blanked';
 const RATING: Record<Recall, FsrsRating> = { blanked: 1, shaky: 2, easy: 3 };
 
 export interface ReviewRecord {
-  /** Consecutive successful (non-blanked) reviews — a maturity counter, not an index. */
+  /** Consecutive successful (non-blanked) reviews - a maturity counter, not an index. */
   step: number;
-  /** The step BEFORE today's first grade — lets a same-day re-click correct an
+  /** The step BEFORE today's first grade - lets a same-day re-click correct an
    *  accidental rating instead of counting the same day twice. */
   baseStep?: number;
   /** FSRS stability (days to 90% recall probability) and difficulty (1-10). */
@@ -61,7 +61,7 @@ const daysBetween = (fromIso: string, toIso: string) =>
   Math.round((new Date(toIso + 'T00:00:00').getTime() - new Date(fromIso + 'T00:00:00').getTime()) / 86_400_000);
 
 /** The FSRS state of a record: real stability/difficulty if this item has been graded
- *  since FSRS shipped, or — for one graded only under the old fixed ladder — a
+ *  since FSRS shipped, or - for one graded only under the old fixed ladder - a
  *  stability back-dated from the gap it was already scheduled at, so migrating never
  *  resets anyone's progress. Exported for StudyHeatmap's forward projection. */
 export const stateOf = (r: ReviewRecord): FsrsState => {
@@ -77,7 +77,7 @@ const backfillState = (prev: ReviewRecord | undefined): FsrsState | null => (pre
  * Make every record safe to read unguarded, because most of the app does.
  *
  * The stored map is only shape-checked as "an object", and parseBackup validates that
- * a backup key holds a string — never the JSON inside it. So a restored or hand-edited
+ * a backup key holds a string - never the JSON inside it. So a restored or hand-edited
  * backup can carry `null` records, or records with no `history` array. `dueQuestionIds`
  * runs on mount from DueReviewNudge, which means one ragged record takes the app down
  * at boot, before anything paints (StudyHeatmap already guards for exactly this).
@@ -129,7 +129,7 @@ export const writeReviews = (state: ReviewState) => writeJson(KEY, state);
 export const gradeQuestion = (id: string, recall: Recall, state = readReviews()): ReviewState => {
   const now = todayISO();
   const prev = state[id];
-  // A second click on the same day is a CORRECTION, not a second review — recompute
+  // A second click on the same day is a CORRECTION, not a second review - recompute
   // from the state the day started with, and replace today's history entry.
   const isRegrade = !!prev && prev.last === now;
   const fromStep = isRegrade ? (prev.baseStep ?? -1) : (prev?.step ?? -1);
@@ -161,7 +161,7 @@ export const gradeQuestion = (id: string, recall: Recall, state = readReviews())
     },
   };
   writeReviews(next);
-  // The installed-app badge mirrors the due count (utils/badging.ts) — tell
+  // The installed-app badge mirrors the due count (utils/badging.ts) - tell
   // listeners the queue just moved. Window-guarded like persistence's own writes.
   if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('review-changed'));
   return next;
@@ -176,7 +176,7 @@ export const forgetQuestion = (id: string, state = readReviews()): ReviewState =
 
 /** Everything at or past its due date, most overdue first.
  *  The `!!r` is belt-and-braces for a state built by a caller rather than read
- *  through readReviews' sanitiser — this one runs at boot (DueReviewNudge). */
+ *  through readReviews' sanitiser - this one runs at boot (DueReviewNudge). */
 export const dueQuestionIds = (state = readReviews(), on = todayISO()): string[] =>
   Object.entries(state)
     .filter(([, r]) => !!r && typeof r.due === 'string' && r.due <= on)

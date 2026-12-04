@@ -16,7 +16,7 @@ interface ChallengeInviteProps {
  * Mounted once in App: parses #ch=... on load, validates every title against
  * the local question catalogue, and offers a one-shot banner. Accepting writes
  * the validated ids to the 'drill-preset' key and announces it with a window
- * event — MockDrill is already mounted by the time this component's banner is
+ * event - MockDrill is already mounted by the time this component's banner is
  * clicked, so a storage write alone would go unnoticed until the next reload.
  */
 export const ChallengeInvite: React.FC<ChallengeInviteProps> = ({ onStart }) => {
@@ -47,7 +47,7 @@ export const ChallengeInvite: React.FC<ChallengeInviteProps> = ({ onStart }) => 
 
   const accept = () => {
     writeJson('drill-preset', preset);
-    // MockDrill mounted before this click — tell it the preset exists NOW.
+    // MockDrill mounted before this click - tell it the preset exists NOW.
     window.dispatchEvent(new Event('drill-preset-changed'));
     clearHash();
     setPreset(null);
@@ -60,7 +60,7 @@ export const ChallengeInvite: React.FC<ChallengeInviteProps> = ({ onStart }) => 
   };
 
   return (
-    // role="status": announced without stealing focus — an invitation, not an alarm.
+    // role="status": announced without stealing focus - an invitation, not an alarm.
     <div data-floating-ui="true"
       role="status"
       className="glass animate-in"
@@ -72,14 +72,14 @@ export const ChallengeInvite: React.FC<ChallengeInviteProps> = ({ onStart }) => 
         display: 'flex', alignItems: 'center', gap: '0.75rem',
         padding: '0.85rem 1rem', borderRadius: '14px',
         border: '1px solid hsl(var(--secondary))',
-        boxShadow: '0 12px 32px hsl(var(--secondary) / 0.25)',
+        boxShadow: '0 12px 32px hsl(0 0% 0% / 0.4)',
         maxWidth: 'min(92vw, 480px)',
       }}
     >
       <Swords size={18} color="hsl(var(--secondary))" style={{ flexShrink: 0 }} aria-hidden="true" />
       <div style={{ flex: 1, minWidth: '160px' }}>
         <p style={{ fontWeight: 700, fontSize: '0.85rem' }}>
-          Friend challenge: {preset.ids.length} problem{preset.ids.length === 1 ? '' : 's'} — start?
+          Friend challenge: {preset.ids.length} problem{preset.ids.length === 1 ? '' : 's'} - start?
         </p>
         <p style={{ fontSize: '0.72rem', color: 'hsl(var(--text-muted))', marginTop: '0.15rem' }}>
           Same problems, same clock as your friend. Starting opens the Mock Drill armed with their set.

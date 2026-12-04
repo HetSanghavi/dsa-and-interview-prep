@@ -42,7 +42,7 @@ export interface SQLQuestion {
   onlyOneNaturalSolution?: boolean;
   whyOneSolution?: string;
   // Procedural SQL (CREATE PROCEDURE/FUNCTION/TRIGGER, cursors) cannot run in the in-browser
-  // SQLite sandbox (SqlPlayground) — SQLite has no procedural-SQL support at all, in any
+  // SQLite sandbox (SqlPlayground) - SQLite has no procedural-SQL support at all, in any
   // dialect. SQLViewer skips the live runner and the LeetCode link (there isn't one; these
   // are original questions) when this is set, and shows why instead of a broken run button.
   procedureTrack?: boolean;
@@ -252,7 +252,7 @@ rawSqlQuestions.forEach((item, index) => {
 
 // Final pass: the loop above only fills in questions it CREATES, so the handful defined
 // inline at the top of this file never saw sqlSolutions.json. The polish pass rewrote their
-// statements and added alternative query approaches, so let the richer JSON version win —
+// statements and added alternative query approaches, so let the richer JSON version win -
 // otherwise those two questions keep the one-line stub they shipped with.
 sqlQuestions.forEach(q => {
   const solved = (sqlSolutions as any)[q.title];
@@ -270,7 +270,7 @@ sqlQuestions.forEach(q => {
   }
 });
 
-// Stored Procedures & PL/SQL — original questions, not mirrored from LeetCode (LeetCode's
+// Stored Procedures & PL/SQL - original questions, not mirrored from LeetCode (LeetCode's
 // SQL judge is SELECT-only, same as this app's in-browser SQLite sandbox, so neither can run
 // these). PL/pgSQL throughout for one consistent, current dialect; each explanation notes
 // where Oracle PL/SQL or T-SQL syntax would differ so the CONCEPT is what transfers.
@@ -298,13 +298,13 @@ const plsqlQuestions: SQLQuestion[] = [
       {
         name: 'CREATE PROCEDURE with an IN parameter',
         query: `CREATE OR REPLACE PROCEDURE give_department_raise(\n  dept_id INT,\n  raise_pct NUMERIC\n)\nLANGUAGE plpgsql\nAS $$\nDECLARE\n  affected INT;\nBEGIN\n  UPDATE Employee\n  SET salary = salary + (salary * raise_pct / 100)\n  WHERE department_id = dept_id;\n\n  GET DIAGNOSTICS affected = ROW_COUNT;\n  RAISE NOTICE 'Updated % row(s) in department %', affected, dept_id;\nEND;\n$$;\n\n-- Call it:\nCALL give_department_raise(1, 10);`,
-        explanation: 'A PROCEDURE (not a FUNCTION) is the right tool here because the point is the side effect — mutating rows — not returning a value; Postgres procedures are invoked with CALL, never inside a SELECT. GET DIAGNOSTICS after the UPDATE reads how many rows the last statement touched, the standard way to report a mutation’s size without a second COUNT query. Oracle PL/SQL uses SQL%ROWCOUNT for the same thing; T-SQL uses @@ROWCOUNT.',
+        explanation: 'A PROCEDURE (not a FUNCTION) is the right tool here because the point is the side effect - mutating rows - not returning a value; Postgres procedures are invoked with CALL, never inside a SELECT. GET DIAGNOSTICS after the UPDATE reads how many rows the last statement touched, the standard way to report a mutation’s size without a second COUNT query. Oracle PL/SQL uses SQL%ROWCOUNT for the same thing; T-SQL uses @@ROWCOUNT.',
       },
     ],
     edgeCases: [
-      'dept_id matching zero employees — affected is 0, nothing is updated, no error.',
-      'A negative raise_pct — the procedure has no guard, so it silently cuts pay; a real version should validate the input.',
-      'Concurrent calls for the same department racing on the same rows — fine here since a single UPDATE is atomic, but see the transfer-funds question for when that stops being true.',
+      'dept_id matching zero employees - affected is 0, nothing is updated, no error.',
+      'A negative raise_pct - the procedure has no guard, so it silently cuts pay; a real version should validate the input.',
+      'Concurrent calls for the same department racing on the same rows - fine here since a single UPDATE is atomic, but see the transfer-funds question for when that stops being true.',
     ],
   },
   {
@@ -329,13 +329,13 @@ const plsqlQuestions: SQLQuestion[] = [
       {
         name: 'CREATE FUNCTION returning a scalar',
         query: `CREATE OR REPLACE FUNCTION nth_highest_salary(n INT)\nRETURNS INT\nLANGUAGE plpgsql\nAS $$\nDECLARE\n  result INT;\nBEGIN\n  SELECT DISTINCT salary INTO result\n  FROM Employee\n  ORDER BY salary DESC\n  OFFSET n - 1 LIMIT 1;\n\n  RETURN result; -- stays NULL if fewer than n distinct salaries exist\nEND;\n$$;\n\n-- Call it inside a query, unlike a procedure:\nSELECT nth_highest_salary(2);`,
-        explanation: 'FUNCTION, not PROCEDURE, because this returns a value meant to be used inside other SQL (SELECT nth_highest_salary(2), or a WHERE clause) — that’s the actual dividing line interviewers probe. SELECT ... INTO assigns result and leaves it NULL if the query returns no row, which is exactly LeetCode’s "no second highest -> NULL" requirement, for free.',
+        explanation: 'FUNCTION, not PROCEDURE, because this returns a value meant to be used inside other SQL (SELECT nth_highest_salary(2), or a WHERE clause) - that’s the actual dividing line interviewers probe. SELECT ... INTO assigns result and leaves it NULL if the query returns no row, which is exactly LeetCode’s "no second highest -> NULL" requirement, for free.',
       },
     ],
     edgeCases: [
-      'n larger than the number of distinct salaries — OFFSET runs past the end, result stays NULL.',
-      'Duplicate salaries — DISTINCT means two employees tied for #1 still leave #2 as the next DIFFERENT value, matching the original problem’s definition.',
-      'n = 0 or negative — OFFSET -1 is invalid in Postgres; a production version would validate n first.',
+      'n larger than the number of distinct salaries - OFFSET runs past the end, result stays NULL.',
+      'Duplicate salaries - DISTINCT means two employees tied for #1 still leave #2 as the next DIFFERENT value, matching the original problem’s definition.',
+      'n = 0 or negative - OFFSET -1 is invalid in Postgres; a production version would validate n first.',
     ],
   },
   {
@@ -361,13 +361,13 @@ const plsqlQuestions: SQLQuestion[] = [
       {
         name: 'Trigger function + CREATE TRIGGER',
         query: `CREATE OR REPLACE FUNCTION log_salary_change()\nRETURNS TRIGGER\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  IF NEW.salary IS DISTINCT FROM OLD.salary THEN\n    INSERT INTO SalaryAudit(employee_id, old_salary, new_salary, changed_at)\n    VALUES (OLD.id, OLD.salary, NEW.salary, now());\n  END IF;\n  RETURN NEW;\nEND;\n$$;\n\nCREATE TRIGGER trg_salary_audit\nAFTER UPDATE ON Employee\nFOR EACH ROW\nEXECUTE FUNCTION log_salary_change();`,
-        explanation: 'Postgres triggers are always backed by a FUNCTION returning the special TRIGGER type — the CREATE TRIGGER statement just wires that function to an event (AFTER UPDATE) and a granularity (FOR EACH ROW). NEW and OLD are the row’s values after and before the statement; IS DISTINCT FROM (not !=) is the NULL-safe comparison, so a salary changing from NULL to a value still logs. Oracle/MySQL write the trigger body directly under CREATE TRIGGER instead of a separate function — same event model, different plumbing.',
+        explanation: 'Postgres triggers are always backed by a FUNCTION returning the special TRIGGER type - the CREATE TRIGGER statement just wires that function to an event (AFTER UPDATE) and a granularity (FOR EACH ROW). NEW and OLD are the row’s values after and before the statement; IS DISTINCT FROM (not !=) is the NULL-safe comparison, so a salary changing from NULL to a value still logs. Oracle/MySQL write the trigger body directly under CREATE TRIGGER instead of a separate function - same event model, different plumbing.',
       },
     ],
     edgeCases: [
-      'An UPDATE that touches other columns but leaves salary unchanged — IS DISTINCT FROM correctly skips it, no phantom audit row.',
-      'A bulk UPDATE affecting 500 rows — FOR EACH ROW fires the trigger 500 times, once per row, not once for the statement.',
-      'Someone deletes the employee right after — the audit row still references employee_id 1 with no FK enforcing it exists, which is usually the right call for an audit log (it should survive the row it describes).',
+      'An UPDATE that touches other columns but leaves salary unchanged - IS DISTINCT FROM correctly skips it, no phantom audit row.',
+      'A bulk UPDATE affecting 500 rows - FOR EACH ROW fires the trigger 500 times, once per row, not once for the statement.',
+      'Someone deletes the employee right after - the audit row still references employee_id 1 with no FK enforcing it exists, which is usually the right call for an audit log (it should survive the row it describes).',
     ],
   },
   {
@@ -392,13 +392,13 @@ const plsqlQuestions: SQLQuestion[] = [
       {
         name: 'Procedure with FOR UPDATE locking and an EXCEPTION block',
         query: `CREATE OR REPLACE PROCEDURE transfer_funds(\n  from_account INT,\n  to_account INT,\n  amount NUMERIC\n)\nLANGUAGE plpgsql\nAS $$\nDECLARE\n  from_balance NUMERIC;\nBEGIN\n  SELECT balance INTO from_balance FROM Accounts WHERE id = from_account FOR UPDATE;\n\n  IF from_balance IS NULL THEN\n    RAISE EXCEPTION 'Source account % does not exist', from_account;\n  END IF;\n\n  IF from_balance < amount THEN\n    RAISE EXCEPTION 'Insufficient funds: account % has %, needs %', from_account, from_balance, amount;\n  END IF;\n\n  UPDATE Accounts SET balance = balance - amount WHERE id = from_account;\n  UPDATE Accounts SET balance = balance + amount WHERE id = to_account;\n\nEXCEPTION\n  WHEN OTHERS THEN\n    RAISE NOTICE 'Transfer failed: %', SQLERRM;\n    RAISE; -- re-raise: the caller’s transaction must still roll back\nEND;\n$$;\n\nCALL transfer_funds(1, 2, 500);`,
-        explanation: 'FOR UPDATE locks the source row for the rest of the transaction, so two concurrent transfers off the same account can’t both read the same starting balance and overdraw it — the classic race this question is really testing for. The EXCEPTION block logs a readable message via SQLERRM but then RE-RAISES: swallowing the error here would make the procedure report success while nothing committed, silently corrupting the caller’s assumption that CALL returning means the transfer happened. Both UPDATEs run inside the same implicit transaction as the procedure body, so a failure after the debit and before the credit still rolls both back.',
+        explanation: 'FOR UPDATE locks the source row for the rest of the transaction, so two concurrent transfers off the same account can’t both read the same starting balance and overdraw it - the classic race this question is really testing for. The EXCEPTION block logs a readable message via SQLERRM but then RE-RAISES: swallowing the error here would make the procedure report success while nothing committed, silently corrupting the caller’s assumption that CALL returning means the transfer happened. Both UPDATEs run inside the same implicit transaction as the procedure body, so a failure after the debit and before the credit still rolls both back.',
       },
     ],
     edgeCases: [
-      'from_account does not exist — from_balance is NULL, the explicit NULL check fires before the comparison (NULL < amount is NULL, not TRUE, so an unguarded version would silently let this through).',
-      'Exact-balance transfer (balance == amount) — leaves the source at 0, which is valid, not an error.',
-      'to_account does not exist — this version does not check; the credit UPDATE just matches zero rows and the money vanishes. A real version validates both accounts before touching either.',
+      'from_account does not exist - from_balance is NULL, the explicit NULL check fires before the comparison (NULL < amount is NULL, not TRUE, so an unguarded version would silently let this through).',
+      'Exact-balance transfer (balance == amount) - leaves the source at 0, which is valid, not an error.',
+      'to_account does not exist - this version does not check; the credit UPDATE just matches zero rows and the money vanishes. A real version validates both accounts before touching either.',
     ],
   },
   {
@@ -409,14 +409,14 @@ const plsqlQuestions: SQLQuestion[] = [
     topic: 'Stored Procedures & PL/SQL',
     procedureTrack: true,
     dialect: DIALECT,
-    problemStatement: 'Write a procedure that walks every department with an explicit cursor and prints its headcount — then say when you would NOT do this.',
+    problemStatement: 'Write a procedure that walks every department with an explicit cursor and prints its headcount - then say when you would NOT do this.',
     schema: `CREATE TABLE Department (id INT, name VARCHAR);\nCREATE TABLE Employee (id INT, department_id INT);`,
     exampleData: [
       { tableName: 'Department', headers: ['id', 'name'], rows: [[1, 'IT'], [2, 'Sales']] },
       { tableName: 'Employee', headers: ['id', 'department_id'], rows: [[1, 1], [2, 1], [3, 2]] },
     ],
     expectedOutput: {
-      tableName: 'RAISE NOTICE output (illustrative — not a table)',
+      tableName: 'RAISE NOTICE output (illustrative - not a table)',
       headers: ['message'],
       rows: [['IT (1): 2 employee(s)'], ['Sales (2): 1 employee(s)']],
     },
@@ -424,13 +424,13 @@ const plsqlQuestions: SQLQuestion[] = [
       {
         name: 'Explicit CURSOR with a FETCH loop',
         query: `CREATE OR REPLACE PROCEDURE print_department_report()\nLANGUAGE plpgsql\nAS $$\nDECLARE\n  dept_cursor CURSOR FOR SELECT id, name FROM Department ORDER BY id;\n  dept_id INT;\n  dept_name VARCHAR;\n  emp_count INT;\nBEGIN\n  OPEN dept_cursor;\n  LOOP\n    FETCH dept_cursor INTO dept_id, dept_name;\n    EXIT WHEN NOT FOUND;\n\n    SELECT COUNT(*) INTO emp_count FROM Employee WHERE department_id = dept_id;\n    RAISE NOTICE '% (%): % employee(s)', dept_name, dept_id, emp_count;\n  END LOOP;\n  CLOSE dept_cursor;\nEND;\n$$;`,
-        explanation: 'This is the textbook explicit-cursor shape — DECLARE ... CURSOR FOR, OPEN, FETCH ... INTO, EXIT WHEN NOT FOUND, CLOSE — and it is worth knowing cold, because a real interviewer’s follow-up is almost always "now don’t do that." Every row this loop produces is exactly what one set-based query already gives you: SELECT d.name, d.id, COUNT(e.id) FROM Department d LEFT JOIN Employee e ON e.department_id = d.id GROUP BY d.id, d.name — one round trip through the query planner instead of N+1. Reach for a cursor only when a row’s processing genuinely depends on procedural logic a single query can’t express (calling an external routine per row, row-by-row conditional branching); recognizing this loop as unnecessary is the actual signal, not writing it.',
+        explanation: 'This is the textbook explicit-cursor shape - DECLARE ... CURSOR FOR, OPEN, FETCH ... INTO, EXIT WHEN NOT FOUND, CLOSE - and it is worth knowing cold, because a real interviewer’s follow-up is almost always "now don’t do that." Every row this loop produces is exactly what one set-based query already gives you: SELECT d.name, d.id, COUNT(e.id) FROM Department d LEFT JOIN Employee e ON e.department_id = d.id GROUP BY d.id, d.name - one round trip through the query planner instead of N+1. Reach for a cursor only when a row’s processing genuinely depends on procedural logic a single query can’t express (calling an external routine per row, row-by-row conditional branching); recognizing this loop as unnecessary is the actual signal, not writing it.',
       },
     ],
     edgeCases: [
-      'A department with zero employees — COUNT(*) correctly returns 0, not NULL, since it is a fresh COUNT per iteration, not a JOIN that could leave a row absent.',
-      'Departments table is empty — FETCH immediately returns NOT FOUND, the loop body never runs, no error.',
-      'Forgetting CLOSE — the cursor leaks for the rest of the session; Postgres closes it automatically at COMMIT, but relying on that instead of an explicit CLOSE is exactly the habit that causes resource leaks in longer procedures.',
+      'A department with zero employees - COUNT(*) correctly returns 0, not NULL, since it is a fresh COUNT per iteration, not a JOIN that could leave a row absent.',
+      'Departments table is empty - FETCH immediately returns NOT FOUND, the loop body never runs, no error.',
+      'Forgetting CLOSE - the cursor leaks for the rest of the session; Postgres closes it automatically at COMMIT, but relying on that instead of an explicit CLOSE is exactly the habit that causes resource leaks in longer procedures.',
     ],
   },
   {
@@ -441,7 +441,7 @@ const plsqlQuestions: SQLQuestion[] = [
     topic: 'Stored Procedures & PL/SQL',
     procedureTrack: true,
     dialect: DIALECT,
-    problemStatement: 'Write a procedure that records a page’s view count for a day, ADDING to any existing count for that (page, day) instead of duplicating the row — and stays correct if the exact same call is retried.',
+    problemStatement: 'Write a procedure that records a page’s view count for a day, ADDING to any existing count for that (page, day) instead of duplicating the row - and stays correct if the exact same call is retried.',
     schema: `CREATE TABLE PageViewsDaily (page_id INT, day DATE, views INT, UNIQUE(page_id, day));`,
     exampleData: [
       { tableName: 'PageViewsDaily', headers: ['page_id', 'day', 'views'], rows: [] },
@@ -455,13 +455,13 @@ const plsqlQuestions: SQLQuestion[] = [
       {
         name: 'INSERT ... ON CONFLICT DO UPDATE',
         query: `CREATE OR REPLACE PROCEDURE record_daily_pageview(\n  p_page_id INT,\n  p_day DATE,\n  p_views INT\n)\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  INSERT INTO PageViewsDaily (page_id, day, views)\n  VALUES (p_page_id, p_day, p_views)\n  ON CONFLICT (page_id, day)\n  DO UPDATE SET views = PageViewsDaily.views + EXCLUDED.views;\nEND;\n$$;\n\nCALL record_daily_pageview(101, '2024-01-15', 42);\nCALL record_daily_pageview(101, '2024-01-15', 8); -- same day again: 42 + 8 = 50, still one row`,
-        explanation: 'ON CONFLICT needs the UNIQUE(page_id, day) constraint in the schema to know which collision to catch. EXCLUDED refers to the row that WOULD have been inserted — the values from this call’s VALUES clause — so the DO UPDATE adds the new view count to whatever is already there instead of overwriting it, which is what makes repeated calls for the same page and day accumulate correctly rather than duplicate a row. This is Postgres-specific syntax; the same idea in MySQL is INSERT ... ON DUPLICATE KEY UPDATE, and in Oracle it is a MERGE statement.',
+        explanation: 'ON CONFLICT needs the UNIQUE(page_id, day) constraint in the schema to know which collision to catch. EXCLUDED refers to the row that WOULD have been inserted - the values from this call’s VALUES clause - so the DO UPDATE adds the new view count to whatever is already there instead of overwriting it, which is what makes repeated calls for the same page and day accumulate correctly rather than duplicate a row. This is Postgres-specific syntax; the same idea in MySQL is INSERT ... ON DUPLICATE KEY UPDATE, and in Oracle it is a MERGE statement.',
       },
     ],
     edgeCases: [
-      'The exact same call retried after a network timeout (the caller doesn’t know if it landed) — this procedure is NOT naturally idempotent to a raw retry, since a retried call ADDS again; true retry-safety would need an idempotency key, a separate concern from the upsert pattern itself.',
-      'Two different pages on the same day — different page_id means no conflict, both rows insert independently.',
-      'views = 0 — inserts a real row with 0, not skipped; the procedure has no guard against a caller passing a meaningless zero.',
+      'The exact same call retried after a network timeout (the caller doesn’t know if it landed) - this procedure is NOT naturally idempotent to a raw retry, since a retried call ADDS again; true retry-safety would need an idempotency key, a separate concern from the upsert pattern itself.',
+      'Two different pages on the same day - different page_id means no conflict, both rows insert independently.',
+      'views = 0 - inserts a real row with 0, not skipped; the procedure has no guard against a caller passing a meaningless zero.',
     ],
   },
 ];

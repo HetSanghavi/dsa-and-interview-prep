@@ -1,16 +1,16 @@
 /**
- * Study plan engine — turns "interview on X, H hours a week, this focus mix"
+ * Study plan engine - turns "interview on X, H hours a week, this focus mix"
  * into weekly targets, then measures the current week against them.
  *
  * Lands at: src/utils/planEngine.ts
  *
  * Two keys, split on purpose:
- *   'plan-config' — what the learner ASKED for (date/weeks, hours, mix). Small,
+ *   'plan-config' - what the learner ASKED for (date/weeks, hours, mix). Small,
  *     survives re-planning conversations, and is what a rebuild starts from.
- *   'plan-weeks'  — what the engine DERIVED (per-week targets + the week's
+ *   'plan-weeks'  - what the engine DERIVED (per-week targets + the week's
  *     progress baseline). Regenerated wholesale on every re-plan.
  * Both start with the existing `plan-` prefix, so the APP_KEY backup regex
- * already carries them — no regex edit needed for these two.
+ * already carries them - no regex edit needed for these two.
  *
  * The capacity constants below are deliberate fictions stated out loud: a sheet
  * problem with notes and a recall rating is ~45 minutes, an SQL Top-50 query
@@ -42,7 +42,7 @@ export interface PlanConfig {
   weeks: number;
   hoursPerWeek: number;
   mix: PlanMix;
-  /** ISO date the plan was cut — the anchor every week index counts from. */
+  /** ISO date the plan was cut - the anchor every week index counts from. */
   startedOn: string;
 }
 
@@ -52,7 +52,7 @@ export interface PlanWeek {
   dsaTarget: number;
   sqlTarget: number;
   /** Reviews the ladder had ALREADY scheduled into this week at plan time.
-   *  New grades keep minting new reviews, so the live count can only grow —
+   *  New grades keep minting new reviews, so the live count can only grow -
    *  this is the floor the learner signed up for, not a ceiling. */
   reviewTarget: number;
   /** Core subject labels for the week, in study order (cycling = revision pass). */
@@ -60,7 +60,7 @@ export interface PlanWeek {
 }
 
 /** Where the current week's "solved since week start" deltas are measured from.
- *  Solved ids are sets, not events — without a stamped baseline there is no
+ *  Solved ids are sets, not events - without a stamped baseline there is no
  *  "since Monday" to subtract. Re-stamped whenever the week index moves on. */
 export interface WeekBaseline {
   week: number;
@@ -71,7 +71,7 @@ export interface WeekBaseline {
 
 export interface PlanWeeks {
   weeks: PlanWeek[];
-  /** Problems the hours simply don't cover by the end date — surfaced, never hidden. */
+  /** Problems the hours simply don't cover by the end date - surfaced, never hidden. */
   uncoveredDsa: number;
   uncoveredSql: number;
   baseline: WeekBaseline;
@@ -176,7 +176,7 @@ export const normalizeMix = (w: { dsa: number; sql: number; core: number }): Pla
 /**
  * Cut the weekly targets. Sheet work distributes the REMAINING unsolved evenly
  * across the weeks (a plan that front-loads everything gets abandoned by week 2),
- * capped by what the hours × mix actually buy — whatever the cap squeezes out
+ * capped by what the hours × mix actually buy - whatever the cap squeezes out
  * lands in uncoveredDsa/uncoveredSql so the card can say so out loud.
  */
 export const generatePlan = (
@@ -188,7 +188,7 @@ export const generatePlan = (
   const capDsa = Math.floor((minutesWeek * config.mix.dsa) / 100 / MIN_PER_DSA);
   const capSql = Math.floor((minutesWeek * config.mix.sql) / 100 / MIN_PER_SQL);
   // Fewer than one full subject pass a week is scheduled as none rather than as
-  // a sliver — "half of OS" is not a target anyone can check off.
+  // a sliver - "half of OS" is not a target anyone can check off.
   const corePerWeek = Math.min(
     Math.floor((minutesWeek * config.mix.core) / 100 / MIN_PER_CORE_SUBJECT),
     coreSubjects.length,
@@ -211,14 +211,14 @@ export const generatePlan = (
 
     const start = addDaysISO(config.startedOn, w * 7);
     const end = addDaysISO(start, 6);
-    // Week 0 swallows anything already overdue — the debt didn't expire, it moved in.
+    // Week 0 swallows anything already overdue - the debt didn't expire, it moved in.
     const reviewTarget = Object.values(reviews).filter((r) =>
       w === 0 ? r.due <= end : r.due >= start && r.due <= end,
     ).length;
 
     const subjects: string[] = [];
     for (let i = 0; i < corePerWeek; i++) {
-      // Cycling past the end restarts the study order as a revision pass — a
+      // Cycling past the end restarts the study order as a revision pass - a
       // 12-week plan revisiting OOP in week 8 beats four empty core weeks.
       subjects.push(coreSubjects[coreCursor % coreSubjects.length].label);
       coreCursor++;
@@ -250,7 +250,7 @@ export interface WeekProgress {
   week: PlanWeek;
   weekStart: string;
   weekEnd: string;
-  /** 1..7 — today counts as a day you can still act in. */
+  /** 1..7 - today counts as a day you can still act in. */
   daysElapsed: number;
   dsaDone: number;
   sqlDone: number;
@@ -267,7 +267,7 @@ export interface WeekProgress {
  *
  * Solved deltas come from a stamped baseline (sets have no timeline); review
  * deltas come from the grade history itself, which does. The baseline is
- * re-stamped when the week index moves on — a plan first opened on Wednesday
+ * re-stamped when the week index moves on - a plan first opened on Wednesday
  * measures from Wednesday, which undercounts Mon–Tue rather than inventing them.
  */
 export const measureWeek = (
@@ -285,7 +285,7 @@ export const measureWeek = (
   const weekEnd = addDaysISO(weekStart, 6);
   const daysElapsed = Math.min(Math.max(daysBetween(weekStart, today) + 1, 1), 7);
 
-  // Entering a new week means a fresh baseline — but measurement stays PURE.
+  // Entering a new week means a fresh baseline - but measurement stays PURE.
   // The old in-place write re-ran on every render because the CALLER'S plan state
   // never learned about it, pinning "done this week" at 0 for the whole session
   // (and writing storage during a React render). The caller commits rebasedPlan
@@ -301,7 +301,7 @@ export const measureWeek = (
   const dsaDone = Math.max(0, dsaSolvedCount - baseline.dsaSolved);
   const sqlDone = Math.max(0, sqlSolvedCount - baseline.sqlSolved);
 
-  // Every grade this week counts as a review done — the ladder replaces same-day
+  // Every grade this week counts as a review done - the ladder replaces same-day
   // regrades in history, so a corrected rating is still one review, not two.
   const reviews = readReviews();
   let reviewsDone = 0;

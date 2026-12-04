@@ -4,7 +4,7 @@ export const STORAGE_KEYS = {
   solvedSqlIds: 'solvedSqlIds',
   bookmarkedSqlIds: 'bookmarkedSqlIds',
   studyMeta: 'studyMeta',
-  /** Split-pane ratios (see ResizeHandle.tsx) — one layout preference for the whole
+  /** Split-pane ratios (see ResizeHandle.tsx) - one layout preference for the whole
    *  app, not per question: a learner who widens the editor wants it wide everywhere. */
   viewerSplitRatio: 'viewerSplitRatio',
   codeSplitRatio: 'codeSplitRatio',
@@ -58,7 +58,7 @@ const STORAGE_BANNER_ID = 'storage-write-failed-banner';
  * "Saved in this browser" while every keystroke was being dropped, and the learner
  * only found out on reload, when the work was gone. Persistence is imported by
  * non-React code paths too, and depending on a particular component being mounted
- * is exactly what failed here — so the fallback is raw DOM and owns no state.
+ * is exactly what failed here - so the fallback is raw DOM and owns no state.
  *
  * A listener that renders something better takes over by calling preventDefault()
  * on the (cancelable) event; then this never runs.
@@ -84,7 +84,7 @@ const showStorageFullBanner = () => {
 
   const text = document.createElement('span');
   text.textContent =
-    "This browser's storage is full — nothing you type is being saved. " +
+    "This browser's storage is full - nothing you type is being saved. " +
     'Export a backup from the Dashboard, then clear space.';
   bar.appendChild(text);
 
@@ -108,14 +108,14 @@ const showStorageFullBanner = () => {
 
 /** Broadcast once per storage-full event so any mounted UI can show a real
  *  banner instead of the failure being invisible. Deliberately NOT retried or
- *  queued here — the caller already has the value in memory (React state),
+ *  queued here - the caller already has the value in memory (React state),
  *  so the data itself is never lost, only its persistence to disk. */
 const warnStorageFull = (key: string, err: unknown) => {
   console.error(`localStorage write to "${key}" failed`, err);
   if (typeof window === 'undefined') {
     return;
   }
-  // dispatchEvent returns false only if a listener called preventDefault() — i.e.
+  // dispatchEvent returns false only if a listener called preventDefault() - i.e.
   // some UI has claimed this failure and will report it properly itself.
   const claimed = !window.dispatchEvent(
     new CustomEvent('storage-write-failed', { detail: { key }, cancelable: true }),
@@ -154,7 +154,7 @@ export const writeText = (key: string, value: string) => {
     return;
   }
 
-  // Same guard as writeJson — see its comment.
+  // Same guard as writeJson - see its comment.
   try {
     window.localStorage.setItem(key, value);
   } catch (err) {

@@ -13,7 +13,7 @@ interface StudyHeatmapProps {
  * 26 weeks of activity, GitHub-style.
  *
  * A streak counter answers "did I show up today"; the grid answers the harder
- * question — "what does my half-year actually look like". Each cell counts one
+ * question - "what does my half-year actually look like". Each cell counts one
  * study-day mark plus every recall rating logged that day, because rating recalls
  * IS studying even on days nothing new was solved.
  *
@@ -43,7 +43,7 @@ const levelOpacity = (count: number) =>
 const FUTURE_WEEKS = 26;
 
 // Fixed thresholds again (1–2 / 3–5 / 6–9 / 10+ reviews a week) so a shade means
-// the same workload in every column — data-relative scaling would flatten the
+// the same workload in every column - data-relative scaling would flatten the
 // heavy months, which are exactly the ones the strip exists to warn about.
 const loadOpacity = (count: number) =>
   count >= 10 ? 1 : count >= 6 ? 0.75 : count >= 3 ? 0.5 : 0.28;
@@ -54,7 +54,7 @@ export const StudyHeatmap: React.FC<StudyHeatmapProps> = ({ studyDays, reviews }
     const bump = (day: string) => counts.set(day, (counts.get(day) ?? 0) + 1);
     studyDays.forEach(bump);
     // Guarded: a restored or hand-edited backup can carry records without a history
-    // array, and this component is always mounted — an unguarded read here takes
+    // array, and this component is always mounted - an unguarded read here takes
     // down the whole app on every load until storage is cleared.
     Object.values(reviews).forEach((r) => (r?.history ?? []).forEach((h) => bump(h.on)));
 
@@ -69,7 +69,7 @@ export const StudyHeatmap: React.FC<StudyHeatmapProps> = ({ studyDays, reviews }
     let lastLabelWeek = -10;
     for (let w = 0; w < WEEKS; w++) {
       const colFirst = shiftDays(start, w * 7);
-      // Label a column when its month changes — but never two labels closer than
+      // Label a column when its month changes - but never two labels closer than
       // three columns, or short months would print overlapping names.
       if (colFirst.getMonth() !== prevMonth) {
         if (w - lastLabelWeek >= 3) {
@@ -104,8 +104,8 @@ export const StudyHeatmap: React.FC<StudyHeatmapProps> = ({ studyDays, reviews }
   // The grid above is the past; this strip is the bill. Each record contributes
   // its real next due date, then a PROJECTION of the dates after it assuming every
   // review is cleared first try (each clear grows FSRS stability as a Good grade
-  // would). That is the LIGHTEST possible future — shaky repeats and blanks pull
-  // work closer, never further — and the caption below says so.
+  // would). That is the LIGHTEST possible future - shaky repeats and blanks pull
+  // work closer, never further - and the caption below says so.
   const future = useMemo(() => {
     const todayDate = new Date(todayISO() + 'T00:00:00');
     const buckets = new Array<number>(FUTURE_WEEKS).fill(0);
@@ -118,12 +118,12 @@ export const StudyHeatmap: React.FC<StudyHeatmapProps> = ({ studyDays, reviews }
       for (let hop = 0; hop < 40; hop++) {
         const days = Math.round((due.getTime() - todayDate.getTime()) / 86_400_000);
         if (Number.isNaN(days)) return;
-        // Overdue debt lands in week 0 — it moved in, it didn't expire.
+        // Overdue debt lands in week 0 - it moved in, it didn't expire.
         const idx = Math.max(0, Math.floor(days / 7));
         if (idx >= FUTURE_WEEKS) return;
         buckets[idx] += 1;
         const elapsed = intervalDays(fsrs.stability); // the gap that just led to `due`
-        fsrs = nextFsrsState(fsrs, 3, elapsed); // 3 = Good — cleared first try
+        fsrs = nextFsrsState(fsrs, 3, elapsed); // 3 = Good - cleared first try
         due = shiftDays(due, intervalDays(fsrs.stability));
       }
     });
@@ -188,7 +188,7 @@ export const StudyHeatmap: React.FC<StudyHeatmapProps> = ({ studyDays, reviews }
               fill={c.count === 0 ? 'hsl(var(--bg-tertiary))' : 'hsl(var(--primary))'}
               fillOpacity={c.count === 0 ? 1 : levelOpacity(c.count)}
             >
-              <title>{`${c.nice} — ${c.count} ${c.count === 1 ? 'activity' : 'activities'}`}</title>
+              <title>{`${c.nice} - ${c.count} ${c.count === 1 ? 'activity' : 'activities'}`}</title>
             </rect>
           ))}
         </svg>
@@ -199,7 +199,7 @@ export const StudyHeatmap: React.FC<StudyHeatmapProps> = ({ studyDays, reviews }
           {activeDays > 0
             ? `Active ${activeDays} of the last ${totalTracked} days` +
               (busiest && busiest.count > 0 ? ` · busiest: ${busiest.nice} (${busiest.count})` : '')
-            : 'No activity recorded yet — solves and recall ratings both light this up.'}
+            : 'No activity recorded yet - solves and recall ratings both light this up.'}
         </span>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', marginLeft: 'auto', fontSize: '0.68rem', color: 'hsl(var(--text-muted))' }}>
           Less
@@ -219,11 +219,11 @@ export const StudyHeatmap: React.FC<StudyHeatmapProps> = ({ studyDays, reviews }
       {/* ---- Retention lookahead strip (model: the `future` memo above) ---- */}
       <div style={{ borderTop: '1px solid hsl(var(--border-color))', paddingTop: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
         <h4 style={{ fontSize: '0.8rem', fontWeight: 700, color: 'hsl(var(--text-secondary))' }}>
-          Review load — next {FUTURE_WEEKS} weeks
+          Review load - next {FUTURE_WEEKS} weeks
         </h4>
         {future.totalAhead === 0 ? (
           <p style={{ fontSize: '0.72rem', color: 'hsl(var(--text-muted))' }}>
-            Nothing scheduled yet — grade a recall and the ladder starts writing this half of the chart.
+            Nothing scheduled yet - grade a recall and the ladder starts writing this half of the chart.
           </p>
         ) : (
           <>
@@ -243,7 +243,7 @@ export const StudyHeatmap: React.FC<StudyHeatmapProps> = ({ studyDays, reviews }
                     fill={count === 0 ? 'hsl(var(--bg-tertiary))' : 'hsl(var(--medium))'}
                     fillOpacity={count === 0 ? 1 : loadOpacity(count)}
                   >
-                    <title>{`Week of ${future.weekLabel(w)} — ~${count} review${count === 1 ? '' : 's'} scheduled`}</title>
+                    <title>{`Week of ${future.weekLabel(w)} - ~${count} review${count === 1 ? '' : 's'} scheduled`}</title>
                   </rect>
                 ))}
                 <text x={LEFT} y={CELL + 11} fontSize="9" fill="hsl(var(--text-muted))">now</text>
@@ -261,7 +261,7 @@ export const StudyHeatmap: React.FC<StudyHeatmapProps> = ({ studyDays, reviews }
             <p style={{ fontSize: '0.68rem', color: 'hsl(var(--text-muted))', lineHeight: 1.5 }}>
               Honest print: only each problem's next date is truly scheduled. Later cells
               assume every review is cleared first try, so this is the LIGHTEST the future
-              gets — shaky repeats and blanks pull work closer, never further away.
+              gets - shaky repeats and blanks pull work closer, never further away.
             </p>
           </>
         )}

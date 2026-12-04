@@ -5,25 +5,25 @@ import { fireConfetti } from '../utils/Confetti';
 import { appendDrillLog, fmtMs, shuffle } from './drillModes';
 
 /**
- * Pattern sprint — recognition under a stopwatch.
+ * Pattern sprint - recognition under a stopwatch.
  *
  * The first thirty seconds of a real interview are spent deciding what KIND of problem
  * you are looking at; everything after flows from that call. This mode trains exactly
- * that reflex: a statement excerpt, four pattern names, thirty seconds. No coding —
+ * that reflex: a statement excerpt, four pattern names, thirty seconds. No coding -
  * mislabeling the problem is the failure mode this rehearses away.
  *
  * Each round's clock is a deadline timestamp, not a ticking counter, so a throttled
  * tab can delay the repaint but never stretch the thirty seconds. A reload abandons
- * the sprint outright — at six minutes total, restarting is cheaper than resurrection
+ * the sprint outright - at six minutes total, restarting is cheaper than resurrection
  * machinery, and nothing is logged for an unfinished run.
  */
 
 interface Round {
   id: string;
   title: string;
-  /** First ~300 chars of the statement — enough to smell the pattern, not to solve. */
+  /** First ~300 chars of the statement - enough to smell the pattern, not to solve. */
   excerpt: string;
-  /** The optimal solution's primary pattern — the one true answer. */
+  /** The optimal solution's primary pattern - the one true answer. */
   primary: string;
   /** primary + 3 distractors, pre-shuffled so render order carries no signal. */
   options: string[];
@@ -50,7 +50,7 @@ export const PatternSprint: React.FC = () => {
 
   const locked = rounds !== null && answers.length > idx;
 
-  // Repaint 5×/s while a round's clock is live. Display only — the deadline itself
+  // Repaint 5×/s while a round's clock is live. Display only - the deadline itself
   // is a timestamp, so a slow interval can never buy extra time.
   useEffect(() => {
     if (!rounds || report || locked) return;
@@ -65,7 +65,7 @@ export const PatternSprint: React.FC = () => {
   }, [now, deadline, rounds, report, locked, idx]);
 
   const start = () => {
-    // Every distractor must be a pattern this question does NOT use — an answer that
+    // Every distractor must be a pattern this question does NOT use - an answer that
     // is genuinely right (a secondary pattern) must never be scored wrong.
     const built = shuffle(pool)
       .slice(0, ROUNDS)
@@ -124,7 +124,7 @@ export const PatternSprint: React.FC = () => {
     }
   };
 
-  // Trailing streak over the rounds locked so far — the number that makes a sprint feel
+  // Trailing streak over the rounds locked so far - the number that makes a sprint feel
   // like a sprint.
   const streak = useMemo(() => {
     if (!rounds) return 0;
@@ -154,7 +154,7 @@ export const PatternSprint: React.FC = () => {
           <h3 style={{ fontSize: '1.1rem', fontWeight: 700 }}>Pattern sprint</h3>
         </div>
         <p style={{ fontSize: '0.85rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.6 }}>
-          Twelve statement excerpts, thirty seconds each, four pattern names per round —
+          Twelve statement excerpts, thirty seconds each, four pattern names per round -
           one is what the optimal solution actually uses. This is the first half-minute of
           an interview, twelve times in a row: not solving, <em>recognising</em>. Right
           answers log as dispatched, wrong or timed-out ones as missed, into the same
@@ -162,11 +162,11 @@ export const PatternSprint: React.FC = () => {
         </p>
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
           <button className="btn btn-primary" onClick={start} disabled={pool.length === 0 || vocab.length < 4}>
-            <Play size={16} /> Start sprint — {ROUNDS} × {fmtMs(ROUND_MS)}
+            <Play size={16} /> Start sprint - {ROUNDS} × {fmtMs(ROUND_MS)}
           </button>
           <span style={{ fontSize: '0.75rem', color: 'hsl(var(--text-muted))' }}>
             {pool.length === 0 || vocab.length < 4
-              ? 'Needs pattern-tagged questions to draw from — none found.'
+              ? 'Needs pattern-tagged questions to draw from - none found.'
               : `Drawing from ${pool.length} pattern-tagged problems.`}
           </span>
         </div>
@@ -183,7 +183,7 @@ export const PatternSprint: React.FC = () => {
             {report.score}/{rounds.length} patterns named
           </h3>
           <p style={{ fontSize: '0.85rem', color: 'hsl(var(--text-secondary))' }}>
-            Best streak: {report.best}. Logged to the drill history — the misses below are
+            Best streak: {report.best}. Logged to the drill history - the misses below are
             the patterns your eye doesn't recognise yet, which is exactly the list to study.
           </p>
         </div>
@@ -314,9 +314,9 @@ export const PatternSprint: React.FC = () => {
               {answers[idx] === round.primary
                 ? 'Right call.'
                 : answers[idx] === null
-                  ? 'The clock decided — that counts as a miss.'
+                  ? 'The clock decided - that counts as a miss.'
                   : 'Not this time.'}{' '}
-              This was <strong>{round.title}</strong> — {round.primary}.
+              This was <strong>{round.title}</strong> - {round.primary}.
             </span>
             <button className="btn btn-primary" onClick={next}>
               {idx + 1 >= rounds.length ? 'See the score' : 'Next round'} <ChevronRight size={16} />

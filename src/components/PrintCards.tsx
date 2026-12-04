@@ -7,13 +7,13 @@ import type { CoreSubject } from '../data/coreSubjects';
  *
  * The existing PrintButton prints the page you are looking at. This pair prints
  * something the screen never shows: the subject's whole deck as a front/back
- * two-column table — foldable paper revision that survives a dead battery.
+ * two-column table - foldable paper revision that survives a dead battery.
  *
  * Mechanism: the button stamps <html data-print="cards"> for the duration of the
  * print dialog; index.css's print rules then swap CoreHub's screen content for
  * the FlashcardSheet (mounted always, display:none on screen). A DOM attribute
  * rather than React state because the swap must exist purely in the print
- * stylesheet — no re-render between "user clicked" and "browser snapshots".
+ * stylesheet - no re-render between "user clicked" and "browser snapshots".
  *
  * Lands at: src/components/PrintCards.tsx
  */
@@ -60,21 +60,21 @@ export const PrintFlashcardsButton: React.FC = () => {
 /**
  * The paper deck: one row per card, front | back. Never visible on screen
  * (.core-flashcard-sheet is display:none outside cards-mode printing), so it
- * costs nothing but DOM weight — and it must stay mounted, because the mode
+ * costs nothing but DOM weight - and it must stay mounted, because the mode
  * flag lives on <html>, outside React's knowledge.
  */
 export const FlashcardSheet: React.FC<{ subject: CoreSubject }> = ({ subject }) => (
   <div className="core-flashcard-sheet">
-    <h2 style={{ fontSize: '16pt', marginBottom: '0.25rem' }}>{subject.subject} — flashcards</h2>
+    <h2 style={{ fontSize: '16pt', marginBottom: '0.25rem' }}>{subject.subject} - flashcards</h2>
     <p style={{ fontSize: '9.5pt', marginBottom: '0.75rem' }}>
       {subject.flashcards.length} cards. Cover the right column (or fold along the
-      table’s middle border) and say the back before looking — the same recall-first
+      table’s middle border) and say the back before looking - the same recall-first
       rule as on screen.
     </p>
     <table>
       <thead>
         <tr>
-          {/* Fronts are short prompts, backs carry the explanation — 42/58 keeps
+          {/* Fronts are short prompts, backs carry the explanation - 42/58 keeps
               the fold near the middle without squeezing the answers. */}
           <th style={{ width: '42%' }}>Front</th>
           <th>Back</th>

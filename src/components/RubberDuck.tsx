@@ -4,18 +4,18 @@ import { readJson, writeJson } from '../utils/persistence';
 import { deleteBlob, getBlob, idbSupported, putBlob } from '../utils/idb';
 
 /**
- * Rubber-duck recorder — say the explanation, hear yourself, grade yourself.
+ * Rubber-duck recorder - say the explanation, hear yourself, grade yourself.
  *
  * The Feynman box (this component's host) proves you can WRITE the why; interviews
  * grade whether you can SAY it, and spoken sentences fall apart in places written
  * ones never do. One take, played back, exposes the "um, so basically" gaps that
  * reading your own text hides. The self-grade rubric afterwards is the one an
  * interviewer actually keeps: pattern named, complexity stated, edge cases called,
- * invariant said out loud — each scored, not just checked, since "mentioned it in
+ * invariant said out loud - each scored, not just checked, since "mentioned it in
  * passing" and "stated it cold" are not the same signal (interviewing.io and similar
  * mock-interview platforms score each rubric dimension rather than pass/fail it).
  *
- * Audio is audio/webm in IndexedDB (utils/idb.ts) — deliberately NOT localStorage,
+ * Audio is audio/webm in IndexedDB (utils/idb.ts) - deliberately NOT localStorage,
  * which the JSON backup exports and whose ~5 MB quota the app's real progress needs.
  * Consequence stated in the UI: recordings never leave this browser and are not in
  * the backup file. The rubric scores are small and durable, so they DO live in
@@ -30,12 +30,12 @@ interface RubberDuckProps {
 }
 
 /** The four things an interviewer listens for in a spoken explanation. Index IS
- *  identity for the persisted scores — append new items, never reorder. */
+ *  identity for the persisted scores - append new items, never reorder. */
 const CHECKS = [
   'Named the pattern (not just the steps)',
   'Stated time AND space complexity',
   'Called out the edge cases',
-  'Said the invariant — what stays true every iteration',
+  'Said the invariant - what stays true every iteration',
 ];
 
 /** Each dimension scores 0-2, not a checkbox: "mentioned it" and "stated it cold" are
@@ -43,19 +43,19 @@ const CHECKS = [
 const LEVELS = ['Missed it', 'Mentioned it', 'Nailed it'] as const;
 const MAX_LEVEL = LEVELS.length - 1;
 export const MAX_SCORE = CHECKS.length * MAX_LEVEL;
-/** The "Solid" cutoff verdict() below already uses — exported so ReadinessRadar's
+/** The "Solid" cutoff verdict() below already uses - exported so ReadinessRadar's
  *  duck-rate slice counts the same bar as this card's own "good enough" line. */
 export const SOLID_SCORE = MAX_SCORE * 0.6;
 const LEVEL_HUE = ['text-muted', 'medium', 'easy'] as const;
 
 const verdict = (total: number) => {
   if (total >= MAX_SCORE) return { label: 'Interview-ready', hue: 'easy' } as const;
-  if (total >= SOLID_SCORE) return { label: 'Solid — a few gaps', hue: 'medium' } as const;
+  if (total >= SOLID_SCORE) return { label: 'Solid - a few gaps', hue: 'medium' } as const;
   if (total > 0) return { label: 'Getting there', hue: 'medium' } as const;
   return { label: 'Not graded yet', hue: 'text-muted' } as const;
 };
 
-/** Legacy data was a boolean[] (checked/unchecked) — true becomes a full "Nailed it"
+/** Legacy data was a boolean[] (checked/unchecked) - true becomes a full "Nailed it"
  *  so nobody's already-earned progress reads as freshly ungraded after this upgrade. */
 const readScores = (key: string): number[] => {
   const raw = readJson<unknown[] | null>(key, null, (v): v is unknown[] | null => v === null || Array.isArray(v));
@@ -67,7 +67,7 @@ const readScores = (key: string): number[] => {
   });
 };
 
-/** Total rubric score for a question's duck take, or null if never attempted —
+/** Total rubric score for a question's duck take, or null if never attempted -
  *  ReadinessRadar reads this to fold spoken-explanation quality into "readiness".
  *  A score only ever gets WRITTEN by an explicit tap (see cycleScore below), so
  *  an empty read reliably means "never touched", not "touched, scored zero". */
@@ -102,7 +102,7 @@ export const RubberDuck: React.FC<RubberDuckProps> = ({ questionId }) => {
   /** Set synchronously so a double-click cannot open a second mic stream. */
   const startingRef = useRef(false);
   /** Which question's card is actually on screen (null once unmounted). A take is
-   *  deliberately allowed to outlive the question it started on — see start() — so
+   *  deliberately allowed to outlive the question it started on - see start() - so
    *  when it finishes, only the card it belongs to may show it. */
   const liveQuestion = useRef<string | null>(questionId);
   const chunksRef = useRef<Blob[]>([]);
@@ -129,7 +129,7 @@ export const RubberDuck: React.FC<RubberDuckProps> = ({ questionId }) => {
         if (!cancelled && blob) swapUrl(URL.createObjectURL(blob));
       })
       .catch(() => {
-        /* private-mode IndexedDB rejection — same UX as "no memo yet" */
+        /* private-mode IndexedDB rejection - same UX as "no memo yet" */
       });
     return () => {
       cancelled = true;
@@ -137,7 +137,7 @@ export const RubberDuck: React.FC<RubberDuckProps> = ({ questionId }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [questionId]);
 
-  // Recording clock — drives the elapsed display AND the 3-minute self-stop.
+  // Recording clock - drives the elapsed display AND the 3-minute self-stop.
   useEffect(() => {
     if (!recording) return;
     const t = window.setInterval(() => setNow(Date.now()), 500);
@@ -149,7 +149,7 @@ export const RubberDuck: React.FC<RubberDuckProps> = ({ questionId }) => {
   }, [recording, elapsed]);
 
   // A recorder outliving its component would hold the mic open with no UI to
-  // release it — stop everything on unmount, and free the object URL.
+  // release it - stop everything on unmount, and free the object URL.
   useEffect(
     () => () => {
       // No card left to paint into: onstop still fires after this, and without the
@@ -162,7 +162,7 @@ export const RubberDuck: React.FC<RubberDuckProps> = ({ questionId }) => {
   );
 
   const start = async () => {
-    // getUserMedia is async and `recording` only flips in its .then — so two
+    // getUserMedia is async and `recording` only flips in its .then - so two
     // quick clicks open TWO mic streams, and recRef keeps only the second.
     // The first recorder then runs forever with the tab's mic light on, stoppable
     // by nothing. A synchronous ref is the only thing fast enough to prevent it.
@@ -177,7 +177,7 @@ export const RubberDuck: React.FC<RubberDuckProps> = ({ questionId }) => {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       // Prefer webm/opus where supported (Chrome, Firefox, recent Safari);
-      // otherwise let the browser pick — the blob remembers its own type.
+      // otherwise let the browser pick - the blob remembers its own type.
       const mime =
         typeof MediaRecorder.isTypeSupported === 'function' &&
         MediaRecorder.isTypeSupported('audio/webm')
@@ -189,7 +189,7 @@ export const RubberDuck: React.FC<RubberDuckProps> = ({ questionId }) => {
         if (e.data.size > 0) chunksRef.current.push(e.data);
       };
       rec.onstop = () => {
-        // Release the mic FIRST — the tab's recording indicator must die the
+        // Release the mic FIRST - the tab's recording indicator must die the
         // moment the learner hits stop, not after IndexedDB finishes.
         stream.getTracks().forEach(t => t.stop());
         const blob = new Blob(chunksRef.current, { type: rec.mimeType || 'audio/webm' });
@@ -208,7 +208,7 @@ export const RubberDuck: React.FC<RubberDuckProps> = ({ questionId }) => {
         if (onScreen) swapUrl(URL.createObjectURL(blob));
         putBlob(`duck-${qid}`, blob).catch(() => {
           if (liveQuestion.current === qid) {
-            setNote('Playable now, but this browser refused to store it — it will be gone after reload.');
+            setNote('Playable now, but this browser refused to store it - it will be gone after reload.');
           }
         });
       };
@@ -221,10 +221,10 @@ export const RubberDuck: React.FC<RubberDuckProps> = ({ questionId }) => {
       startingRef.current = false;
     } catch {
       // Permission denied / no input device, or rec.start() threw after the ref was
-      // set — either way nothing is recording, so the ref must not stay armed.
+      // set - either way nothing is recording, so the ref must not stay armed.
       recRef.current = null;
-      // The checklist keeps working — the exercise is the saying, not the file.
-      setNote('Microphone unavailable or permission denied — say it to the room and grade yourself below.');
+      // The checklist keeps working - the exercise is the saying, not the file.
+      setNote('Microphone unavailable or permission denied - say it to the room and grade yourself below.');
       startingRef.current = false;
     }
   };
@@ -236,7 +236,7 @@ export const RubberDuck: React.FC<RubberDuckProps> = ({ questionId }) => {
   const removeMemo = () => {
     swapUrl(null);
     deleteBlob(`duck-${questionId}`).catch(() => {
-      /* nothing stored — nothing to report */
+      /* nothing stored - nothing to report */
     });
   };
 
@@ -263,7 +263,7 @@ export const RubberDuck: React.FC<RubberDuckProps> = ({ questionId }) => {
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
         <AudioLines size={16} color="hsl(var(--accent))" aria-hidden="true" />
         <span style={{ fontWeight: 700, fontSize: '0.9rem', flex: 1, minWidth: '180px' }}>
-          Rubber-duck it — one spoken take
+          Rubber-duck it - one spoken take
         </span>
         <span
           style={{
@@ -304,7 +304,7 @@ export const RubberDuck: React.FC<RubberDuckProps> = ({ questionId }) => {
           </button>
           {recording && (
             <span role="status" style={{ fontSize: '0.72rem', color: 'hsl(var(--hard))' }}>
-              Recording — stops itself at 3:00.
+              Recording - stops itself at 3:00.
             </span>
           )}
           {!recording && audioUrl && (
@@ -340,12 +340,12 @@ export const RubberDuck: React.FC<RubberDuckProps> = ({ questionId }) => {
         // Honest fallback: no dead button pretending to record.
         <p style={{ fontSize: '0.75rem', color: 'hsl(var(--text-muted))', lineHeight: 1.5 }}>
           This browser can't record audio (no MediaRecorder/IndexedDB support). Say the
-          explanation out loud anyway — the rubric below is the part that grades you.
+          explanation out loud anyway - the rubric below is the part that grades you.
         </p>
       )}
 
       {/* The rubric. Buttons (not divs) so each row is keyboard-reachable; a click
-          cycles the score, and the two pips plus the level word carry the state —
+          cycles the score, and the two pips plus the level word carry the state -
           never color alone, so it reads fine under blind/colorblind mode too. */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
         {CHECKS.map((label, i) => {
@@ -386,7 +386,7 @@ export const RubberDuck: React.FC<RubberDuckProps> = ({ questionId }) => {
       </div>
 
       <span style={{ fontSize: '0.68rem', color: 'hsl(var(--text-muted))' }}>
-        Scores save with your progress. The audio itself stays in this browser's IndexedDB —
+        Scores save with your progress. The audio itself stays in this browser's IndexedDB -
         it is NOT in the JSON backup and never leaves this machine.
       </span>
     </div>

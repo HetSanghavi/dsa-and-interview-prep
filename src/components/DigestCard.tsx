@@ -4,7 +4,7 @@ import { weeklyDigest } from '../utils/digest';
 
 /**
  * The dashboard's other panels say what to do next; this one says what the last seven
- * days actually looked like. "You blanked on 3 — all three are Monotonic Stack" is a
+ * days actually looked like. "You blanked on 3 - all three are Monotonic Stack" is a
  * session plan disguised as a sentence, which is the only kind of analytics a learner
  * reads twice.
  */

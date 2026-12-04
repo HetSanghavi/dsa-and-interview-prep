@@ -19,7 +19,7 @@ interface DailyThreeProps {
 }
 
 /**
- * Three problems a day, chosen by the calendar — one easy, one medium, one hard.
+ * Three problems a day, chosen by the calendar - one easy, one medium, one hard.
  *
  * An open-ended sheet invites the same failure as an open-ended gym: you browse,
  * you re-solve comfortable problems, you leave. A short list you didn't pick removes
@@ -28,17 +28,17 @@ interface DailyThreeProps {
  * one doesn't reshuffle the rest from under you. Clearing all three marks the day
  * as a study day.
  *
- * Sibling mode — "Mixed 10" (learning-science track): ten problems interleaved
+ * Sibling mode - "Mixed 10" (learning-science track): ten problems interleaved
  * across at least five DIFFERENT patterns, never two same-pattern rows adjacent.
  * Interleaving beats blocking (studying one pattern at a time) because blocked
- * practice lets you stop choosing the technique — the list itself has already told
+ * practice lets you stop choosing the technique - the list itself has already told
  * you it's "another two-pointer one". Forcing a pattern switch on every row makes
  * each problem start with the decision interviews actually test: WHICH tool is
  * this? Same date-seeded, same frozen-for-the-day contract as the three.
  */
 
 const KEY = 'analytics-daily-three';
-/** Which sibling the card shows — 'three' (default) or 'ten'. Absence = 'three'. */
+/** Which sibling the card shows - 'three' (default) or 'ten'. Absence = 'three'. */
 const MODE_KEY = 'daily-mode';
 /** The frozen Mixed-10 deal for the day, same freezing rationale as KEY. */
 const MIX_KEY = 'mixed-ten';
@@ -48,7 +48,7 @@ type DailyMode = 'three' | 'ten';
 interface DailyPicks {
   date: string;
   ids: string[];
-  /** Picks that were ALREADY solved when chosen (the fell-back-to-solved case) —
+  /** Picks that were ALREADY solved when chosen (the fell-back-to-solved case) -
    *  clearing only those must not count as today's work. */
   preSolved: string[];
 }
@@ -74,7 +74,7 @@ const isMixedPicks = (v: unknown): v is MixedPicks =>
   Array.isArray((v as MixedPicks).ids) &&
   (v as MixedPicks).ids.every((id) => typeof id === 'string');
 
-// FNV-1a over the date string, then mulberry32 — deterministic "dice" so the same
+// FNV-1a over the date string, then mulberry32 - deterministic "dice" so the same
 // day rolls the same three everywhere. Quality doesn't matter; repeatability does.
 const hashSeed = (s: string) => {
   let h = 2166136261;
@@ -97,7 +97,7 @@ const mulberry32 = (seed: number) => {
 
 const diffHue = (d: Question['difficulty']) => (d === 'Easy' ? 'easy' : d === 'Medium' ? 'medium' : 'hard');
 
-/** In-place seeded Fisher–Yates — the deal must not depend on catalogue order. */
+/** In-place seeded Fisher–Yates - the deal must not depend on catalogue order. */
 const seededShuffle = <T,>(arr: T[], rand: () => number) => {
   for (let i = arr.length - 1; i > 0; i--) {
     const j = Math.floor(rand() * (i + 1));
@@ -116,7 +116,7 @@ const dealMixedTen = (today: string, solvedIds: string[]): Question[] => {
   const rand = mulberry32(hashSeed(`mix-${today}`));
   const solved = new Set(solvedIds);
 
-  // Group by PRIMARY pattern only — a question under every pattern it touches
+  // Group by PRIMARY pattern only - a question under every pattern it touches
   // would let the same problem be dealt twice under two names.
   const byPattern = new Map<string, Question[]>();
   dsaQuestions.forEach((q) => {
@@ -170,7 +170,7 @@ export const DailyThree: React.FC<DailyThreeProps> = ({ solvedDsaIds, onOpenQues
   };
 
   // Frozen for the day: first render computes and stores; every later render (and
-  // the OTHER mounted instance — this card lives on both Dashboard and Stats) reads
+  // the OTHER mounted instance - this card lives on both Dashboard and Stats) reads
   // the stored copy. Both instances computing in a race is harmless: same date, same
   // solved set, same seed → byte-identical picks.
   const { picks, preSolved } = useMemo(() => {
@@ -204,7 +204,7 @@ export const DailyThree: React.FC<DailyThreeProps> = ({ solvedDsaIds, onOpenQues
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [today]);
 
-  // The Mixed 10, same freeze contract. Computed lazily — a learner who never
+  // The Mixed 10, same freeze contract. Computed lazily - a learner who never
   // flips the toggle never pays for the deal (or writes its key).
   const mixedPicks = useMemo(() => {
     if (mode !== 'ten') return [];
@@ -217,16 +217,16 @@ export const DailyThree: React.FC<DailyThreeProps> = ({ solvedDsaIds, onOpenQues
     const chosen = dealMixedTen(today, solvedDsaIds);
     writeJson(MIX_KEY, { date: today, ids: chosen.map((q) => q.id) } satisfies MixedPicks);
     return chosen;
-    // Same date-only keying as the three — solving must not re-deal.
+    // Same date-only keying as the three - solving must not re-deal.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [today, mode]);
 
   const allDone = picks.length === 3 && picks.every((q) => solvedDsaIds.includes(q.id));
   // "You did work today" requires at least one pick that wasn't already solved
-  // when dealt — otherwise a finished sheet would mark every day a study day.
+  // when dealt - otherwise a finished sheet would mark every day a study day.
   const earnedToday = allDone && picks.some((q) => !preSolved.includes(q.id));
 
-  // App already marks a study day on every solve, so this is usually redundant —
+  // App already marks a study day on every solve, so this is usually redundant -
   // kept because the daily ritual should be self-contained: completing the three
   // stamps the day even if the solves arrived via an imported backup.
   useEffect(() => {
@@ -281,7 +281,7 @@ export const DailyThree: React.FC<DailyThreeProps> = ({ solvedDsaIds, onOpenQues
             <Sparkles size={12} /> All three down
           </span>
         )}
-        {/* Sibling-mode switch — selection is aria-pressed + border/weight, not colour alone. */}
+        {/* Sibling-mode switch - selection is aria-pressed + border/weight, not colour alone. */}
         <div role="group" aria-label="Daily deal size" style={{ display: 'flex', gap: '0.3rem' }}>
           <button type="button" aria-pressed={mode === 'three'} style={modeBtn(mode === 'three')} onClick={() => pickMode('three')}>
             Daily 3
@@ -294,12 +294,12 @@ export const DailyThree: React.FC<DailyThreeProps> = ({ solvedDsaIds, onOpenQues
 
       {mode === 'three' ? (
         <p style={{ fontSize: '0.8rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.55 }}>
-          One easy, one medium, one hard — dealt by the date, not by your mood. Clear all
+          One easy, one medium, one hard - dealt by the date, not by your mood. Clear all
           three and today counts as a study day.
         </p>
       ) : (
         <p style={{ fontSize: '0.8rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.55 }}>
-          Ten problems, five-plus patterns, never the same pattern twice in a row —
+          Ten problems, five-plus patterns, never the same pattern twice in a row -
           interleaving beats blocking because every switch forces you to re-choose the
           technique, which is the decision interviews actually test.
           {mixedPicks.length > 0 && (

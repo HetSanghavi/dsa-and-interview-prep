@@ -12,21 +12,21 @@ interface ReviewForecastProps {
  * The next 30 days of review debt, made visible.
  *
  * Every "Got it" quietly schedules future work; this chart is where those IOUs
- * pile up. Overdue items fold into the first bar — the honest reading of "owed
- * now" — instead of vanishing off the left edge of the chart.
+ * pile up. Overdue items fold into the first bar - the honest reading of "owed
+ * now" - instead of vanishing off the left edge of the chart.
  */
 
 const DAYS = 30;
 
 // Plot geometry in viewBox units. The SVG keeps its natural width and pans in an
-// overflow container on narrow screens — scaling it down would shrink 9px axis
+// overflow container on narrow screens - scaling it down would shrink 9px axis
 // text into decoration.
 const W = 640;
 const H = 168;
 const LEFT = 30;   // y tick labels
 const RIGHT = 6;
 const TOP = 16;    // headroom for the max-bar label
-const BOTTOM = 22; // x-axis band — inside the height, so the card never nests a scrollbar
+const BOTTOM = 22; // x-axis band - inside the height, so the card never nests a scrollbar
 const PLOT_W = W - LEFT - RIGHT;
 const PLOT_H = H - TOP - BOTTOM;
 const SLOT = PLOT_W / DAYS;
@@ -46,7 +46,7 @@ export const ReviewForecast: React.FC<ReviewForecastProps> = ({ reviews }) => {
     const counts = new Array<number>(DAYS).fill(0);
     Object.values(reviews).forEach((r) => {
       if (r.due <= today) {
-        counts[0] += 1; // overdue collapses into "now" — the debt didn't expire
+        counts[0] += 1; // overdue collapses into "now" - the debt didn't expire
         return;
       }
       const diff = Math.round(
@@ -74,7 +74,7 @@ export const ReviewForecast: React.FC<ReviewForecastProps> = ({ reviews }) => {
   const tracked = Object.keys(reviews).length;
 
   // ---- ICS export -------------------------------------------------------------
-  // The forecast matters where days actually get planned — the calendar. One
+  // The forecast matters where days actually get planned - the calendar. One
   // floating-local 19:00 VEVENT per non-empty day ("19:00 wherever you are" is
   // the honest reading of a study slot, so no TZID table needed); UID is stable
   // per DATE, so re-importing a fresher export updates events instead of
@@ -126,7 +126,7 @@ export const ReviewForecast: React.FC<ReviewForecastProps> = ({ reviews }) => {
           Review forecast
         </h3>
         {/* Icon-only, so the label rides in aria-label/title. Disabled (not
-            hidden) when nothing lands in the window — an export of zero events
+            hidden) when nothing lands in the window - an export of zero events
             would "work" and deliver nothing. */}
         <button
           className="btn btn-secondary"
@@ -151,7 +151,7 @@ export const ReviewForecast: React.FC<ReviewForecastProps> = ({ reviews }) => {
       ) : total === 0 ? (
         <p style={{ fontSize: '0.85rem', color: 'hsl(var(--text-secondary))' }}>
           {tracked} review{tracked === 1 ? ' is' : 's are'} tracked, but nothing lands in
-          the next 30 days — the ladder is resting.
+          the next 30 days - the ladder is resting.
         </p>
       ) : (
         <>
@@ -162,7 +162,7 @@ export const ReviewForecast: React.FC<ReviewForecastProps> = ({ reviews }) => {
               role="img"
               aria-label={`Review load for the next 30 days: ${total} reviews total, ${owedNow} owed now`}
             >
-              {/* Hairline grid at 0 / half / max — recessive, solid, never dashed. */}
+              {/* Hairline grid at 0 / half / max - recessive, solid, never dashed. */}
               {[0, niceMax / 2, niceMax].map((tick) => (
                 <g key={tick}>
                   <line
@@ -180,14 +180,14 @@ export const ReviewForecast: React.FC<ReviewForecastProps> = ({ reviews }) => {
               {counts.map((count, i) => {
                 const x = LEFT + i * SLOT + (SLOT - BAR_W) / 2;
                 const tip = i === 0
-                  ? `Owed now (incl. overdue) — ${count} review${count === 1 ? '' : 's'}`
-                  : `${labels[i]} — ${count} review${count === 1 ? '' : 's'}`;
+                  ? `Owed now (incl. overdue) - ${count} review${count === 1 ? '' : 's'}`
+                  : `${labels[i]} - ${count} review${count === 1 ? '' : 's'}`;
                 return (
                   <g key={i}>
                     {count > 0 && (
                       <path d={roundedTopBar(x, y(count), BAR_W, (count / niceMax) * PLOT_H)} fill="hsl(var(--secondary))" />
                     )}
-                    {/* The whole column is the hover target — a 3-count bar is 9px
+                    {/* The whole column is the hover target - a 3-count bar is 9px
                         tall, far too small to demand pixel aim. */}
                     <rect x={LEFT + i * SLOT} y={TOP} width={SLOT} height={PLOT_H} fill="transparent">
                       <title>{tip}</title>

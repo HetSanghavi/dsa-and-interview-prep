@@ -13,23 +13,23 @@ import { WARMUP_DAY_KEY, readWarmupEnabled } from '../utils/studyModes';
  *
  * The first Dashboard mount of a day with 3+ reviews due opens with three of them
  * as inline flashcards INSTEAD of the dashboard, which expands after grading (or a
- * one-click skip — a gate the learner can't wave away is a hostage situation, not
+ * one-click skip - a gate the learner can't wave away is a hostage situation, not
  * a habit). The pedagogy: retrieval practice works best cold, before the dashboard
  * hands you a menu of easier things to do first.
  *
- * Reuses the deck's grading CALLS (utils/review.gradeQuestion — the same 1/3/7/21/45
+ * Reuses the deck's grading CALLS (utils/review.gradeQuestion - the same 1/3/7/21/45
  * ladder every deck rides), not any deck component: three titles and three grades
  * need one card, not a carousel.
  *
  * Wrapper, not sibling: Dashboard renders `<WarmupGate>{content}</WarmupGate>`, so
  * "before the content" is structural, not a z-index trick. gradeQuestion fires
- * 'review-changed' on every grade, which Dashboard listens to — the due-queue the
+ * 'review-changed' on every grade, which Dashboard listens to - the due-queue the
  * learner sees after the gate opens is already net of the warm-up.
  */
 
 const gateState = (): Question[] => {
   if (!readWarmupEnabled()) return [];
-  // Once per day, ever — stamped when the gate CLOSES (finish or skip), so a
+  // Once per day, ever - stamped when the gate CLOSES (finish or skip), so a
   // mid-warm-up reload re-offers today instead of half-counting it.
   if (readText(WARMUP_DAY_KEY) === todayISO()) return [];
   const byId = new Map(dsaQuestions.map((q) => [q.id, q]));
@@ -37,7 +37,7 @@ const gateState = (): Question[] => {
     .filter((id) => !id.startsWith('core-')) // core flashcards aren't problems this card can show
     .map((id) => byId.get(id))
     .filter((q): q is Question => !!q);
-  // Under three due, a "gate" is ceremony without substance — stay out of the way.
+  // Under three due, a "gate" is ceremony without substance - stay out of the way.
   return due.length >= 3 ? due.slice(0, 3) : [];
 };
 
@@ -66,7 +66,7 @@ export const WarmupGate: React.FC<{ children: React.ReactNode }> = ({ children }
   const allDone = doneCount === cards.length;
 
   const grade = (id: string, recall: Recall) => {
-    if (graded[id]) return; // one grade per card per warm-up — no ladder double-climb
+    if (graded[id]) return; // one grade per card per warm-up - no ladder double-climb
     gradeQuestion(id, recall);
     setGraded((g) => ({ ...g, [id]: recall }));
   };
@@ -95,7 +95,7 @@ export const WarmupGate: React.FC<{ children: React.ReactNode }> = ({ children }
       </div>
       <p style={{ fontSize: '0.85rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.6 }}>
         Three reviews are due. Recall each approach from the title alone, then grade
-        yourself — retrieval works best cold, before the dashboard offers you easier
+        yourself - retrieval works best cold, before the dashboard offers you easier
         things to do first. Grades land on the normal 1 → 3 → 7 → 21 → 45 day ladder.
       </p>
 
@@ -166,7 +166,7 @@ export const WarmupGate: React.FC<{ children: React.ReactNode }> = ({ children }
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
         {allDone ? (
           <button className="btn btn-primary" onClick={close}>
-            Warmed up — open the dashboard
+            Warmed up - open the dashboard
           </button>
         ) : (
           <>

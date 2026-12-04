@@ -220,9 +220,9 @@ export const Visualizer: React.FC<VisualizerProps> = ({ problemId }) => {
                   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem' }}>
                     {/* Pointer tags */}
                     <div style={{ display: 'flex', gap: '0.25rem', height: '20px', alignItems: 'flex-end' }}>
-                      {isPrev && <span style={{ background: 'hsl(var(--primary))', color: 'white', padding: '0.1rem 0.35rem', borderRadius: '4px', fontSize: '0.65rem', fontWeight: 600 }}>prev</span>}
+                      {isPrev && <span style={{ background: 'hsl(var(--primary))', color: 'hsl(var(--on-brand))', padding: '0.1rem 0.35rem', borderRadius: '4px', fontSize: '0.65rem', fontWeight: 600 }}>prev</span>}
                       {isCurr && <span style={{ background: 'hsl(var(--secondary))', color: 'black', padding: '0.1rem 0.35rem', borderRadius: '4px', fontSize: '0.65rem', fontWeight: 600 }}>curr</span>}
-                      {isNextTemp && <span style={{ background: 'hsl(var(--accent))', color: 'white', padding: '0.1rem 0.35rem', borderRadius: '4px', fontSize: '0.65rem', fontWeight: 600 }}>next</span>}
+                      {isNextTemp && <span style={{ background: 'hsl(var(--accent))', color: 'hsl(var(--on-brand))', padding: '0.1rem 0.35rem', borderRadius: '4px', fontSize: '0.65rem', fontWeight: 600 }}>next</span>}
                     </div>
 
                     <div 

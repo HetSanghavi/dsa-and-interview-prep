@@ -3,7 +3,7 @@
  *
  * WHY IndexedDB and not localStorage: a one-minute audio/webm memo is roughly
  * 0.5–1 MB. Base64-ing that into localStorage would burn most of the ~5 MB quota
- * that the app's ACTUAL progress data lives in — the data backup.ts exports and
+ * that the app's ACTUAL progress data lives in - the data backup.ts exports and
  * restores. So blobs live here, structured progress stays in localStorage, and the
  * JSON backup honestly does not carry audio (RubberDuck says so in its UI copy).
  *
@@ -26,7 +26,7 @@ const openDb = (): Promise<IDBDatabase> =>
     const req = indexedDB.open(DB_NAME, 1);
     req.onupgradeneeded = () => {
       // Out-of-line keys (no keyPath): the key is the caller's string id, the
-      // value is the raw Blob — no wrapper object to version later.
+      // value is the raw Blob - no wrapper object to version later.
       if (!req.result.objectStoreNames.contains(STORE)) req.result.createObjectStore(STORE);
     };
     req.onsuccess = () => resolve(req.result);
@@ -35,7 +35,7 @@ const openDb = (): Promise<IDBDatabase> =>
 
 /**
  * One-shot transaction: open, run, close. The connection is deliberately NOT
- * cached — memos are written once per recording and read once per page, so a
+ * cached - memos are written once per recording and read once per page, so a
  * held-open connection would only block other tabs' future upgrades for no win.
  */
 const withStore = async <T>(
@@ -47,7 +47,7 @@ const withStore = async <T>(
     return await new Promise<T>((resolve, reject) => {
       const tx = db.transaction(STORE, mode);
       const req = run(tx.objectStore(STORE));
-      // Resolve on transaction completion, not request success — a write whose
+      // Resolve on transaction completion, not request success - a write whose
       // transaction later aborts (quota) never actually landed on disk.
       tx.oncomplete = () => resolve(req.result);
       tx.onerror = () => reject(tx.error ?? new Error('IndexedDB transaction failed'));

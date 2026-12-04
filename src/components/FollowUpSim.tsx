@@ -12,11 +12,11 @@ interface FollowUpSimProps {
  *
  * The follow-ups panel lower on this page lists the questions; reading a question you
  * were never forced to answer is how it ambushes you live. This walks them one at a
- * time and demands a written answer before showing anything — the same active-recall
+ * time and demands a written answer before showing anything - the same active-recall
  * bet as the plan gate above the solutions.
  *
  * The "consideration" revealed afterwards is assembled at runtime from the optimal
- * approach's own intuition — the sentences that talk about cost and tradeoffs are the
+ * approach's own intuition - the sentences that talk about cost and tradeoffs are the
  * axis every follow-up answer turns on. It is a mirror held up to content that already
  * exists on this page, not a grader, and the copy says so out loud.
  */
@@ -49,10 +49,10 @@ const scoreSentence = (sentence: string, followUp: string): number => {
   return score;
 };
 
-// Complexity strings in the data are sometimes whole sentences ("O(n) — a single pass
+// Complexity strings in the data are sometimes whole sentences ("O(n) - a single pass
 // with dict lookups…"); quoting them verbatim would make the closing line ramble, so
 // only the headline term before the dash survives.
-const headlineTerm = (complexity: string): string => complexity.split(/\s+[—–-]\s+/)[0].trim();
+const headlineTerm = (complexity: string): string => complexity.split(/\s+[–-]\s+/)[0].trim();
 
 const modelConsideration = (question: Question, followUp: string): string => {
   const optimal =
@@ -60,7 +60,7 @@ const modelConsideration = (question: Question, followUp: string): string => {
     question.approaches[question.approaches.length - 1];
   if (!optimal) {
     // Sandbox problems ship no approaches; the bar still exists, we just can't cite it.
-    return 'Weigh your idea against the best complexity you know for this problem — what does the improvement cost, and where does it stop being worth it?';
+    return 'Weigh your idea against the best complexity you know for this problem - what does the improvement cost, and where does it stop being worth it?';
   }
   const picked = sentencesOf(optimal.intuition)
     .map((sentence, i) => ({ sentence, i, score: scoreSentence(sentence, followUp) }))
@@ -71,7 +71,7 @@ const modelConsideration = (question: Question, followUp: string): string => {
     .map(c => c.sentence)
     .join(' ');
   const cited = picked || sentencesOf(optimal.intuition)[0] || optimal.intuition;
-  return `${cited} Whatever you proposed has to justify itself against ${headlineTerm(optimal.complexity.time)} time and ${headlineTerm(optimal.complexity.space)} space — the bar the committed solution already clears.`;
+  return `${cited} Whatever you proposed has to justify itself against ${headlineTerm(optimal.complexity.time)} time and ${headlineTerm(optimal.complexity.space)} space - the bar the committed solution already clears.`;
 };
 
 export const FollowUpSim: React.FC<FollowUpSimProps> = ({ question }) => {
@@ -80,7 +80,7 @@ export const FollowUpSim: React.FC<FollowUpSimProps> = ({ question }) => {
 
   const [idx, setIdx] = useState(0);
   const [answer, setAnswer] = useState(() => readText(storageKey(0)));
-  // A saved answer means this one was already faced — don't make them re-earn the reveal.
+  // A saved answer means this one was already faced - don't make them re-earn the reveal.
   const [revealed, setRevealed] = useState(() => readText(storageKey(0)).trim().length > 0);
 
   // The palette can swap questions under a mounted viewer; the walk restarts or the
@@ -144,7 +144,7 @@ export const FollowUpSim: React.FC<FollowUpSimProps> = ({ question }) => {
           </div>
         </div>
 
-        {/* The interviewer's line, staged as speech — this is the moment being rehearsed. */}
+        {/* The interviewer's line, staged as speech - this is the moment being rehearsed. */}
         <div
           style={{
             padding: '0.9rem 1.1rem', borderRadius: '10px',
@@ -158,7 +158,7 @@ export const FollowUpSim: React.FC<FollowUpSimProps> = ({ question }) => {
         </div>
 
         <p style={{ fontSize: '0.8rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.55 }}>
-          Answer out loud in writing — direction, cost, and what you'd give up. In the room
+          Answer out loud in writing - direction, cost, and what you'd give up. In the room
           you get one shot at this sentence; here you get to draft it.
         </p>
 
@@ -166,7 +166,7 @@ export const FollowUpSim: React.FC<FollowUpSimProps> = ({ question }) => {
           value={answer}
           onChange={e => { setAnswer(e.target.value); writeText(storageKey(idx), e.target.value); }}
           aria-label="Your answer to the interviewer's follow-up"
-          placeholder='e.g. "Yes — reuse the first row and column as the marker store, which drops the extra arrays. Cost: two flags and a more careful update order."'
+          placeholder='e.g. "Yes - reuse the first row and column as the marker store, which drops the extra arrays. Cost: two flags and a more careful update order."'
           rows={3}
           style={{
             width: '100%', resize: 'vertical', fontFamily: 'var(--font-sans)', fontSize: '0.88rem',
@@ -186,9 +186,9 @@ export const FollowUpSim: React.FC<FollowUpSimProps> = ({ question }) => {
                 one honest sentence unlocks the comparison
               </span>
             )}
-            {/* Skipping stays possible and stays explicit — never a silent default. */}
+            {/* Skipping stays possible and stays explicit - never a silent default. */}
             <button className="btn btn-secondary" onClick={() => setRevealed(true)}>
-              Show it — I'm stuck
+              Show it - I'm stuck
             </button>
           </div>
         ) : (
@@ -203,7 +203,7 @@ export const FollowUpSim: React.FC<FollowUpSimProps> = ({ question }) => {
               }}
             >
               <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.04em', color: 'hsl(var(--text-muted))' }}>
-                <Quote size={12} /> WHAT A STRONG ANSWER ORBITS — LIFTED FROM THE OPTIMAL INTUITION, NOT A GRADE
+                <Quote size={12} /> WHAT A STRONG ANSWER ORBITS - LIFTED FROM THE OPTIMAL INTUITION, NOT A GRADE
               </span>
               <p style={{ fontSize: '0.85rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.6 }}>
                 {consideration}

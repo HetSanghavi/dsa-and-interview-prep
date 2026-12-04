@@ -9,7 +9,7 @@ import { readJson, readText, writeJson } from '../utils/persistence';
  *
  * Every failed graded run is a data point most tools throw away the moment the
  * red banner scrolls off. This card keeps them: which question, which assertion
- * broke, and — when the learner wrote a pre-mortem before attempting — what they
+ * broke, and - when the learner wrote a pre-mortem before attempting - what they
  * PREDICTED would go wrong, quoted right beside what did. The "I told you so"
  * coming from your own past self is the version of feedback nobody argues with.
  *
@@ -57,7 +57,7 @@ interface ErrorJournalProps {
 export const ErrorJournal: React.FC<ErrorJournalProps> = ({ refresh = 0, onOpenQuestion }) => {
   const [log, setLog] = useState<ErrEntry[]>(readJournal);
 
-  // Re-read on tab activation — a restored backup can rewrite the key underneath us.
+  // Re-read on tab activation - a restored backup can rewrite the key underneath us.
   useEffect(() => {
     setLog(readJournal());
   }, [refresh]);
@@ -86,7 +86,7 @@ export const ErrorJournal: React.FC<ErrorJournalProps> = ({ refresh = 0, onOpenQ
 
   const byId = useMemo(() => new Map(dsaQuestions.map((q) => [q.id, q])), []);
 
-  // "Your top failure pattern this month" — count last-30-day failures by the
+  // "Your top failure pattern this month" - count last-30-day failures by the
   // failing question's PRIMARY pattern. One headline, not a chart: the point is
   // to name the enemy, and a name is more actionable than a distribution.
   const topPattern = useMemo(() => {
@@ -127,7 +127,7 @@ export const ErrorJournal: React.FC<ErrorJournalProps> = ({ refresh = 0, onOpenQ
       </h3>
       {log.length === 0 ? (
         <p style={{ fontSize: '0.85rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.6 }}>
-          When a graded run fails on a problem page, the failure lands here — which
+          When a graded run fails on a problem page, the failure lands here - which
           question, which assertion broke, and what you predicted would go wrong.
           Failures you can re-read are the cheapest teacher this app has.
         </p>
@@ -197,7 +197,7 @@ export const ErrorJournal: React.FC<ErrorJournalProps> = ({ refresh = 0, onOpenQ
                   )}
                   {g.latest.premortem && (
                     /* The echo. Quoting the learner's own pre-mortem next to the real
-                       failure is the whole feature — self-issued advice sticks. */
+                       failure is the whole feature - self-issued advice sticks. */
                     <span style={{ fontSize: '0.72rem', color: 'hsl(var(--medium))', lineHeight: 1.5 }}>
                       You called it: “{g.latest.premortem}”
                     </span>

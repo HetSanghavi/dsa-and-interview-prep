@@ -1,5 +1,5 @@
 /**
- * Density preference (feature 38) — the fifth comfort setting, kept in its own
+ * Density preference (feature 38) - the fifth comfort setting, kept in its own
  * module rather than grown onto utils/uiPrefs so this wave's file ownership
  * stays clean; the mechanism is a deliberate carbon copy of uiPrefs:
  *
@@ -22,7 +22,7 @@ const KEY = 'ui-density';
 
 export type UiDensity = 'comfortable' | 'compact';
 
-/** Anything unrecognised — including "nothing saved yet" — is the roomy layout
+/** Anything unrecognised - including "nothing saved yet" - is the roomy layout
  *  every screen was designed at. Same defaulting stance as readUiScale. */
 export const readDensity = (): UiDensity => (readText(KEY) === 'compact' ? 'compact' : 'comfortable');
 
@@ -33,7 +33,7 @@ const applyDensity = (d: UiDensity) => {
   else delete document.documentElement.dataset.density;
 };
 
-/** Persist + apply in one move — what the SettingsPanel checkbox calls. */
+/** Persist + apply in one move - what the SettingsPanel checkbox calls. */
 export const setDensity = (d: UiDensity) => {
   if (d === 'comfortable') removeStoredValue(KEY);
   else writeText(KEY, d);

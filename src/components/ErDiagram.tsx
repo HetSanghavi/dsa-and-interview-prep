@@ -1,12 +1,12 @@
 import React, { useMemo } from 'react';
 
 /**
- * ER diagram — the question's CREATE TABLE schema drawn as entity boxes and
+ * ER diagram - the question's CREATE TABLE schema drawn as entity boxes and
  * foreign-key arrows.
  *
  * Lands at: src/components/ErDiagram.tsx
  *
- * Join questions live or die on seeing which column ties which table to which —
+ * Join questions live or die on seeing which column ties which table to which -
  * and a DDL string makes the reader reverse-engineer that in their head. This
  * parses the schema (names, columns, PK/FK by the LeetCode `<table>_id` naming
  * convention, plus explicit REFERENCES when present) and draws it. Anything it
@@ -29,14 +29,14 @@ interface ErTable {
 
 /** Does `base` (from a `<base>_id` column) name this table? Checked in both
  *  directions with plural variants so `product_id` finds `Products` and
- *  `sale_id` finds `Sales` — stripping suffixes from the table alone missed
+ *  `sale_id` finds `Sales` - stripping suffixes from the table alone missed
  *  words ending in a real 'e' + 's'. */
 const nameMatches = (tableName: string, base: string) => {
   const t = tableName.toLowerCase();
   return t === base || t === `${base}s` || t === `${base}es` || (t.endsWith('s') && t.slice(0, -1) === base);
 };
 
-/** Split on commas at paren depth 0 only — `ENUM('Y', 'N')` and `varchar(25)`
+/** Split on commas at paren depth 0 only - `ENUM('Y', 'N')` and `varchar(25)`
  *  carry commas/parens that are NOT column separators. */
 const splitColumns = (body: string): string[] => {
   const parts: string[] = [];
@@ -69,7 +69,7 @@ export const parseSchema = (schema: string): ErTable[] | null => {
       else if (schema[i] === ')') depth--;
       i++;
     }
-    if (depth !== 0) return null; // truncated DDL — refuse rather than guess
+    if (depth !== 0) return null; // truncated DDL - refuse rather than guess
     tables.push({ name: m[1], body: schema.slice(re.lastIndex, i - 1) });
     re.lastIndex = i;
   }
@@ -81,14 +81,14 @@ export const parseSchema = (schema: string): ErTable[] | null => {
     const columns: ErColumn[] = [];
     for (const def of splitColumns(t.body)) {
       const upper = def.toUpperCase();
-      // Table-level FOREIGN KEY (col) REFERENCES Other(col) — attach to the column.
+      // Table-level FOREIGN KEY (col) REFERENCES Other(col) - attach to the column.
       const fkc = /^FOREIGN\s+KEY\s*\(\s*(\w+)\s*\)\s*REFERENCES\s+[`"]?(\w+)/i.exec(def);
       if (fkc) {
         const col = columns.find(c => c.name.toLowerCase() === fkc[1].toLowerCase());
         if (col) col.fkTable = fkc[2];
         continue;
       }
-      // Table-level PRIMARY KEY (col, ...) — mark each named column.
+      // Table-level PRIMARY KEY (col, ...) - mark each named column.
       const pkc = /^PRIMARY\s+KEY\s*\(([^)]*)\)/i.exec(def);
       if (pkc) {
         pkc[1].split(',').map(s => s.trim().toLowerCase()).forEach(name => {
@@ -187,7 +187,7 @@ export const ErDiagram: React.FC<ErDiagramProps> = ({ schema }) => {
     const height = Math.max(...placed.map(b => b.y + b.h)) + 12;
 
     // FK arrows: from the FK column's row (left edge of its box) to the right
-    // edge of the target table's header — targets always sit in an earlier layer.
+    // edge of the target table's header - targets always sit in an earlier layer.
     const arrows: { x1: number; y1: number; x2: number; y2: number; label: string }[] = [];
     for (const b of placed) {
       b.t.columns.forEach((c, ci) => {
@@ -206,7 +206,7 @@ export const ErDiagram: React.FC<ErDiagramProps> = ({ schema }) => {
     return { placed, arrows, width, height };
   }, [schema]);
 
-  // Unparseable (or stub) schema: render nothing at all — the DDL text is still
+  // Unparseable (or stub) schema: render nothing at all - the DDL text is still
   // on the page, and silence beats a wrong picture.
   if (!model) return null;
 

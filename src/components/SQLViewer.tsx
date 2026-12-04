@@ -90,7 +90,7 @@ export const SQLViewer: React.FC<SQLViewerProps> = ({
         </div>
 
         {/* Action Toggles */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+        <div className="viewer-actions" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           <button 
             className="btn btn-secondary"
             style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem' }}
@@ -124,7 +124,7 @@ export const SQLViewer: React.FC<SQLViewerProps> = ({
             <span>{isBookmarked ? 'Bookmarked' : 'Bookmark'}</span>
           </button>
 
-          {/* No LeetCode button for the PL/SQL track — these are original questions with
+          {/* No LeetCode button for the PL/SQL track - these are original questions with
               no LeetCode counterpart (its SQL judge is SELECT-only, same limit as this
               app's sandbox), so a link here would have nowhere honest to point. */}
           {!question.procedureTrack && (
@@ -161,7 +161,7 @@ export const SQLViewer: React.FC<SQLViewerProps> = ({
           </div>
         </div>
 
-        {/* Schema map — drawn only when the DDL above parses cleanly */}
+        {/* Schema map - drawn only when the DDL above parses cleanly */}
         <ErDiagram schema={question.schema} />
 
         {/* Example Tables */}
@@ -200,7 +200,7 @@ export const SQLViewer: React.FC<SQLViewerProps> = ({
         {question.expectedOutput.rows.length > 0 && (
           <div>
             <h4 style={{ fontWeight: 600, fontSize: '0.95rem', marginBottom: '0.75rem', color: 'hsl(var(--secondary))' }}>
-              {question.procedureTrack ? 'Expected State (illustrative — not run by this app)' : 'Expected Output'}
+              {question.procedureTrack ? 'Expected State (illustrative - not run by this app)' : 'Expected Output'}
             </h4>
             <div className="sql-table" style={{ width: 'fit-content', minWidth: '200px' }}>
               <table className="sql-grid-data">
@@ -226,7 +226,7 @@ export const SQLViewer: React.FC<SQLViewerProps> = ({
         )}
       </div>
 
-      {/* 2. Write it yourself — before the answers, so the reader attempts the query
+      {/* 2. Write it yourself - before the answers, so the reader attempts the query
              while the tables and expected output are still fresh on screen. */}
       {question.procedureTrack ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
@@ -241,9 +241,9 @@ export const SQLViewer: React.FC<SQLViewerProps> = ({
           >
             <h4 style={{ fontSize: '0.95rem', fontWeight: 700 }}>No live runner for this one</h4>
             <p style={{ fontSize: '0.88rem', lineHeight: 1.65, color: 'hsl(var(--text-secondary))' }}>
-              This app's in-browser sandbox is SQLite, and SQLite has no procedural SQL at all —
+              This app's in-browser sandbox is SQLite, and SQLite has no procedural SQL at all -
               no CREATE PROCEDURE, no triggers, no cursors, in any dialect. Write your attempt on
-              paper or in the notes box below, then compare it against the solution — that
+              paper or in the notes box below, then compare it against the solution - that
               comparison is the actual rep; interviewers grade the code you write on a whiteboard,
               not a compiler's opinion of it.
             </p>
@@ -377,7 +377,7 @@ export const SQLViewer: React.FC<SQLViewerProps> = ({
                   </div>
 
                   <div className="code-container">
-                    <pre className="code-pre" style={{ background: '#090d16', fontSize: '0.85rem', color: 'hsl(var(--secondary))' }}>
+                    <pre className="code-pre" style={{ background: '#0d0d0d', fontSize: '0.85rem', color: 'hsl(var(--secondary))' }}>
                       <code>{sol.query}</code>
                     </pre>
                   </div>

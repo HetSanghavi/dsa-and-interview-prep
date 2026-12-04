@@ -2,7 +2,7 @@ import React from 'react';
 import { ExternalLink } from 'lucide-react';
 
 /**
- * Outbound study links for a problem — constructed SEARCHES, not direct links,
+ * Outbound study links for a problem - constructed SEARCHES, not direct links,
  * because guessing a slug ("/problems/two-sum") breaks silently the day a site
  * renames it. The labels say "search" so nobody expects a deep link.
  *
@@ -15,7 +15,7 @@ interface ResourceLinksProps {
 
 export const ResourceLinks: React.FC<ResourceLinksProps> = ({ title }) => {
   // NeetCode and LeetCode Discuss expose no stable public search URL of their own,
-  // so both go through a site-scoped web search — honest and rename-proof.
+  // so both go through a site-scoped web search - honest and rename-proof.
   const links = [
     {
       label: 'NeetCode (site search)',

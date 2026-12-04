@@ -5,7 +5,7 @@
  * Award-site motion is orchestration, not volume: things ENTER when they scroll
  * into view (staggered), react to the POINTER (tilt, magnetism, ripple, spotlight),
  * and numbers COUNT rather than appear. Doing that per-component would mean
- * hand-editing forty files (and breaking every in-flight agent's merge anchors) —
+ * hand-editing forty files (and breaking every in-flight agent's merge anchors) -
  * instead this engine watches the DOM and decorates matching elements as they
  * mount, wherever they come from.
  *
@@ -46,7 +46,7 @@ const observeReveals = (root: ParentNode) => {
 const countUp = (el: HTMLElement) => {
   if (el.dataset.fxCounted) return;
   el.dataset.fxCounted = '1';
-  // A JS text animation is invisible to every CSS kill-switch — this is the only
+  // A JS text animation is invisible to every CSS kill-switch - this is the only
   // place that can honour reduced-motion for it. The flag above is set first so
   // the number is still marked done and never re-animates later.
   if (motionOff()) return;
@@ -68,7 +68,7 @@ const countUp = (el: HTMLElement) => {
 
 /* ---------------------------------------------------- pointer-driven fx ----- */
 
-/** rAF-throttled shared pointer state — one listener, however many effects. */
+/** rAF-throttled shared pointer state - one listener, however many effects. */
 let raf = 0;
 let px = 0;
 let py = 0;
@@ -81,14 +81,14 @@ const onPointerMove = (e: PointerEvent) => {
     raf = 0;
     // Cleanup runs UNCONDITIONALLY. Guarding the whole body meant flipping Motion
     // off froze the element under the pointer mid-tilt, with no frame left to
-    // undo it — the toggle silenced the CSS but stranded the engine's own state.
+    // undo it - the toggle silenced the CSS but stranded the engine's own state.
     const off = motionOff();
     if (off) {
       clearPointerFx();
       return;
     }
 
-    // 3D tilt: rotate toward the pointer, capped tiny — furniture, not a fairground.
+    // 3D tilt: rotate toward the pointer, capped tiny - furniture, not a fairground.
     const tiltEl = (document.elementFromPoint(px, py)?.closest(TILT_SELECTOR) ?? null) as HTMLElement | null;
     document.querySelectorAll<HTMLElement>('[data-fx-tilting]').forEach(el => {
       if (el !== tiltEl) {
@@ -149,7 +149,7 @@ export const clearPointerFx = () => {
   document.querySelectorAll<HTMLElement>('.fx-spotlit').forEach(el => el.classList.remove('fx-spotlit'));
 };
 
-/** Click ripple on every .btn — delegated, so buttons born later still ripple. */
+/** Click ripple on every .btn - delegated, so buttons born later still ripple. */
 const onClick = (e: MouseEvent) => {
   if (motionOff()) return;
   const btn = (e.target as HTMLElement).closest?.('.btn') as HTMLElement | null;
@@ -181,7 +181,7 @@ export const initMotionSystem = () => {
         el.dataset.fxReveal = 'in';
         observer!.unobserve(el);
         // The reveal animation uses fill-mode 'both', so a FINISHED animation keeps
-        // owning `transform` — which silently beats the tilt effect's inline
+        // owning `transform` - which silently beats the tilt effect's inline
         // transform on every card (tilt targets are a subset of reveal targets).
         // Dropping the attribute once it has played hands transform back.
         el.addEventListener('animationend', () => { delete el.dataset.fxReveal; }, { once: true });
@@ -194,7 +194,7 @@ export const initMotionSystem = () => {
   );
 
   observeReveals(document);
-  // New tabs/cards mount constantly — decorate them as they appear.
+  // New tabs/cards mount constantly - decorate them as they appear.
   new MutationObserver(muts => {
     for (const m of muts) {
       m.addedNodes.forEach(n => {

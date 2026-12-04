@@ -5,18 +5,18 @@ import type { Question } from '../data/dsaQuestions';
 import { todayISO } from '../utils/review';
 
 /**
- * Transfer test (learning-science track, feature 46) — the pattern-lens overview's
+ * Transfer test (learning-science track, feature 46) - the pattern-lens overview's
  * graduation exam.
  *
  * Finishing every problem under a pattern proves you can solve them WHEN TOLD the
- * pattern — but the lens itself was doing the hardest part (recognition) for you.
- * So on 100%: congratulate, then deal one of those same problems back DISGUISED —
+ * pattern - but the lens itself was doing the hardest part (recognition) for you.
+ * So on 100%: congratulate, then deal one of those same problems back DISGUISED -
  * statement and examples only, no title, no pattern chips, no difficulty. Naming
  * the pattern from the raw statement is the transfer; recognising a problem you've
  * seen is fine too (interviews are 80% repeats wearing hats).
  *
  * The mystery pick is seeded by pattern + date: stable all day, fresh tomorrow.
- * No storage — recognition is a per-sitting exercise, not a ledger.
+ * No storage - recognition is a per-sitting exercise, not a ledger.
  */
 
 const hashSeed = (s: string) => {
@@ -50,7 +50,7 @@ export const TransferTest: React.FC<TransferTestProps> = ({ solvedQuestionIds, o
   const panelRef = useRef<HTMLDivElement>(null);
   const openerRef = useRef<HTMLButtonElement | null>(null);
 
-  // Patterns at 100% — same grouping the overview grid uses. Two-problem patterns
+  // Patterns at 100% - same grouping the overview grid uses. Two-problem patterns
   // are excluded: "complete" should mean a body of work, not a lucky afternoon.
   const completed = useMemo(() => {
     const groups = new Map<string, Question[]>();
@@ -68,7 +68,7 @@ export const TransferTest: React.FC<TransferTestProps> = ({ solvedQuestionIds, o
   }, []);
 
   // The mystery: one SOLVED problem from the finished pattern, plus five decoy
-  // pattern names — all seeded by pattern+date so a reload can't reroll the exam.
+  // pattern names - all seeded by pattern+date so a reload can't reroll the exam.
   const mystery = useMemo(() => {
     if (!openPattern) return null;
     const entry = completed.find((c) => c.pattern === openPattern);
@@ -101,7 +101,7 @@ export const TransferTest: React.FC<TransferTestProps> = ({ solvedQuestionIds, o
     openerRef.current?.focus();
   };
 
-  // Escape closes; focus lands in the dialog on open. Tab is NOT trapped — it
+  // Escape closes; focus lands in the dialog on open. Tab is NOT trapped - it
   // walks through and out, the same stance as every popover in this app.
   useEffect(() => {
     if (!openPattern) return;
@@ -137,11 +137,11 @@ export const TransferTest: React.FC<TransferTestProps> = ({ solvedQuestionIds, o
       >
         <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.05rem', fontWeight: 700 }}>
           <Trophy size={17} color="hsl(var(--easy))" />
-          Pattern complete — now prove it transfers
+          Pattern complete - now prove it transfers
         </h3>
         <p style={{ fontSize: '0.8rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.55 }}>
           You've cleared {completed.length === 1 ? 'a whole pattern' : `${completed.length} whole patterns`}. But
-          this lens was doing the recognising for you — take a mystery problem with the
+          this lens was doing the recognising for you - take a mystery problem with the
           labels stripped and name the pattern yourself.
         </p>
         <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
@@ -164,7 +164,7 @@ export const TransferTest: React.FC<TransferTestProps> = ({ solvedQuestionIds, o
         <div
           data-floating-ui="true"
           onPointerDown={(e) => {
-            // Click-away on the dimmed backdrop only — clicks inside the panel stay.
+            // Click-away on the dimmed backdrop only - clicks inside the panel stay.
             if (e.target === e.currentTarget) closeModal();
           }}
           style={{
@@ -178,7 +178,7 @@ export const TransferTest: React.FC<TransferTestProps> = ({ solvedQuestionIds, o
             ref={panelRef}
             tabIndex={-1}
             role="dialog"
-            aria-label="Mystery problem — guess the pattern"
+            aria-label="Mystery problem - guess the pattern"
             className="glass animate-pop"
             style={{
               width: 'min(640px, 100%)', maxHeight: '85vh', overflowY: 'auto',
@@ -223,7 +223,7 @@ export const TransferTest: React.FC<TransferTestProps> = ({ solvedQuestionIds, o
             {revealed ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
                 <p style={{ fontSize: '0.82rem', color: 'hsl(var(--easy))', fontWeight: 600 }}>
-                  Named it — this is “{openPattern}”. You solved this one before as
+                  Named it - this is “{openPattern}”. You solved this one before as
                   “{mystery.q.title}”; recognising it in disguise is the transferable half.
                 </p>
                 <button
@@ -262,7 +262,7 @@ export const TransferTest: React.FC<TransferTestProps> = ({ solvedQuestionIds, o
                 </div>
                 {guesses.size > 0 && (
                   <span style={{ fontSize: '0.72rem', color: 'hsl(var(--text-muted))' }}>
-                    Not {guesses.size === 1 ? 'that one' : 'those'} — the statement holds the tell.
+                    Not {guesses.size === 1 ? 'that one' : 'those'} - the statement holds the tell.
                   </span>
                 )}
               </div>

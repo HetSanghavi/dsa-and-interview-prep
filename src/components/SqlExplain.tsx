@@ -3,7 +3,7 @@ import { Loader2 } from 'lucide-react';
 import { runQuery, type SqlRunResult, type SqlTable } from '../utils/sqlRunner';
 
 /**
- * "How SQLite ran it" — EXPLAIN QUERY PLAN for the learner's own query.
+ * "How SQLite ran it" - EXPLAIN QUERY PLAN for the learner's own query.
  *
  * Lands at: src/components/SqlExplain.tsx
  *
@@ -55,14 +55,14 @@ export const SqlExplain: React.FC<SqlExplainProps> = ({ query, tables, reference
   const [loading, setLoading] = useState(false);
   const [rows, setRows] = useState<PlanRow[] | null>(null);
   // The reference solution's plan. null while unfetched, on fetch failure, or when no
-  // referenceQuery was supplied — every null path falls back to the single-column view.
+  // referenceQuery was supplied - every null path falls back to the single-column view.
   const [refRows, setRefRows] = useState<PlanRow[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   // Monotonic run id: a slow EXPLAIN finishing after the query changed must not
   // paint a plan for text that is no longer in the editor.
   const runIdRef = useRef(0);
 
-  // Any edit invalidates the plan we computed — close and forget rather than
+  // Any edit invalidates the plan we computed - close and forget rather than
   // showing a plan that no longer matches the visible query.
   useEffect(() => {
     runIdRef.current += 1;
@@ -79,7 +79,7 @@ export const SqlExplain: React.FC<SqlExplainProps> = ({ query, tables, reference
     const runId = ++runIdRef.current;
     setLoading(true);
     setError(null);
-    // EXPLAIN QUERY PLAN never executes the query — it only asks the planner, so
+    // EXPLAIN QUERY PLAN never executes the query - it only asks the planner, so
     // re-running it on open is cheap and side-effect free.
     const res = await runQuery(`EXPLAIN QUERY PLAN ${query}`, tables);
     if (runId !== runIdRef.current) return;
@@ -100,7 +100,7 @@ export const SqlExplain: React.FC<SqlExplainProps> = ({ query, tables, reference
     }
   };
 
-  // Same traversal as renderTree, but yielding plain {detail, depth} lines — the
+  // Same traversal as renderTree, but yielding plain {detail, depth} lines - the
   // side-by-side comparison needs data it can index and compare, not ReactNodes.
   const flattenTree = (all: PlanRow[]): { detail: string; depth: number }[] => {
     const ids = new Set(all.map(r => r.id));
@@ -179,7 +179,7 @@ export const SqlExplain: React.FC<SqlExplainProps> = ({ query, tables, reference
         )}
         {rows && rows.length === 0 && (
           <span style={{ fontSize: '0.75rem', color: 'hsl(var(--text-muted))' }}>
-            The planner returned an empty plan — nothing to show for this query.
+            The planner returned an empty plan - nothing to show for this query.
           </span>
         )}
         {rows && rows.length > 0 && (
@@ -187,7 +187,7 @@ export const SqlExplain: React.FC<SqlExplainProps> = ({ query, tables, reference
             {!refRows || refRows.length === 0 ? (
               <div style={{ overflowX: 'auto' }}>{renderTree(rows)}</div>
             ) : (
-              /* 15 · Plan compare — the learner's plan beside the reference solution's,
+              /* 15 · Plan compare - the learner's plan beside the reference solution's,
                  line i against line i. A tinted line differs from its counterpart;
                  different is a conversation starter, not automatically worse. */
               <div style={{ overflowX: 'auto' }}>
@@ -218,7 +218,7 @@ export const SqlExplain: React.FC<SqlExplainProps> = ({ query, tables, reference
                                     : 'hsl(var(--text-secondary))',
                             }}
                           >
-                            {line ? `${line.depth > 0 ? '└ ' : ''}${line.detail}` : '—'}
+                            {line ? `${line.depth > 0 ? '└ ' : ''}${line.detail}` : '-'}
                           </div>
                         );
                       })}
@@ -233,7 +233,7 @@ export const SqlExplain: React.FC<SqlExplainProps> = ({ query, tables, reference
             <p style={{ fontSize: '0.7rem', color: 'hsl(var(--text-muted))', lineHeight: 1.5 }}>
               SCAN = the engine reads every row of the table (full read) · SEARCH =
               it seeks straight to matching rows via an index. These sample tables
-              have no indexes, so SCAN here is normal — on a million-row table it is
+              have no indexes, so SCAN here is normal - on a million-row table it is
               the difference that matters.
             </p>
           </>

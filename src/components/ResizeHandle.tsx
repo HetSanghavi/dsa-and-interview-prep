@@ -5,7 +5,7 @@ import { readJson, writeJson } from '../utils/persistence';
    One component for both axes, the way LeetCode's own two dividers behave: drag to
    resize, double-click to snap back to the shipped ratio. Pointer Events (not
    mouse/touch pairs) so a stylus and a finger get the identical code path, and
-   setPointerCapture so the drag survives the pointer leaving the 6px-wide handle —
+   setPointerCapture so the drag survives the pointer leaving the 6px-wide handle -
    which it does, constantly, the moment you move faster than the layout reflows.
 
    The ratio itself lives in CSS custom properties, not in inline widths/heights: that
@@ -35,7 +35,7 @@ export interface SplitRatio {
   preview: (next: number) => void;
   /** Update and persist. */
   commit: (next: number) => void;
-  /** Back to the shipped default — the escape hatch from a pane dragged to nothing. */
+  /** Back to the shipped default - the escape hatch from a pane dragged to nothing. */
   reset: () => void;
 }
 
@@ -121,7 +121,7 @@ export const ResizeHandle: React.FC<ResizeHandleProps> = ({
     const next = ratioAt(e.clientX, e.clientY);
     if (next === null) return;
     // pointerup can land in the same frame as the last pointermove, before React has
-    // re-rendered — so the value to persist is read from here, not from split.ratio.
+    // re-rendered - so the value to persist is read from here, not from split.ratio.
     dragRatio.current = next;
     split.preview(next);
   };

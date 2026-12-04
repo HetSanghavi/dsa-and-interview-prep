@@ -15,20 +15,20 @@ import { buildBackupPayload, parseBackup, restoreEntries, compareBackups } from 
  * The token is the sensitive part, so it is handled with deliberate asymmetry: stored
  * ONLY in this browser's localStorage under 'gist-token', shown as a password field,
  * sent to no host but api.github.com, and excluded from every backup this app writes
- * (see APP_KEY in utils/backup.ts) — progress should travel, credentials should not.
+ * (see APP_KEY in utils/backup.ts) - progress should travel, credentials should not.
  */
 
 const TOKEN_KEY = 'gist-token';
 const ID_KEY = 'gist-id';
 // Daily auto-backup bookkeeping (feature 31). Both keys ride along in backups
-// (see APP_KEY): a preference and a timestamp, nothing sensitive — unlike the
+// (see APP_KEY): a preference and a timestamp, nothing sensitive - unlike the
 // token, which stays excluded from every backup this app writes.
 const AUTO_KEY = 'gist-auto';
 const LAST_KEY = 'gist-last-backup';
 // 22h, not 24: "daily" with slack, so the backup doesn't drift a little later
 // every open until it quietly starts skipping days.
 const AUTO_EVERY_MS = 22 * 60 * 60 * 1000;
-// Fixed filename — it is how "Restore" finds the right gist on a fresh device that has
+// Fixed filename - it is how "Restore" finds the right gist on a fresh device that has
 // no stored id yet, and how a re-run backup overwrites instead of multiplying.
 const FILENAME = 'striver-sde-progress.json';
 const API = 'https://api.github.com';
@@ -48,17 +48,17 @@ interface Gist {
 type Tone = 'ok' | 'err' | 'info';
 type Busy = 'backup' | 'restore' | null;
 
-// Every failure ends as one human sentence — a learner mid-prep should never have to
+// Every failure ends as one human sentence - a learner mid-prep should never have to
 // interpret an HTTP status code to find out whether their progress is safe.
 const explainHttp = (status: number): string =>
   status === 401
     ? 'GitHub rejected that token. Generate a fresh one (only the "gist" scope) and paste it again.'
     : status === 403
-      ? 'GitHub is rate-limiting requests right now. Nothing was lost — wait a minute and try again.'
-      : `GitHub answered with an unexpected error (${status}). Your progress here is untouched — try again in a bit.`;
+      ? 'GitHub is rate-limiting requests right now. Nothing was lost - wait a minute and try again.'
+      : `GitHub answered with an unexpected error (${status}). Your progress here is untouched - try again in a bit.`;
 
 const explainNetwork = (): string =>
-  'Could not reach GitHub — you look offline. Your progress is safe in this browser; try again once you are back online.';
+  'Could not reach GitHub - you look offline. Your progress is safe in this browser; try again once you are back online.';
 
 let autoAttemptedThisLoad = false;
 
@@ -69,7 +69,7 @@ export const GistSync: React.FC = () => {
   const [gistId, setGistId] = useState(() => readText(ID_KEY));
   const [busy, setBusy] = useState<Busy>(null);
   const [autoOn, setAutoOn] = useState(() => readText(AUTO_KEY) === '1');
-  /** Epoch ms of the last successful backup — manual or auto, both reset the daily clock. */
+  /** Epoch ms of the last successful backup - manual or auto, both reset the daily clock. */
   const [lastBackup, setLastBackup] = useState(() => Number(readText(LAST_KEY)) || 0);
   const [status, setStatus] = useState<{ tone: Tone; text: string } | null>(null);
 
@@ -105,14 +105,14 @@ export const GistSync: React.FC = () => {
     setStatus(null);
     try {
       const body = JSON.stringify({
-        description: 'Striver SDE sheet progress — written by the prep site backup button',
+        description: 'Striver SDE sheet progress - written by the prep site backup button',
         public: false,
         files: { [FILENAME]: { content: JSON.stringify(buildBackupPayload(), null, 1) } },
       });
       let res: Response | null = null;
       if (gistId) {
         res = await gh(`/gists/${gistId}`, { method: 'PATCH', body });
-        // The remembered gist was deleted on github.com — start a fresh one rather
+        // The remembered gist was deleted on github.com - start a fresh one rather
         // than failing on a stale pointer.
         if (res.status === 404) res = null;
       }
@@ -126,7 +126,7 @@ export const GistSync: React.FC = () => {
         writeText(ID_KEY, gist.id);
         setGistId(gist.id);
       }
-      // Stamp the moment for the daily gate — a manual backup an hour ago
+      // Stamp the moment for the daily gate - a manual backup an hour ago
       // legitimately suppresses tonight's automatic one.
       const stamped = Date.now();
       writeText(LAST_KEY, String(stamped));
@@ -147,19 +147,19 @@ export const GistSync: React.FC = () => {
   const toggleAuto = () => {
     const next = !autoOn;
     setAutoOn(next);
-    // '1' when on, key absent when off — same flag idiom as 'install-dismissed'.
+    // '1' when on, key absent when off - same flag idiom as 'install-dismissed'.
     if (next) writeText(AUTO_KEY, '1');
     else removeStoredValue(AUTO_KEY);
   };
 
-  // Whole hours since the last successful backup — the honesty line by the toggle.
+  // Whole hours since the last successful backup - the honesty line by the toggle.
   const hoursAgo = lastBackup > 0 ? Math.floor((Date.now() - lastBackup) / 3_600_000) : 0;
 
   // One quiet backup per ~day, attempted when the Dashboard mounts this card.
-  // Failures land in the status line exactly as a manual backup's would — text,
-  // no alert, nothing modal — and the un-stamped clock retries next load.
+  // Failures land in the status line exactly as a manual backup's would - text,
+  // no alert, nothing modal - and the un-stamped clock retries next load.
   useEffect(() => {
-    if (autoAttemptedThisLoad) return; // once per APP LOAD — a per-instance ref would retry on every Dashboard remount
+    if (autoAttemptedThisLoad) return; // once per APP LOAD - a per-instance ref would retry on every Dashboard remount
     autoAttemptedThisLoad = true;
     if (!autoOn || !token) return;
     if (Date.now() - lastBackup < AUTO_EVERY_MS) return;
@@ -235,9 +235,9 @@ export const GistSync: React.FC = () => {
 
       const when = (gist.updated_at ?? '').slice(0, 10) || 'an unknown date';
       // Restore diff guard (feature 39): same comparison line as the file
-      // import, from the same compareBackups — the escape hatches must agree.
+      // import, from the same compareBackups - the escape hatches must agree.
       if (!window.confirm(`Restore the gist backup from ${when}? It replaces your current progress on this browser.\n\n${compareBackups(entries)}`)) {
-        setStatus({ tone: 'info', text: 'Restore cancelled — nothing changed.' });
+        setStatus({ tone: 'info', text: 'Restore cancelled - nothing changed.' });
         return;
       }
       if (!restoreEntries(entries)) {
@@ -245,7 +245,7 @@ export const GistSync: React.FC = () => {
         return;
       }
       // Remember which gist this browser now mirrors, then reload so every screen
-      // re-reads localStorage — same post-restore behaviour as the file import.
+      // re-reads localStorage - same post-restore behaviour as the file import.
       writeText(ID_KEY, gist.id);
       window.location.reload();
     } catch {
@@ -278,7 +278,7 @@ export const GistSync: React.FC = () => {
       <p style={{ fontSize: '0.82rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.6 }}>
         Back your progress up to a <strong>private gist</strong> on your own GitHub account, and pull it
         down on any other device. You need a personal access token with <em>only</em> the{' '}
-        <code style={{ fontSize: '0.78rem' }}>gist</code> scope —{' '}
+        <code style={{ fontSize: '0.78rem' }}>gist</code> scope -{' '}
         <a
           href="https://github.com/settings/tokens/new?scopes=gist&description=Striver%20SDE%20progress%20backup"
           target="_blank"
@@ -371,7 +371,7 @@ export const GistSync: React.FC = () => {
                 ? hoursAgo === 0
                   ? 'auto-backed-up under an hour ago'
                   : `auto-backed-up ${hoursAgo}h ago`
-                : 'no backup yet — the next app load will run one'}
+                : 'no backup yet - the next app load will run one'}
             </span>
           )}
           <span style={{ flexBasis: '100%', fontSize: '0.72rem', color: 'hsl(var(--text-muted))' }}>

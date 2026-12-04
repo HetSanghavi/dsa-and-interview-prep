@@ -8,7 +8,7 @@ export const showUpdateToast = (reload: () => void) => {
 
   const toast = document.createElement('div');
   toast.id = 'pwa-update-toast';
-  // role=status is announced by screen readers without stealing focus — an update
+  // role=status is announced by screen readers without stealing focus - an update
   // notice never justifies interrupting someone mid-problem.
   toast.setAttribute('role', 'status');
   toast.className = 'glass animate-in';
@@ -22,7 +22,7 @@ export const showUpdateToast = (reload: () => void) => {
   ].join(';');
 
   const message = document.createElement('span');
-  message.textContent = 'New version — reload';
+  message.textContent = 'New version - reload';
   message.style.cssText = 'font-size:0.85rem;font-weight:600;color:hsl(var(--text-primary))';
 
   const reloadBtn = document.createElement('button');

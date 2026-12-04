@@ -1,13 +1,13 @@
 /**
- * App icon badge — the review queue's size, visible before the app is even open.
+ * App icon badge - the review queue's size, visible before the app is even open.
  *
  * An installed PWA's icon can carry a number (the Badging API). The one number
- * this app owes the learner at a glance is "how many reviews are due" — the same
+ * this app owes the learner at a glance is "how many reviews are due" - the same
  * count the DueReviewNudge toast nags about, but surfaced on the home screen or
  * dock, where "I'll check later" actually happens.
  *
  * Call sites (see App.tsx): on mount, on the 'review-changed' event that
- * utils/review.ts dispatches after every grade, and on visibilitychange —
+ * utils/review.ts dispatches after every grade, and on visibilitychange -
  * "due" rolls over at midnight while the tab sleeps, so a stale badge would
  * otherwise survive until the next grade.
  */

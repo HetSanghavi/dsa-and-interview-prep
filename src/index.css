@@ -5,30 +5,31 @@
   --font-heading: 'Outfit', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  /* Sleek Dark Mode HSL Values */
-  --bg-primary: 224 71% 4%;
-  --bg-secondary: 222 47% 7%;
-  --bg-tertiary: 217 33% 12%;
-  --card-bg: 222 47% 7% / 0.7;
-  --border-color: 217 33% 18%;
-  --border-glow: 217 33% 25%;
+  /* Mono Lime: dark mode HSL values. Neutral greys, one loud colour. */
+  --bg-primary: 0 0% 4%;
+  --bg-secondary: 0 0% 7%;
+  --bg-tertiary: 0 0% 11%;
+  --card-bg: 0 0% 7%;
+  --border-color: 0 0% 16%;
+  --border-glow: 0 0% 28%;
 
   /* Brand Colors */
-  --primary: 262 83% 58%; /* Indigo/Purple */
-  --primary-glow: 262 83% 58% / 0.15;
-  --secondary: 190 95% 44%; /* Electric Cyan */
-  --secondary-glow: 190 95% 44% / 0.15;
-  --accent: 320 80% 60%; /* Pink accent */
+  --primary: 84 81% 55%; /* Lime */
+  --primary-glow: 84 81% 55% / 0.08;
+  --secondary: 199 89% 64%; /* Sky, the quiet second hue for highlights */
+  --secondary-glow: 199 89% 64% / 0.1;
+  --accent: 0 0% 88%; /* Near-white */
+  --on-brand: 84 80% 10%; /* Ink on solid primary/accent fills */
 
   /* Text Colors */
-  --text-primary: 210 40% 98%;
-  --text-secondary: 215 20% 70%;
-  --text-muted: 215 16% 56%; /* >= 4.5:1 on all app backgrounds */
+  --text-primary: 0 0% 98%;
+  --text-secondary: 0 0% 72%;
+  --text-muted: 0 0% 58%; /* >= 4.5:1 on all app backgrounds */
 
   /* Status Colors */
-  --easy: 142 70% 45%;
-  --medium: 37 90% 50%;
-  --hard: 346 84% 50%;
+  --easy: 142 70% 50%;
+  --medium: 38 92% 56%;
+  --hard: 0 84% 64%;
 
   /* Transitions */
   --transition-fast: 0.15s ease;
@@ -156,7 +157,7 @@ h1, h2, h3, h4, h5 {
 
 .btn-primary {
   background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary) / 0.8) 100%);
-  color: white;
+  color: hsl(var(--on-brand));
   box-shadow: 0 4px 15px hsl(var(--primary) / 0.3);
 }
 .btn-primary:hover {
@@ -390,18 +391,18 @@ h1, h2, h3, h4, h5 {
 }
 
 /* .main-content (every OTHER page in this app) caps at max-width:1440px and
-   centers via margin:auto — right for a reading column, wrong for a code
+   centers via margin:auto - right for a reading column, wrong for a code
    editor. Real LeetCode's solve view runs close to full viewport width on
    purpose: a narrow, centered editor is exactly the "too centralized" feel a
    code panel should never have. Dropping the cap only when a
    .viewer-container is present lets .main-content's own flex:1 (it already
-   sits correctly beside .sidebar) fill 100% of its real allotted width —
+   sits correctly beside .sidebar) fill 100% of its real allotted width -
    sidebar width, scrollbar gutter and viewport size all handled by ordinary
    box layout, none of it hand-computed. An earlier width:100vw +
    calc(50% - 50vw) full-bleed attempt got this wrong: vw is measured against
    the viewport including the scrollbar gutter and assumes the container is
    centered in the full viewport, but .sidebar makes that centering
-   asymmetric — the box overflowed the viewport by ~46px, silently clipping
+   asymmetric - the box overflowed the viewport by ~46px, silently clipping
    the right edge of the code pane once html/body's overflow-x:hidden hid the
    resulting scrollbar. */
 .main-content:has(.viewer-container) {
@@ -463,13 +464,13 @@ h1, h2, h3, h4, h5 {
   gap: 1.5rem;
 }
 
-/* A flex item's automatic min-height floors at its CONTENT size — unless the item
+/* A flex item's automatic min-height floors at its CONTENT size - unless the item
    itself sets overflow other than visible, in which case the floor drops to 0. Any
    .pane-body child that clips its own corners with overflow:hidden (PythonPlayground's
    root .glass wrapper does, for its border-radius) would then absorb 100% of the
    shrink pressure whenever a sibling's content grows past the pane's fixed height,
    crushing it to near-zero instead of the column simply scrolling like it's meant to.
-   Every child refusing to shrink — and letting overflow-y: auto do its actual job —
+   Every child refusing to shrink - and letting overflow-y: auto do its actual job -
    is the fix that holds regardless of which child sets overflow and which doesn't. */
 .pane-body > * {
   flex-shrink: 0;
@@ -506,7 +507,7 @@ h1, h2, h3, h4, h5 {
   border-bottom-color: hsl(var(--secondary));
 }
 
-/* ProblemViewer's section strip only (.tabs-container is used nowhere else — the
+/* ProblemViewer's section strip only (.tabs-container is used nowhere else - the
    hub filter rows use bare .tab and keep the look above). An editor-style tab bar
    reads by weight, not colour: inactive tabs recede to muted, the active one is
    plain primary text and puts the accent on its ICON alone. */
@@ -551,7 +552,7 @@ h1, h2, h3, h4, h5 {
   background: hsl(var(--border-color));
 }
 
-/* Inline code chip — the small monospace `nums` / `target` spans a problem
+/* Inline code chip - the small monospace `nums` / `target` spans a problem
    statement is written around. See CodeText.tsx for what gets chipped. */
 .inline-code {
   font-family: var(--font-mono);
@@ -565,7 +566,7 @@ h1, h2, h3, h4, h5 {
 }
 
 .code-container {
-  background: #090d16;
+  background: #0d0d0d;
   border: 1px solid hsl(var(--border-color));
   border-radius: 0 0 12px 12px;
   font-family: var(--font-mono);
@@ -728,7 +729,7 @@ h1, h2, h3, h4, h5 {
 .animate-shake { animation: shake 0.4s ease; }
 
 /* Staggered entrance so a long list resolves top-to-bottom instead of
-   flashing in all at once. Capped at 8 — beyond that the wait is annoying. */
+   flashing in all at once. Capped at 8 - beyond that the wait is annoying. */
 .stagger > * { animation: fade-up 0.32s cubic-bezier(0.4, 0, 0.2, 1) both; }
 .stagger > *:nth-child(1) { animation-delay: 0.02s; }
 .stagger > *:nth-child(2) { animation-delay: 0.05s; }
@@ -753,7 +754,7 @@ h1, h2, h3, h4, h5 {
 }
 .lift:active { transform: translateY(-1px); }
 
-/* Rows are dense, so they slide rather than lift — a vertical hop would make
+/* Rows are dense, so they slide rather than lift - a vertical hop would make
    the whole list jitter as the pointer travels down it. */
 .question-row {
   position: relative;
@@ -856,7 +857,7 @@ h1, h2, h3, h4, h5 {
   animation: fade-in 0.15s ease;
 }
 /* ============================================================================
-   RESPONSIVE PATCH — append-only block for the END of src/index.css
+   RESPONSIVE PATCH - append-only block for the END of src/index.css
    ----------------------------------------------------------------------------
    Desktop styles above are untouched. Because this block sits LAST in the
    file, equal-specificity selectors here win the cascade over the base rules
@@ -869,10 +870,10 @@ h1, h2, h3, h4, h5 {
      - .glass[style*="grid-template-columns"]
                                    (DSAHub "Prerequisite Knowledge" card and
                                     ProblemViewer "Edge Cases / Follow-ups"
-                                    card — both .glass with an inline 2-col grid)
+                                    card - both .glass with an inline 2-col grid)
    Inline spots with NO class hook are listed in responsive-notes.md instead.
 
-   Nothing is hidden at any width — content reflows. New rules reuse existing
+   Nothing is hidden at any width - content reflows. New rules reuse existing
    color tokens only, and add no animations, so the base
    prefers-reduced-motion block continues to govern all motion.
    ========================================================================== */
@@ -1028,7 +1029,7 @@ h1, h2, h3, h4, h5 {
     justify-self: end;
   }
   /* Grow the tiny 18px checkbox's hit area without moving layout.
-     (div:first-child only matches the hub rows — the Dashboard review
+     (div:first-child only matches the hub rows - the Dashboard review
      buttons' first child is a span.) */
   .question-row > div:first-child {
     padding: 0.5rem;
@@ -1064,7 +1065,7 @@ h1, h2, h3, h4, h5 {
   /* --- Guided player (DryRunSimulator) ---
      The code/visualizer split and the manual-workspace config row both carry
      class="guided-grid-split" with an inline gridTemplateColumns:'1.2fr 1fr'
-     — inline styles only yield to !important, and the class makes this
+     - inline styles only yield to !important, and the class makes this
      surgical. min-width:0 on the panes lets the matrix/tree visuals scroll
      inside their existing overflow:auto containers instead of stretching
      the page sideways (grid items default to min-width:auto). */
@@ -1241,10 +1242,10 @@ h1, h2, h3, h4, h5 {
 }
 /* ======================== end responsive patch ============================ */
 /* ============================================================================
-   FLOW & DELIGHT — append-only block for the END of src/index.css
+   FLOW & DELIGHT - append-only block for the END of src/index.css
    ----------------------------------------------------------------------------
    One rule. The keyboard cursor (useListNavigation) needs a class because the
-   highlighted row is not DOM-focused — :focus-visible can never paint it, and
+   highlighted row is not DOM-focused - :focus-visible can never paint it, and
    an inline style would be overwritten by the row's own style prop merge.
    Everything else in this track styles itself inline, per house convention.
    ========================================================================== */
@@ -1252,7 +1253,7 @@ h1, h2, h3, h4, h5 {
 /* The row the j/k cursor is on. Outline rather than background alone so it
    reads without colour vision and survives the row's hover background; inset
    (negative offset) so the ring isn't clipped by the list card's
-   overflow:hidden. No animation — the base prefers-reduced-motion block keeps
+   overflow:hidden. No animation - the base prefers-reduced-motion block keeps
    governing all motion, and a cursor that pulses is a cursor you chase. */
 .kbd-focus {
   outline: 2px solid hsl(var(--primary));
@@ -1262,13 +1263,13 @@ h1, h2, h3, h4, h5 {
 }
 /* ====================== end flow & delight patch ========================== */
 /* ============================================================================
-   PLATFORM PATCH — append-only block for the END of src/index.css
+   PLATFORM PATCH - append-only block for the END of src/index.css
    ----------------------------------------------------------------------------
    Three independent pieces:
      1. A light theme, switched by <html data-theme="light"> (ThemeToggle.tsx
         stamps it; main.tsx stamps the saved choice before first paint). Dark
         stays the default: the bare :root block above is untouched.
-     2. Repairs for inline `color: white` written against dark surfaces —
+     2. Repairs for inline `color: white` written against dark surfaces -
         attribute selectors + !important, the same trick the responsive patch
         above already uses to reach into inline styles.
      3. A print stylesheet: chrome and playgrounds off, ink-friendly colours,
@@ -1279,41 +1280,42 @@ h1, h2, h3, h4, h5 {
 
 /* ------------------------------------------------------------- light theme
    Same hues as the dark palette, recut for a light ground. Every colour used
-   as text below was measured against all three backgrounds — the worst pair
+   as text below was measured against all three backgrounds - the worst pair
    (medium on bg-tertiary) is 5.06:1, so everything clears WCAG AA 4.5:1.
    Code blocks are deliberately NOT lightened: PythonHighlighter carries its
-   own dark canvas (#090d16) and token colours, and a dark editor inside a
+   own dark canvas (#0d0d0d) and token colours, and a dark editor inside a
    light UI is a look every IDE ships.
    ------------------------------------------------------------------------- */
 [data-theme="light"] {
-  /* Backgrounds: cool near-whites, not pure grey — keeps the brand temperature. */
-  --bg-primary: 220 27% 96%;
+  /* Backgrounds: plain neutral whites to match the mono dark theme. */
+  --bg-primary: 0 0% 97%;
   --bg-secondary: 0 0% 100%;
-  --bg-tertiary: 220 22% 91%;
-  --card-bg: 0 0% 100% / 0.8;
-  --border-color: 220 16% 82%;
-  --border-glow: 220 16% 70%;
+  --bg-tertiary: 0 0% 92%;
+  --card-bg: 0 0% 100%;
+  --border-color: 0 0% 85%;
+  --border-glow: 0 0% 70%;
 
   /* Brand: darker cuts of the same hues so they survive as text on white. */
-  --primary: 262 72% 44%;
-  --primary-glow: 262 72% 44% / 0.1;
-  --secondary: 192 90% 26%;
-  --secondary-glow: 192 90% 26% / 0.1;
-  --accent: 320 75% 38%;
+  --primary: 86 78% 24%;
+  --primary-glow: 86 78% 24% / 0.08;
+  --secondary: 200 90% 32%;
+  --secondary-glow: 200 90% 32% / 0.1;
+  --accent: 0 0% 22%;
+  --on-brand: 0 0% 100%;
 
   /* Text */
-  --text-primary: 224 40% 12%;
-  --text-secondary: 221 22% 30%;
-  --text-muted: 221 16% 38%; /* >= 4.5:1 on all app backgrounds, same promise as dark */
+  --text-primary: 0 0% 9%;
+  --text-secondary: 0 0% 30%;
+  --text-muted: 0 0% 38%; /* >= 4.5:1 on all app backgrounds, same promise as dark */
 
   /* Status */
   --easy: 142 72% 24%;
   --medium: 30 95% 30%;
-  --hard: 346 80% 36%;
+  --hard: 0 75% 38%;
 }
 
 /* Inline `color: white` in components was written against dark surfaces. On a
-   light ground flip it to the text token — EXCEPT on solid brand chips (pointer
+   light ground flip it to the text token - EXCEPT on solid brand chips (pointer
    badges and the like), where white ink on a saturated background is still the
    right call. The two-attribute selectors win the tie on specificity. */
 [data-theme="light"] [style*="color: white"] {
@@ -1346,7 +1348,7 @@ h1, h2, h3, h4, h5 {
    ------------------------------------------------------------------------- */
 @media print {
   /* Fixed overlays (focus clock, drill bar, review nudge) render on EVERY printed
-     page — position:fixed repeats per page in print. They are chrome, not content. */
+     page - position:fixed repeats per page in print. They are chrome, not content. */
   [data-floating-ui] { display: none !important; }
 
   .sidebar,
@@ -1374,7 +1376,7 @@ h1, h2, h3, h4, h5 {
   }
 
   /* Ink, not atmosphere: flatten every colour to black on white. This also
-     flattens syntax highlighting — the page has no dark canvas to carry it. */
+     flattens syntax highlighting - the page has no dark canvas to carry it. */
   * {
     color: #000 !important;
     background: transparent !important;
@@ -1398,11 +1400,11 @@ h1, h2, h3, h4, h5 {
 
   /* ProblemViewer's Description/Editorial/Solutions/Submissions tabs (.tab-panel,
      see ProblemViewer.tsx) stay mounted and toggle visibility via inline
-     display:none — only the active one shows on screen. Printing must show all
+     display:none - only the active one shows on screen. Printing must show all
      four together (the whole point of Print is "everything I've revealed in this
      session, on one page"), so force every panel visible here; !important beats
      the inline style the same way it beats every other rule in this block. Also
-     restore the .viewer-container split to a plain single-column flow — the
+     restore the .viewer-container split to a plain single-column flow - the
      fixed-height CSS grid it uses on screen exists to bound two independently
      scrolling panes, which has no meaning on paper. */
   .tab-panel {
@@ -1419,7 +1421,7 @@ h1, h2, h3, h4, h5 {
     background: #fff !important;
     border: 1px solid #666 !important;
     overflow: visible !important;
-    white-space: pre-wrap; /* paper cannot scroll sideways — long lines wrap */
+    white-space: pre-wrap; /* paper cannot scroll sideways - long lines wrap */
     word-break: break-word;
   }
 
@@ -1436,9 +1438,9 @@ h1, h2, h3, h4, h5 {
 }
 /* ========================= end platform patch ============================= */
 
-/* ==== wave4/editor — CodeEditor (append-only additions to src/index.css) ============= */
+/* ==== wave4/editor - CodeEditor (append-only additions to src/index.css) ============= */
 
-/* The CodeEditor textarea's glyphs are transparent — the coloured highlight layer
+/* The CodeEditor textarea's glyphs are transparent - the coloured highlight layer
    behind it paints the text. An opaque native selection would blank the code out, so
    selection becomes a translucent wash the layer stays readable through. ::selection
    cannot be expressed inline, hence this one class. */
@@ -1447,7 +1449,7 @@ h1, h2, h3, h4, h5 {
   color: transparent;
 }
 
-/* Hover/focus affordance for the snippet + history dropdown rows — :hover and
+/* Hover/focus affordance for the snippet + history dropdown rows - :hover and
    :focus-visible cannot be expressed inline either. */
 .code-menu-item:hover {
   background: hsl(var(--bg-tertiary));
@@ -1459,27 +1461,27 @@ h1, h2, h3, h4, h5 {
 }
 
 /* ============================================================================
-   COMFORT & ACCESS PATCH — append-only block for the END of src/index.css
+   COMFORT & ACCESS PATCH - append-only block for the END of src/index.css
    ----------------------------------------------------------------------------
    Backing CSS for features 45–50:
      45–48. Display preferences. utils/uiPrefs.ts stamps <html> attributes
             before first paint (same boot path as the theme); these rules do
-            the actual work. Text size (45) needs no CSS — it is an inline
+            the actual work. Text size (45) needs no CSS - it is an inline
             root font-size, and the rem-sized app scales itself.
      49.    Reading aids: the collapse class CollapsibleSection hides bodies
             with (kept mounted so print can reopen them).
      50.    Core CS print: sections forced open, section titles restored
             (they live inside toggle <button>s the base print block hides),
             and the "Print flashcards" page-swap driven by data-print="cards".
-   New rules reuse existing tokens. Nothing here ADDS motion — the one
-   motion-adjacent block below REMOVES it — so the base prefers-reduced-motion
+   New rules reuse existing tokens. Nothing here ADDS motion - the one
+   motion-adjacent block below REMOVES it - so the base prefers-reduced-motion
    rules keep governing all animation.
    ========================================================================== */
 
 /* ------------------------------------------------------- font: system (46)
    Everything reads var(--font-*), so remapping the three stacks here reskins
    the whole app without any component knowing. system-ui also sidesteps the
-   Google Fonts download entirely — familiar OS rendering for readers who
+   Google Fonts download entirely - familiar OS rendering for readers who
    prefer it, and no webfont wait on cold offline starts. */
 html[data-font="system"] {
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -1492,24 +1494,24 @@ html[data-font="system"] {
    text steps toward the primary text, borders stop being atmosphere and
    start being edges. Primary text and the brand hues already clear WCAG AA
    and stay put. The dark cut carries :not([data-theme="light"]) because
-   html+attribute outranks the light theme's own token block — without it,
+   html+attribute outranks the light theme's own token block - without it,
    turning on contrast in light mode would paint dark-theme values. */
 html[data-contrast="high"]:not([data-theme="light"]) {
-  --text-secondary: 215 28% 86%;
-  --text-muted: 215 20% 76%;
-  --border-color: 217 28% 36%;
-  --border-glow: 217 28% 50%;
+  --text-secondary: 0 0% 86%;
+  --text-muted: 0 0% 78%;
+  --border-color: 0 0% 38%;
+  --border-glow: 0 0% 52%;
 }
 html[data-contrast="high"][data-theme="light"] {
-  --text-secondary: 221 30% 16%;
-  --text-muted: 221 24% 22%;
-  --border-color: 220 18% 50%;
-  --border-glow: 220 20% 36%;
+  --text-secondary: 0 0% 16%;
+  --text-muted: 0 0% 22%;
+  --border-color: 0 0% 50%;
+  --border-glow: 0 0% 36%;
 }
 
 /* ------------------------------------------------------- motion: off (48)
    A verbatim replica of the prefers-reduced-motion block, behind the in-app
-   switch (uiPrefs stamps data-motion="off") — for readers whose OS setting
+   switch (uiPrefs stamps data-motion="off") - for readers whose OS setting
    is out of reach: managed machines, shared computers, a borrowed laptop.
    IN ADDITION to the media query above, never instead of it; either source
    of "please stop moving" is sufficient on its own. */
@@ -1529,7 +1531,7 @@ html[data-motion="off"] .nav-item:hover {
 
 /* ------------------------------------------------ settings popover (45–48)
    The panel styles itself inline; this class exists only for what inline
-   styles cannot express — a media query. At <=900px the sidebar is a sticky
+   styles cannot express - a media query. At <=900px the sidebar is a sticky
    top bar and the footer sits at its right edge, so "above the gear" would
    be off-screen: flip the popover to open downward, right-aligned. Same
    !important-beats-inline-style idiom as the responsive patch. */
@@ -1564,7 +1566,7 @@ html[data-motion="off"] .nav-item:hover {
   }
 
   /* (49/50) Section titles live inside their collapse toggle <button>, and the
-     base print block hides every button — which would take the headings with
+     base print block hides every button - which would take the headings with
      it. Re-show just the toggles, as static headings: the chevron svg stays
      hidden because it promises an interaction paper cannot deliver. */
   .reading-toggle {
@@ -1576,7 +1578,7 @@ html[data-motion="off"] .nav-item:hover {
 
   /* (50) "Print flashcards" mode. PrintCards.tsx stamps <html data-print="cards">
      for the duration of the dialog: everything CoreHub shows on screen leaves
-     the page, and the sheet — a direct child of .core-screen — comes back.
+     the page, and the sheet - a direct child of .core-screen - comes back.
      The reveal rule sits after the hide rule and outranks it on specificity,
      so order and cascade agree. Normal prints (no stamp) never match either. */
   html[data-print="cards"] .core-screen > * {
@@ -1590,7 +1592,7 @@ html[data-motion="off"] .nav-item:hover {
      layout keeps the fold line straight on every page, the header row repeats
      per sheet of paper (table-header-group), and no card is ever split across
      a page break. Explicit #666 borders because the base print block flattens
-     all backgrounds — borders are the only structure left on paper. */
+     all backgrounds - borders are the only structure left on paper. */
   .core-flashcard-sheet table {
     width: 100%;
     border-collapse: collapse;
@@ -1621,7 +1623,7 @@ html[data-motion="off"] .nav-item:hover {
    ---------------------------------------------------------------------------
    The sidebar collapses to a 76px icon rail: names live in tooltips (hover AND
    keyboard focus), progress becomes a hairline under the icon with the exact
-   number in the tooltip. Mobile (<=900px) keeps the existing top-bar layout —
+   number in the tooltip. Mobile (<=900px) keeps the existing top-bar layout -
    these rules are desktop-scoped so the responsive block stays authoritative.
    ========================================================================== */
 @media (min-width: 901px) {
@@ -1702,12 +1704,12 @@ html[data-motion="off"] .nav-item:hover {
   .nav-item:hover::before, .nav-item:focus-visible::before { opacity: 1; }
 
   /* Footer collapses to a neat icon stack; the install card needs room the rail
-     doesn't have — it lives on the Dashboard's data-freedom row anyway. */
+     doesn't have - it lives on the Dashboard's data-freedom row anyway. */
   .nav-footer { flex-direction: column; align-items: center; gap: 0.4rem; }
   .rail-hide { display: none; }
 
   /* Light theme: the same --nav-hue at dark-theme lightness fails WCAG 1.4.11
-     (measured 1.54:1 on the active Dashboard icon) — a bright hue on its own
+     (measured 1.54:1 on the active Dashboard icon) - a bright hue on its own
      light tint has nowhere to go. Darken the icon and thin the pill via
      color-mix, independent of the literal --nav-hue values Sidebar.tsx sets
      per item, and scoped to the same >=901px rail this whole block is under. */
@@ -1721,7 +1723,7 @@ html[data-motion="off"] .nav-item:hover {
 }
 
 /* ============================================================================
-   Motion & glow layer — "make it crazy", but a taste-checked crazy
+   Motion & glow layer - "make it crazy", but a taste-checked crazy
    ---------------------------------------------------------------------------
    Everything transform/opacity-based (GPU-cheap), everything silenced by BOTH
    prefers-reduced-motion and the in-app data-motion="off" toggle, and none of
@@ -1764,7 +1766,7 @@ html[data-motion="off"] .nav-item:hover {
 .sidebar { position: sticky; } /* re-assert: z-index must not un-stick it */
 
 /* ...but the rail must outrank the page, not tie with it. Both were z-index:1, and
-   .main-content comes later in the DOM, so it won every tie — and because the rail
+   .main-content comes later in the DOM, so it won every tie - and because the rail
    is positioned WITH a z-index it forms a stacking context, which traps the display
    panel's own z-index:50 (SettingsPanel.tsx) inside the rail's losing layer. The
    panel opened underneath the dashboard: its controls worked, you just could not
@@ -1853,7 +1855,7 @@ html[data-motion="off"] .nav-item:hover {
 }
 
 /* ============================================================================
-   FX LIBRARY — 100 effects
+   FX LIBRARY - 100 effects
    ---------------------------------------------------------------------------
    The vocabulary behind the motion engine (utils/motion.ts). Groups:
    A entrances (20) · B hover (20) · C text (10) · D feedback (10)
@@ -1861,7 +1863,7 @@ html[data-motion="off"] .nav-item:hover {
    Counting note: effects already shipped in the earlier motion layer (aurora
    orbs ×2, gradient shimmer, button sheen, nav pop, hero border, bar sheen,
    focus breathe, card glow, tab rise) are members E1-2, C3, B20, H12, H11, D1,
-   B19, B18, F1 of these groups — listed here once, not restyled.
+   B19, B18, F1 of these groups - listed here once, not restyled.
    Global guards at the end silence EVERYTHING for reduced-motion users, the
    in-app Motion toggle, and print.
    ========================================================================== */
@@ -1873,7 +1875,7 @@ html[data-motion="off"] .nav-item:hover {
   animation: fxA1-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--fx-stagger, 0ms);
 }
-/* Variant poses — opt in per element with a class; A1 rise is the default. */
+/* Variant poses - opt in per element with a class; A1 rise is the default. */
 @keyframes fxA1-rise   { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 @keyframes fxA2-drop   { from { opacity: 0; transform: translateY(-22px); } to { opacity: 1; transform: none; } }
 @keyframes fxA3-left   { from { opacity: 0; transform: translateX(-26px); } to { opacity: 1; transform: none; } }
@@ -2189,11 +2191,11 @@ body:has(input:focus, textarea:focus) .fx-cursor-aura { opacity: 0; }
 /* ---- Blind mode (learnsci, feature 47) ---------------------------------------
    utils/studyModes stamps data-blind on <html> when the SettingsPanel toggle is on
    (and main.tsx re-stamps it before first paint, the same boot path as theming).
-   Reading "Hard" before the statement primes you to flinch or coast — interviews
+   Reading "Hard" before the statement primes you to flinch or coast - interviews
    never label the problem. A selector LIST, not component changes: every
    difficulty badge (list rows, problem headers, drills) disappears at once via
    the shared .badge-* classes, plus [data-diff-meta] for inline-styled pills that
-   carry no class (the daily card). Pattern chips and the rows themselves stay —
+   carry no class (the daily card). Pattern chips and the rows themselves stay -
    blind mode hides the verdict, not the work. */
 [data-blind] .badge-easy,
 [data-blind] .badge-medium,
@@ -2201,16 +2203,16 @@ body:has(input:focus, textarea:focus) .fx-cursor-aura { opacity: 0; }
 [data-blind] [data-diff-meta] { display: none; }
 
 /* ============================================================================
-   CONTENT ACCESS PATCH (wave 5) — append-only block for the END of src/index.css
+   CONTENT ACCESS PATCH (wave 5) - append-only block for the END of src/index.css
    ----------------------------------------------------------------------------
    Backing CSS for feature 34 only (30–33 are inline styles + existing classes,
    all already governed by the global prefers-reduced-motion / data-motion rules).
 
    34. "Print topic pack": TopicPack.tsx stamps <html data-print="topic"> for the
-       duration of the print dialog — the same page-swap mechanism as the Core CS
+       duration of the print dialog - the same page-swap mechanism as the Core CS
        flashcards' data-print="cards". DSAHub's root carries .dsa-screen; the
        print-only .topic-pack-sheet is mounted as its DIRECT child, because an
-       ancestor hidden with display:none can never be re-revealed from inside —
+       ancestor hidden with display:none can never be re-revealed from inside -
        siblings at one level are the only thing this trick can swap.
    ========================================================================== */
 
@@ -2265,7 +2267,7 @@ body:has(input:focus, textarea:focus) .fx-cursor-aura { opacity: 0; }
     margin: 0.3rem 0 0.6rem;
   }
   /* A note or mistake split across a page break is two half-thoughts; keep each
-     block whole. Long theory sections are deliberately NOT wrapped this way — a
+     block whole. Long theory sections are deliberately NOT wrapped this way - a
      section can exceed a page, and forcing it whole would print blank half-pages. */
   .topic-pack-sheet .pack-block {
     break-inside: avoid;
@@ -2275,14 +2277,14 @@ body:has(input:focus, textarea:focus) .fx-cursor-aura { opacity: 0; }
 /* ====================== end content access patch ========================== */
 
 /* ============================================================================
-   PLATFORM SAFETY PATCH (wave 5) — append-only block for the END of src/index.css
+   PLATFORM SAFETY PATCH (wave 5) - append-only block for the END of src/index.css
    ----------------------------------------------------------------------------
    Backing CSS for feature 38 only (35–37 and 39 are inline styles + existing
    classes). utils/density.ts stamps <html data-density="compact"> pre-paint;
    nothing below matches until it does, so the default layout stays selector-free
    exactly like data-font / data-contrast.
 
-   Compact tightens ONLY class-styled shells — the exact selectors are listed
+   Compact tightens ONLY class-styled shells - the exact selectors are listed
    below, nothing else. Cards padded by inline styles keep their padding on
    purpose: overriding inline styles needs !important, and a blanket
    `.glass !important` rule would ALSO inflate the small floating chips
@@ -2338,7 +2340,7 @@ body:has(input:focus, textarea:focus) .fx-cursor-aura { opacity: 0; }
   font-size: 0.9rem;
 }
 
-/* Drives gap AND the divider's width/position in one go — see .viewer-container. */
+/* Drives gap AND the divider's width/position in one go - see .viewer-container. */
 [data-density="compact"] .viewer-container {
   --viewer-gap: 1rem;
 }
@@ -2354,7 +2356,7 @@ body:has(input:focus, textarea:focus) .fx-cursor-aura { opacity: 0; }
 
 /* The <=768px media block already drops .main-content to 1.5rem; compact on a
    phone still wins specificity (attribute + class beats class), staying at
-   1.25rem — tighter than the responsive default, never looser. */
+   1.25rem - tighter than the responsive default, never looser. */
 
 /* ============================================================================
    Sidebar rail, second pass
@@ -2438,20 +2440,20 @@ body:has(input:focus, textarea:focus) .fx-cursor-aura { opacity: 0; }
 
 /* ============================================================================
    PythonPlayground's own Code / Testcase-Result split (right column of the
-   ProblemViewer .viewer-container — see ProblemViewer.tsx). PythonPlayground
-   stays ONE component (see its own comments) — these classes are only the split,
+   ProblemViewer .viewer-container - see ProblemViewer.tsx). PythonPlayground
+   stays ONE component (see its own comments) - these classes are only the split,
    nothing more.
 
    The two panes divide .pp-split's height between them by flex-grow, with flex-basis 0
    so the ratio is the whole story and a long console can never push the editor off the
-   bottom — each half scrolls inside itself, LeetCode-style. --pp-split is written by
+   bottom - each half scrolls inside itself, LeetCode-style. --pp-split is written by
    PythonPlayground.tsx as the divider is dragged (see ResizeHandle.tsx).
    ========================================================================== */
 .pp-split {
   display: flex;
   flex-direction: column;
   /* basis 0, not auto: the split takes the height its column has left over, never the
-     height its own content would like — that is the whole point of a fixed-height
+     height its own content would like - that is the whole point of a fixed-height
      two-pane layout. */
   flex: 1 1 0;
   /* Below this it stops being a split. It matters when the brute-force section
@@ -2491,7 +2493,7 @@ body:has(input:focus, textarea:focus) .fx-cursor-aura { opacity: 0; }
   display: flex;
   align-items: center;
   justify-content: center;
-  /* The pointermove IS the gesture — without this, touch scrolls the page instead. */
+  /* The pointermove IS the gesture - without this, touch scrolls the page instead. */
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
@@ -2518,7 +2520,7 @@ body:has(input:focus, textarea:focus) .fx-cursor-aura { opacity: 0; }
 }
 
 /* Pointer capture routes the events here, but the CURSOR still belongs to whatever
-   is under the pointer — which, mid-drag, is a pane full of text and I-beams. This
+   is under the pointer - which, mid-drag, is a pane full of text and I-beams. This
    overlay lends the whole viewport the handle's own cursor for the length of the
    gesture, and incidentally keeps hover states in both panes from flickering. */
 .resize-handle.is-dragging::after {
@@ -2565,7 +2567,7 @@ body:has(input:focus, textarea:focus) .fx-cursor-aura { opacity: 0; }
   }
 
   /* display:block demotes the two panes out of flex layout, which retires the
-     grow/basis ratio wholesale — they go back to standing at their content height
+     grow/basis ratio wholesale - they go back to standing at their content height
      inside the one column that scrolls. */
   .pp-split {
     display: block;
@@ -2584,7 +2586,7 @@ body:has(input:focus, textarea:focus) .fx-cursor-aura { opacity: 0; }
 }
 
 /* ============================================================================
-   Sign-in (local profile) button — see ProfileButton.tsx
+   Sign-in (local profile) button - see ProfileButton.tsx
    ---------------------------------------------------------------------------
    Deliberately not styled like a .nav-item. The rail's items are destinations
    you move between; this is an identity control that acts on all of them at
@@ -2628,7 +2630,7 @@ body:has(input:focus, textarea:focus) .fx-cursor-aura { opacity: 0; }
   align-items: center;
   justify-content: center;
   background: linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(var(--primary)) 100%);
-  color: hsl(0 0% 100%);
+  color: hsl(var(--on-brand));
   font-size: 0.78rem;
   font-weight: 700;
   line-height: 1;
@@ -2691,7 +2693,7 @@ body:has(input:focus, textarea:focus) .fx-cursor-aura { opacity: 0; }
 }
 .profile-input:focus { border-color: hsl(var(--accent)); }
 
-/* Desktop is the 76px icon rail (see the rail block above — it is a width
+/* Desktop is the 76px icon rail (see the rail block above - it is a width
    breakpoint, not a class): label out, disc centred, and the popover flips to
    the right of the rail, since a 300px panel anchored at left:0 would be cut
    off by the viewport edge. */
@@ -2700,3 +2702,242 @@ body:has(input:focus, textarea:focus) .fx-cursor-aura { opacity: 0; }
   .sidebar .profile-btn__label { display: none; }
   .sidebar .profile-pop { left: calc(100% + 0.5rem); bottom: 0; }
 }
+
+/* ============================================================================
+   FLAT FINISH (Mono Lime) - append-only block, must stay LAST in this file.
+   ----------------------------------------------------------------------------
+   The earlier delight/glass layers paint brand surfaces with two-hue gradients,
+   coloured glows, drifting blurred orbs and frosted glass. Under the mono
+   palette that reads as generic, so this block flattens them: solid fills,
+   neutral shadows, lime used only where something is primary or active.
+   Every rule here matches the specificity of the one it replaces and wins by
+   source order, so deleting this block restores the old finish exactly.
+   ========================================================================== */
+
+/* Page: plain ground, no aurora wash or orbs. */
+.app-container { background-image: none; }
+.app-container::before,
+.app-container::after { display: none; }
+
+/* Cards: solid panels instead of frosted glass; lifts cast a neutral shadow. */
+.glass { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.glass-hover:hover { box-shadow: 0 8px 24px hsl(0 0% 0% / 0.35); }
+.stat-card:hover { box-shadow: 0 10px 24px hsl(0 0% 0% / 0.3); }
+.dashboard-hero { animation: none; }
+
+/* Headings: one solid colour, no gradient-clipped text. */
+.gradient-text {
+  background: none;
+  -webkit-background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: hsl(var(--primary));
+}
+
+/* Primary button: solid lime, no glow, no sheen sweep. */
+.btn-primary,
+.btn-primary:hover {
+  background: hsl(var(--primary));
+  box-shadow: none;
+}
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-primary::after,
+.btn-primary:hover::after { display: none; animation: none; }
+
+/* Progress bars, tab underline and scroll beam: solid lime. */
+.progress-fill,
+.rail-progress {
+  background-image: none;
+  animation: none;
+}
+.rail-progress { background: hsl(var(--primary)); }
+.tab::after { background: hsl(var(--primary)); }
+.fx-scroll-beam { background: hsl(var(--primary)); box-shadow: none; }
+
+/* Sidebar rail: no glow halos, no gradient pill on the active item. */
+.nav-item:hover { box-shadow: none; }
+.nav-item.active { background: hsl(var(--nav-hue) / 0.14); box-shadow: none; }
+.nav-item.active > svg { filter: none; }
+
+/* Profile button: neutral chip with a solid lime avatar. */
+.profile-btn {
+  background: hsl(var(--bg-tertiary));
+  border-color: hsl(var(--border-color));
+}
+.profile-btn:hover {
+  background: hsl(var(--border-color));
+  border-color: hsl(var(--border-glow));
+}
+.profile-btn__icon { background: hsl(var(--primary)); }
+
+/* Small glows on visualiser nodes and the pane resize grip. */
+.node.active { box-shadow: none; }
+.resize-handle:hover .resize-handle__grip,
+.resize-handle:focus-visible .resize-handle__grip,
+.resize-handle.is-dragging .resize-handle__grip { box-shadow: none; }
+
+/* Focus ring: steady lime instead of breathing between two hues. */
+.btn:focus-visible, .nav-item:focus-visible { animation: none; outline-color: hsl(var(--primary)); }
+/* ======================== end flat finish ================================= */
+
+/* ============================================================================
+   RESPONSIVE REPAIRS - append-only block, keep it LAST (after flat finish).
+   ----------------------------------------------------------------------------
+   Measured with an overflow audit at 375 / 820 / 1000 / 1100 px wide and a
+   560 px-tall desktop window. Each section below names what was broken.
+   ========================================================================== */
+
+/* 1. Any page could push the main column past the viewport. A flex item's
+      min-width defaults to its content's min-content width, so one wide child
+      (Core CS showed it from 901 to 1440 px) widened <main> and the overflow
+      was hidden by html/body overflow-x:hidden. App.tsx used to patch this per
+      tab with an inline minWidth:0; it now holds for every page. */
+.main-content { min-width: 0; }
+
+/* 1b. The sidebar never actually stuck: neither the desktop rail nor the
+      mobile top bar. overflow-x:hidden on BOTH html and body turns body into
+      its own scroll container (the other axis computes to auto), so
+      position:sticky stuck to a box that never scrolls. clip hides sideways
+      overflow the same way without creating a scroll container. */
+html, body { overflow-x: clip; }
+
+/* 2. Short desktop windows: the sticky 100vh rail clipped its footer (settings,
+      theme) below ~660 px tall with no way to scroll to it. Overflow on the
+      rail would clip its right-hand tooltips, so the rail shrinks instead. */
+@media (min-width: 901px) and (max-height: 720px) {
+  .sidebar { padding-top: 0.9rem; padding-bottom: 0.9rem; }
+  .logo-container { margin-bottom: 0.6rem; padding-bottom: 0.6rem; }
+  .nav-links { gap: 0.3rem; }
+  .nav-item { width: 42px; height: 42px; }
+  .nav-footer { gap: 0.3rem; }
+}
+@media (min-width: 901px) and (max-height: 580px) {
+  .nav-links { gap: 0.2rem; }
+  .nav-item { width: 36px; height: 36px; }
+  .nav-item svg { width: 18px; height: 18px; }
+}
+
+/* 3. Problem pages at <=1024 px: the Code pane collapsed to 0 px, hiding the
+      editor and Run button on every tablet and phone. Its pane-body and the
+      playground split are "fill the remaining height" flex items (basis 0),
+      which is only meaningful inside the fixed-height desktop split; once the
+      panes stack at content height there is no remaining height to fill. */
+@media (max-width: 1024px) {
+  .viewer-pane { height: auto; }
+  .viewer-pane > .pane-body { flex: none; overflow: visible; }
+  .viewer-pane .pp-split { flex: none; }
+}
+
+/* 4. Top bar at <=900 px: the section links squeezed to 0 px on phones and to
+      ~3 visible links on tablets, and the footer (sign in, settings, theme)
+      ran off the right edge. Now two rows: logo + footer controls on top, the
+      section links as a full-width swipeable row underneath. */
+@media (max-width: 900px) {
+  .sidebar {
+    flex-wrap: wrap;
+    row-gap: 0.4rem;
+    padding: 0.5rem 0.75rem 0.4rem;
+  }
+  /* !important: Sidebar.tsx gives <nav> an inline flex:1 for the desktop rail. */
+  .sidebar nav {
+    order: 3;
+    flex: 1 0 100% !important;
+    min-width: 0;
+  }
+  .nav-links {
+    scroll-snap-type: x proximity;
+    /* Fade the trailing edge so a cut-off link reads as "swipe for more". */
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+            mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+    padding-right: 28px;
+  }
+  .nav-links > li { scroll-snap-align: start; }
+  /* The rail's fills live in a min-width:901px block, so below it these
+     <button>s fell back to the browser's light-grey button face. */
+  .nav-item {
+    min-height: 40px;
+    padding: 0.45rem 0.8rem;
+    background: transparent;
+    border: 1px solid hsl(var(--border-color));
+    color: hsl(var(--text-secondary));
+    font-family: inherit;
+  }
+  .nav-item svg { color: currentColor; }
+  .nav-item:hover { background: hsl(var(--bg-tertiary)); color: hsl(var(--text-primary)); }
+  /* Current section: lime label, faint lime fill, lime underline. */
+  .nav-item.active {
+    background: hsl(var(--primary) / 0.12);
+    border-color: hsl(var(--primary) / 0.45);
+    color: hsl(var(--primary));
+    box-shadow: inset 0 -2px 0 hsl(var(--primary));
+  }
+
+  .nav-footer {
+    margin-left: auto;
+    gap: 0.35rem;
+    flex-wrap: nowrap;
+  }
+  /* The footer controls (ProfileButton and SettingsPanel wrappers, the
+     ThemeToggle button) are inline width:100%, which in a row asks for the
+     whole bar each. */
+  .nav-footer > div,
+  .nav-footer > .nav-item { width: auto !important; }
+  .nav-footer > * { flex-shrink: 0; }
+  .nav-footer .nav-item { min-height: 40px; min-width: 40px; padding: 0.45rem 0.65rem; }
+}
+
+/* Footer pop-ups (Sign in, Display settings) were placed for the desktop
+   rail's bottom corner, so in the top bar the profile one opened above the
+   screen. Releasing the wrappers' position:relative makes the sticky .sidebar
+   their containing block; they then drop below the bar, inset from both edges. */
+@media (max-width: 900px) {
+  .nav-footer,
+  .nav-footer > div { position: static !important; }
+  .sidebar .profile-pop,
+  .sidebar .ui-settings-pop {
+    top: calc(100% + 0.4rem) !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: 0.75rem !important;
+    width: min(340px, calc(100vw - 1.5rem)) !important;
+  }
+}
+
+/* Phones: footer controls go icon-only so row one always fits beside the logo. */
+@media (max-width: 600px) {
+  /* Visually hidden, still read aloud: the settings button has no other name. */
+  .nav-footer .nav-item > span,
+  .profile-btn__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .nav-footer .nav-item { width: 40px !important; justify-content: center; padding: 0; }
+  .profile-btn { padding: 0.4rem; width: auto; }
+}
+
+/* 5. Strips and toolbars that ran off-screen on phones. */
+/* SQL mode tabs: scroll sideways like the DSA topic tabs instead of overflowing. */
+.tab-strip {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.tab-strip::-webkit-scrollbar { display: none; }
+.tab-strip > .tab { flex-shrink: 0; white-space: nowrap; }
+
+@media (max-width: 600px) {
+  /* SQL topic + difficulty selects: share the row, wrap if they must. */
+  .filter-selects { flex-wrap: wrap; width: 100%; }
+  .filter-selects > select { flex: 1 1 140px; min-width: 0; }
+
+  /* Problem toolbar (Mark Solved / Bookmark / Print / LeetCode): wrap onto
+     as many rows as it needs, buttons sized to their labels. */
+  .viewer-actions { flex-wrap: wrap; width: 100%; gap: 0.5rem !important; }
+  .viewer-actions > .btn,
+  .viewer-actions > * > .btn { padding: 0.55rem 0.85rem !important; font-size: 0.85rem !important; }
+  .viewer-container { margin-top: 0; }
+}
+/* ======================= end responsive repairs =========================== */

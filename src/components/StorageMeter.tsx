@@ -2,18 +2,18 @@ import React, { useEffect, useState } from 'react';
 import { HardDrive, AlertTriangle } from 'lucide-react';
 
 /**
- * Storage meter — a Stats card that answers two honest questions: how much room
+ * Storage meter - a Stats card that answers two honest questions: how much room
  * has the browser granted this origin, and which of the app's own habits is
  * eating the localStorage slice of it.
  *
  * Everything the learner writes (notes, code attempts, sketches, the review
- * schedule) lives in localStorage, which most browsers cap around 5 MB — and a
+ * schedule) lives in localStorage, which most browsers cap around 5 MB - and a
  * full store fails WRITES, silently costing the next note. This card measures
  * and names the problem before it happens; it deliberately migrates and deletes
- * NOTHING — the honest remedy is the Dashboard's export, and the warning says so.
+ * NOTHING - the honest remedy is the Dashboard's export, and the warning says so.
  *
  * The bar list follows the Stats-tab chart idiom (TopicTimeChart): one hue for a
- * magnitude ranking, every row directly labeled with real text — identity and
+ * magnitude ranking, every row directly labeled with real text - identity and
  * value never ride on color alone, and the fills are pure decoration (aria-hidden).
  */
 
@@ -128,7 +128,7 @@ export const StorageMeter: React.FC<StorageMeterProps> = ({ active }) => {
       </h3>
 
       <p style={{ fontSize: '0.82rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.6 }}>
-        Everything you write here lives in this browser's localStorage — roughly a 5 MB
+        Everything you write here lives in this browser's localStorage - roughly a 5 MB
         budget in most browsers, and a full store silently drops your next note. This
         card only measures; exporting a backup from the Dashboard is the pressure valve.
       </p>
@@ -136,7 +136,7 @@ export const StorageMeter: React.FC<StorageMeterProps> = ({ active }) => {
       {/* ---- Origin-wide estimate ------------------------------------------------ */}
       {est === 'unsupported' ? (
         <p style={{ fontSize: '0.75rem', color: 'hsl(var(--text-muted))', margin: 0 }}>
-          This browser doesn't report an origin storage estimate — the app-data breakdown
+          This browser doesn't report an origin storage estimate - the app-data breakdown
           below is measured directly and doesn't need it.
         </p>
       ) : est === 'pending' ? (
@@ -159,7 +159,7 @@ export const StorageMeter: React.FC<StorageMeterProps> = ({ active }) => {
             {' '}({pct < 1 ? '<1' : Math.round(pct)}%)
           </span>
           <span style={{ fontSize: '0.68rem', color: 'hsl(var(--text-muted))', lineHeight: 1.5 }}>
-            Counts every cache on this origin — the offline Python runtime alone can be tens
+            Counts every cache on this origin - the offline Python runtime alone can be tens
             of MB. The bars below are just this app's own localStorage.
           </span>
         </div>
@@ -168,7 +168,7 @@ export const StorageMeter: React.FC<StorageMeterProps> = ({ active }) => {
       {/* ---- Per-prefix breakdown ------------------------------------------------ */}
       {local !== null && rows.length === 0 && (
         <p style={{ fontSize: '0.75rem', color: 'hsl(var(--text-muted))', margin: 0 }}>
-          Nothing stored yet — solve something and come back.
+          Nothing stored yet - solve something and come back.
         </p>
       )}
       {rows.length > 0 && (
@@ -212,7 +212,7 @@ export const StorageMeter: React.FC<StorageMeterProps> = ({ active }) => {
         </div>
       )}
 
-      {/* ---- Honest warning — status hue + icon + words, never color alone ------- */}
+      {/* ---- Honest warning - status hue + icon + words, never color alone ------- */}
       {overBudget && fattest && (
         <div
           style={{
@@ -228,7 +228,7 @@ export const StorageMeter: React.FC<StorageMeterProps> = ({ active }) => {
               {fmtBytes(local!.totalBytes)} of a ~5 MB budget.
             </strong>{' '}
             The fattest slice is <code style={{ fontSize: '0.75rem' }}>{fattest.label}</code>{' '}
-            ({fmtBytes(fattest.bytes)}). Export a backup from the Dashboard now — once the
+            ({fmtBytes(fattest.bytes)}). Export a backup from the Dashboard now - once the
             budget is spent, the browser refuses new writes and whatever you type next is lost.
             Nothing is deleted automatically here.
           </p>

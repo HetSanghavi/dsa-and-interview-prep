@@ -12,12 +12,12 @@ interface CustomInputProps {
 
 /**
  * The shipped tests prove correctness; they never answer "but what does it do on MY
- * input?" — the question a learner actually has when a solution half-works. This panel
+ * input?" - the question a learner actually has when a solution half-works. This panel
  * lets them ask it: type arguments, one call per line, and we invoke the first
  * top-level function in their attempt and show the repr of whatever came back.
  */
 
-/** Column-0 `def` only. An indented def is a method or a nested helper — calling
+/** Column-0 `def` only. An indented def is a method or a nested helper - calling
  *  either directly would need an instance or a closure we do not have. */
 const firstTopLevelDef = (code: string): string | null => {
   const m = code.match(/^def\s+([A-Za-z_]\w*)\s*\(/m);
@@ -61,7 +61,7 @@ export const CustomInput: React.FC<CustomInputProps> = ({ questionId, code }) =>
     // download note here ourselves instead of stealing its slot.
     setStatus(isPyodideReady() ? '' : 'Downloading Python (about 10 MB, one time)…');
     const ranFor = questionId;
-    // Each line is pasted verbatim between the parentheses — the learner is writing
+    // Each line is pasted verbatim between the parentheses - the learner is writing
     // real Python expressions, so Python is the right parser for them, not us.
     // JSON.stringify happens to emit a valid Python string literal, which gets us an
     // echoed ">>> call(...)" header without hand-rolled escaping.
@@ -120,15 +120,15 @@ export const CustomInput: React.FC<CustomInputProps> = ({ questionId, code }) =>
         >
           {fnName ? (
             <p style={{ fontSize: '0.72rem', color: 'hsl(var(--text-muted))', lineHeight: 1.5 }}>
-              One call per line — just the arguments, as Python expressions. Each line runs{' '}
+              One call per line - just the arguments, as Python expressions. Each line runs{' '}
               <code style={{ fontFamily: 'var(--font-mono)' }}>{fnName}(…)</code> and shows the return
-              value's repr. A function that mutates in place returns <code>None</code> — add a{' '}
+              value's repr. A function that mutates in place returns <code>None</code> - add a{' '}
               <code>print</code> inside it to watch the mutation happen.
             </p>
           ) : (
             <p style={{ fontSize: '0.72rem', color: 'hsl(var(--text-muted))', lineHeight: 1.5 }}>
               Write a top-level <code style={{ fontFamily: 'var(--font-mono)' }}>def</code> (at column 0)
-              in the editor above first — that is the function this panel calls.
+              in the editor above first - that is the function this panel calls.
             </p>
           )}
 

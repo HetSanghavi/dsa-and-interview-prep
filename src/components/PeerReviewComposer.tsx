@@ -4,14 +4,14 @@ import { readText } from '../utils/persistence';
 import { buildReviewRequestUrl } from '../utils/peerReview';
 
 /**
- * "Ask a friend to review this" — the sending half of async peer review.
+ * "Ask a friend to review this" - the sending half of async peer review.
  *
  * Lands at: src/components/PeerReviewComposer.tsx
  * Receiving half: PeerReviewInbox.tsx (mounted once in App).
  *
  * No accounts, no queue, no server: this generates a #pr=... link (utils/peerReview)
  * carrying the code and a note, to send through whatever channel the two of you
- * already use. The friend's reply comes back the same way — a link, not a message
+ * already use. The friend's reply comes back the same way - a link, not a message
  * in this app's inbox, because there isn't one.
  */
 
@@ -19,7 +19,7 @@ interface PeerReviewComposerProps {
   questionId: string;
   questionTitle: string;
   /** DSA attempts live under 'attempt-<id>' (PythonPlayground); SQL attempts
-   *  live under 'sql-attempt-<id>' (SqlPlayground) — same idea, different owner. */
+   *  live under 'sql-attempt-<id>' (SqlPlayground) - same idea, different owner. */
   attemptKeyPrefix?: string;
 }
 
@@ -126,17 +126,17 @@ export const PeerReviewComposer: React.FC<PeerReviewComposerProps> = ({ question
             </button>
             {copied && (
               <span className="animate-pop" style={{ fontSize: '0.75rem', color: 'hsl(var(--easy))' }}>
-                Send it anywhere — they open it, write feedback, and send a reply link back the same way.
+                Send it anywhere - they open it, write feedback, and send a reply link back the same way.
               </span>
             )}
             {tooBig && (
               <span style={{ fontSize: '0.75rem', color: 'hsl(var(--hard))' }}>
-                Couldn't build the link — this browser is missing an encoding API this needs.
+                Couldn't build the link - this browser is missing an encoding API this needs.
               </span>
             )}
           </div>
           <span style={{ fontSize: '0.68rem', color: 'hsl(var(--text-muted))', lineHeight: 1.5 }}>
-            Nothing here is saved by this app or sent to any server — the code and note travel entirely
+            Nothing here is saved by this app or sent to any server - the code and note travel entirely
             inside the link you copy. Long solutions get trimmed to keep the link a reasonable size.
           </span>
         </div>

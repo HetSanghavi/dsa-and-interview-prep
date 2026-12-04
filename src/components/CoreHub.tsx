@@ -33,7 +33,7 @@ import {
 import { consumePendingTheoryOpen } from './CommandPalette';
 
 /**
- * Core CS — six theory subjects (OOP, OS, DBMS, Networks, LLD, HLD×2) on the SAME
+ * Core CS - six theory subjects (OOP, OS, DBMS, Networks, LLD, HLD×2) on the SAME
  * spaced-repetition ladder as the problem sheet. That sameness is the point: an OS
  * fact you graded "shaky" comes back in 3 days exactly like a shaky DP problem does,
  * in the one review queue the learner already trusts.
@@ -42,13 +42,13 @@ import { consumePendingTheoryOpen } from './CommandPalette';
  * own values, so `<CoreHub />` is byte-for-byte the screen it always was, while a
  * sibling library (see DevOpsHub) gets the identical UI by passing its own subject
  * list and id prefix. The prefix is what keeps the two review ladders apart in the
- * one shared ledger — see the `idPrefix` note.
+ * one shared ledger - see the `idPrefix` note.
  *
  * Lands at: src/components/CoreHub.tsx
  */
 
 /** Review-ladder id for a flashcard. Index-based, so content updates must APPEND
- *  cards, never reorder — see the CoreFlashcard interface note in coreSubjects.ts.
+ *  cards, never reorder - see the CoreFlashcard interface note in coreSubjects.ts.
  *  The prefix is part of the persisted id, so it is identity too: 'core' must stay
  *  'core' forever or every grade a learner has recorded orphans itself. */
 const cardId = (prefix: string, subjectId: string, index: number) =>
@@ -59,7 +59,7 @@ const cardId = (prefix: string, subjectId: string, index: number) =>
  *  and the due queue is the part that fights forgetting. */
 const NEW_PER_SESSION = 20;
 
-/** Due cards first (most overdue first — dueQuestionIds already sorts that way),
+/** Due cards first (most overdue first - dueQuestionIds already sorts that way),
  *  then new cards up to the cap. Cards graded recently but not yet due are absent
  *  on purpose: showing them early is how intervals stop meaning anything. */
 const buildQueue = (prefix: string, subject: CoreSubject, state: ReviewState, newCap: number): string[] => {
@@ -78,7 +78,7 @@ const GRADES: { key: Recall; label: string; hint: string; icon: React.ReactNode;
   { key: 'blanked', label: 'Blanked', hint: 'The back was news to me',        icon: <CloudOff size={15} />, hue: 'hard' },
 ];
 
-/** DSAHub's theory convention, verbatim: split on ``` — odd segments are ASCII
+/** DSAHub's theory convention, verbatim: split on ``` - odd segments are ASCII
  *  diagrams in a monospace <pre>, even segments are glossary-linked prose. Reused
  *  for chapter sections AND Q&A answers so both content kinds render identically. */
 const FencedProse: React.FC<{ text: string }> = ({ text }) => (
@@ -100,7 +100,7 @@ const FencedProse: React.FC<{ text: string }> = ({ text }) => (
             color: 'hsl(var(--secondary))',
           }}
         >
-          {/* Content authors tag fences like ```ascii / ```sql — the tag is metadata,
+          {/* Content authors tag fences like ```ascii / ```sql - the tag is metadata,
               not the diagram's first line. */}
           {segment.replace(/^[a-z]{1,10}\n/, '').replace(/^\n/, '').replace(/\n$/, '')}
         </pre>
@@ -118,7 +118,7 @@ const FencedProse: React.FC<{ text: string }> = ({ text }) => (
   </div>
 );
 
-/** ASCII diagrams read aloud are noise — speak only the prose between fences. */
+/** ASCII diagrams read aloud are noise - speak only the prose between fences. */
 const speakable = (text: string) => text.split('```').filter((_, i) => i % 2 === 0).join(' ');
 
 const StatChip: React.FC<{ value: number; label: string; hue: string }> = ({ value, label, hue }) => (
@@ -139,15 +139,15 @@ const StatChip: React.FC<{ value: number; label: string; hue: string }> = ({ val
  *  exact same DOM the hub hardcoded before it took props. */
 const CORE_HEADING = <>Core <span className="gradient-text">CS</span></>;
 const CORE_BLURB =
-  'OOP, OS, DBMS, Networks, LLD and System Design — chapters to read, questions to drill, and flashcards that come due exactly like your problems do.';
+  'OOP, OS, DBMS, Networks, LLD and System Design - chapters to read, questions to drill, and flashcards that come due exactly like your problems do.';
 
 export interface CoreHubProps {
-  /** The library to render. Any list of CoreSubjects works — the hub reads nothing
+  /** The library to render. Any list of CoreSubjects works - the hub reads nothing
    *  about them beyond the interface. */
   subjects?: CoreSubject[];
   /** Namespace for flashcard review ids (`<prefix>-<subjectId>-card-<index>`) and
    *  the tour anchor. Two hubs sharing a prefix would share each other's grades,
-   *  so every library needs its own — and an existing one can never change it. */
+   *  so every library needs its own - and an existing one can never change it. */
   idPrefix?: string;
   heading?: React.ReactNode;
   blurb?: React.ReactNode;
@@ -172,7 +172,7 @@ export const CoreHub: React.FC<CoreHubProps> = ({
 
   // [discover] ⌘K Theory hits land here. The pending request lives in
   // sessionStorage (consumePendingTheoryOpen) so a pick made BEFORE this hub
-  // mounted still applies — mount consumes it, no event-timing luck involved.
+  // mounted still applies - mount consumes it, no event-timing luck involved.
   // The 'open-theory' event is just the "check now" ping for the mounted case.
   //
   // Core-only, deliberately: the palette's theory index is built from coreSubjects
@@ -221,7 +221,7 @@ export const CoreHub: React.FC<CoreHubProps> = ({
   };
 
   // Subject swap starts a fresh session for that deck. The sub-tab deliberately
-  // survives the swap — hopping OS→DBMS mid-flashcard-review should land on the
+  // survives the swap - hopping OS→DBMS mid-flashcard-review should land on the
   // DBMS deck, not bounce back to Chapters.
   useEffect(() => {
     const s = subjects.find(x => x.id === subjectId) ?? subjects[0];
@@ -230,7 +230,7 @@ export const CoreHub: React.FC<CoreHubProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [subjectId]);
 
-  // Per-subject due counts drive the pill badges and the banner — the whole feature
+  // Per-subject due counts drive the pill badges and the banner - the whole feature
   // exists so due theory FINDS the learner instead of waiting to be remembered.
   const dueCounts = useMemo(() => {
     const today = todayISO();
@@ -258,7 +258,7 @@ export const CoreHub: React.FC<CoreHubProps> = ({
     return { due, fresh, learning, mature };
   }, [subject, reviews, idPrefix]);
 
-  /** Soonest a not-yet-due card in this deck comes back — for the all-clear panel. */
+  /** Soonest a not-yet-due card in this deck comes back - for the all-clear panel. */
   const nextDueDays = useMemo(() => {
     let best: number | null = null;
     subject.flashcards.forEach((_, i) => {
@@ -275,7 +275,7 @@ export const CoreHub: React.FC<CoreHubProps> = ({
     return subject.flashcards[idx] ?? null;
   }, [currentId, subject]);
 
-  // Grading is the ONLY way a card advances — never on flip, never on skip — because
+  // Grading is the ONLY way a card advances - never on flip, never on skip - because
   // an auto-grade is a schedule built on data the learner never gave.
   const grade = (recall: Recall) => {
     if (!currentId) return;
@@ -325,7 +325,7 @@ export const CoreHub: React.FC<CoreHubProps> = ({
         </p>
       </div>
 
-      {/* Subject pill row — same navigator pattern as DSAHub's topic strip. The
+      {/* Subject pill row - same navigator pattern as DSAHub's topic strip. The
           print buttons (feature 50) sit OUTSIDE the scrolling strip so they can
           never scroll out of reach; the whole row is chrome, so .no-print keeps
           it off paper. */}
@@ -368,7 +368,7 @@ export const CoreHub: React.FC<CoreHubProps> = ({
         <PrintFlashcardsButton />
       </div>
 
-      {/* Due banner — hidden on the Flashcards tab, where the deck stats already say it */}
+      {/* Due banner - hidden on the Flashcards tab, where the deck stats already say it */}
       {deckStats.due > 0 && subTab !== 'cards' && (
         <div
           className="glass animate-in no-print"
@@ -395,7 +395,7 @@ export const CoreHub: React.FC<CoreHubProps> = ({
         </div>
       )}
 
-      {/* Sub-tab switch — same pattern as DSAHub's Theory/Questions toggle.
+      {/* Sub-tab switch - same pattern as DSAHub's Theory/Questions toggle.
           The tour anchor is prefix-aware so two hubs can never answer to the same
           one; GuidedTour asks for 'core-decks', which the default prefix produces. */}
       <div
@@ -434,7 +434,7 @@ export const CoreHub: React.FC<CoreHubProps> = ({
         /* ReadingAids (feature 49): progress bar + back-to-top around the long read */
         <ReadingAids>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-          {/* Summary card, then sections — DSAHub's theory view, applied to a subject */}
+          {/* Summary card, then sections - DSAHub's theory view, applied to a subject */}
           <div className="glass animate-in" style={{ padding: '2rem', borderRadius: '16px', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             <h2 style={{ fontSize: '1.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'hsl(var(--secondary))' }}>
               <BookOpen size={24} />
@@ -447,9 +447,9 @@ export const CoreHub: React.FC<CoreHubProps> = ({
 
           {/* Collapsible per-section (feature 49): CollapsibleSection reproduces the
               exact glass-card + h3 header this block had. Collapse state is
-              session-only useState by design — a fresh visit starts fully open. */}
+              session-only useState by design - a fresh visit starts fully open. */}
           {subject.sections.map((section, idx) => (
-            /* [discover] data-theory-section — ⌘K Theory hits scroll here */
+            /* [discover] data-theory-section - ⌘K Theory hits scroll here */
             <div key={idx} data-theory-section={idx}>
               <CollapsibleSection title={section.title}>
               <FencedProse text={section.content} />
@@ -461,7 +461,7 @@ export const CoreHub: React.FC<CoreHubProps> = ({
                   learner has already drawn from the section it belongs to. */}
               <FigureBlock figKey={`${subject.id}:${section.title}:${idx}`} />
               {/* Structured board (box/arrow/label), not the DSA sheet's freehand
-                  pad — an HLD chapter is architecture, not a pointer diagram. */}
+                  pad - an HLD chapter is architecture, not a pointer diagram. */}
               {(subject.id === 'hld-blocks' || subject.id === 'hld-cases') && (
                 <SystemDesignBoard sectionKey={`${subject.id}-${idx}`} />
               )}
@@ -479,7 +479,7 @@ export const CoreHub: React.FC<CoreHubProps> = ({
           {/* Recall-first: the answer is hidden so the learner commits to one out loud
               first. Reading answers feels like studying; retrieving them is studying. */}
           <p style={{ fontSize: '0.85rem', color: 'hsl(var(--text-muted))' }}>
-            Answer each question out loud before opening it — the reveal is for checking
+            Answer each question out loud before opening it - the reveal is for checking
             yourself, not for reading first.
           </p>
           <div className="stagger" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
@@ -520,7 +520,7 @@ export const CoreHub: React.FC<CoreHubProps> = ({
                       }}
                     >
                       <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
-                        {/* ReadAloud gets prose only — an ASCII diagram spoken aloud is noise */}
+                        {/* ReadAloud gets prose only - an ASCII diagram spoken aloud is noise */}
                         <ReadAloud text={speakable(qa.a)} label={`the answer to "${qa.q}"`} />
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <FencedProse text={qa.a} />
@@ -551,7 +551,7 @@ export const CoreHub: React.FC<CoreHubProps> = ({
 
       {subTab === 'cards' && (
         <div className="no-print" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-          {/* Deck stats — same ledger vocabulary as the Stats tab */}
+          {/* Deck stats - same ledger vocabulary as the Stats tab */}
           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
             <StatChip value={deckStats.due} label="due today" hue="medium" />
             <StatChip value={deckStats.fresh} label="new" hue="secondary" />
@@ -560,7 +560,7 @@ export const CoreHub: React.FC<CoreHubProps> = ({
           </div>
 
           {currentId && currentCard ? (
-            /* key={currentId} remounts the card so animate-in replays per card —
+            /* key={currentId} remounts the card so animate-in replays per card -
                prefers-reduced-motion flattens it via the global CSS block. */
             <div
               key={currentId}
@@ -592,7 +592,7 @@ export const CoreHub: React.FC<CoreHubProps> = ({
               {!showBack ? (
                 <>
                   <p style={{ fontSize: '0.8rem', color: 'hsl(var(--text-muted))' }}>
-                    Say it before you flip — recognising the back is not the same as recalling it.
+                    Say it before you flip - recognising the back is not the same as recalling it.
                   </p>
                   <button
                     type="button"
@@ -614,7 +614,7 @@ export const CoreHub: React.FC<CoreHubProps> = ({
                   >
                     <GlossaryText text={currentCard.back} />
                   </div>
-                  {/* Grading is the only exit — flipping never schedules anything */}
+                  {/* Grading is the only exit - flipping never schedules anything */}
                   <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
                     {GRADES.map(g => (
                       <button
@@ -645,7 +645,7 @@ export const CoreHub: React.FC<CoreHubProps> = ({
             </div>
           ) : (
             /* Session over (or nothing to do). New cards only mix in AFTER due ones,
-               and only up to the cap — "keep going" is the learner's explicit opt-in
+               and only up to the cap - "keep going" is the learner's explicit opt-in
                for more new material today. */
             <div
               className="glass animate-in"
@@ -662,7 +662,7 @@ export const CoreHub: React.FC<CoreHubProps> = ({
                 {freshBeyondQueue > 0
                   ? `${freshBeyondQueue} new card${freshBeyondQueue === 1 ? '' : 's'} ${freshBeyondQueue === 1 ? 'is' : 'are'} waiting beyond today's cap of ${NEW_PER_SESSION}.`
                   : nextDueDays !== null
-                    ? `The next card comes back in ${nextDueDays} day${nextDueDays === 1 ? '' : 's'} — that gap is the schedule working, not a reason to re-cram.`
+                    ? `The next card comes back in ${nextDueDays} day${nextDueDays === 1 ? '' : 's'} - that gap is the schedule working, not a reason to re-cram.`
                     : 'Every card in this deck is scheduled. Come back when the pills show a due badge.'}
               </p>
               <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
@@ -682,7 +682,7 @@ export const CoreHub: React.FC<CoreHubProps> = ({
         </div>
       )}
 
-      {/* Print-only paper deck (feature 50) — revealed by the "Print flashcards"
+      {/* Print-only paper deck (feature 50) - revealed by the "Print flashcards"
           button's data-print="cards" stamp; invisible on screen and in normal print. */}
       <FlashcardSheet subject={subject} />
     </div>

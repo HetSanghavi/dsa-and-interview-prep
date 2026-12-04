@@ -3,12 +3,12 @@ import { CheckSquare, ClipboardCheck, RotateCcw, Square } from 'lucide-react';
 import { readJson, writeJson } from '../utils/persistence';
 
 /**
- * Interview-day checklist — the night-before ritual, written down once.
+ * Interview-day checklist - the night-before ritual, written down once.
  *
  * The day before an interview is exactly when working memory is worst, and the
  * failures this list prevents (dead mic, unslept brain, no questions to ask) cost
  * more than any algorithm gap. It lives on Stats next to the Story bank because
- * "re-read your STAR stories" is one of its items — the two cards are one ritual.
+ * "re-read your STAR stories" is one of its items - the two cards are one ritual.
  *
  * Ticks persist under 'checklist-state' (in backup.ts's APP_KEY) together with the
  * questions-to-ask text. "New interview" clears only the ticks: your questions to
@@ -32,15 +32,15 @@ const isState = (v: unknown): v is ChecklistState => {
   );
 };
 
-/** Item ids are the persistence contract — append new items, never rename ids. */
+/** Item ids are the persistence contract - append new items, never rename ids. */
 const SECTIONS: { title: string; items: { id: string; label: string }[] }[] = [
   {
     title: 'The night before',
     items: [
-      { id: 'sleep', label: 'Protect 7+ hours of sleep — a tired brain drops the invariant mid-sentence' },
+      { id: 'sleep', label: 'Protect 7+ hours of sleep - a tired brain drops the invariant mid-sentence' },
       { id: 'star', label: 'Re-read your STAR stories once, out loud (the Story bank card is on this page)' },
       { id: 'logistics', label: 'Confirm time, timezone, format, and who is interviewing you' },
-      { id: 'warm', label: 'Skim two bookmarked problems — warm the patterns, do not cram new ones' },
+      { id: 'warm', label: 'Skim two bookmarked problems - warm the patterns, do not cram new ones' },
     ],
   },
   {
@@ -99,7 +99,7 @@ export const InterviewChecklist: React.FC = () => {
       </div>
 
       <p style={{ fontSize: '0.8rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.55 }}>
-        The failures this list prevents cost more than any algorithm gap — and they all
+        The failures this list prevents cost more than any algorithm gap - and they all
         happen the day you're too keyed-up to remember them.
       </p>
 
@@ -153,19 +153,19 @@ export const InterviewChecklist: React.FC = () => {
           }}
         />
         <span style={{ fontSize: '0.68rem', color: 'hsl(var(--text-muted))' }}>
-          "No questions" reads as no interest — walking in with two beats improvising one.
+          "No questions" reads as no interest - walking in with two beats improvising one.
         </span>
       </div>
 
       <div>
-        {/* Clears ticks only — the questions list is meant to be reused and sharpened */}
+        {/* Clears ticks only - the questions list is meant to be reused and sharpened */}
         <button
           type="button"
           className="btn btn-secondary"
           style={{ padding: '0.45rem 0.9rem', fontSize: '0.78rem' }}
           onClick={() => save({ ...state, ticks: {} })}
         >
-          <RotateCcw size={13} /> New interview — untick everything
+          <RotateCcw size={13} /> New interview - untick everything
         </button>
       </div>
     </div>

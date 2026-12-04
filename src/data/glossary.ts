@@ -1,7 +1,7 @@
 /**
  * Plain-language definitions for every technical term the site's prose leans on.
  *
- * The content audit found the writing repeatedly uses jargon it never introduces —
+ * The content audit found the writing repeatedly uses jargon it never introduces -
  * "invariant" alone appears 100+ times with no definition anywhere. The reader this
  * site serves is switching careers and studying alone; a term they cannot look up
  * in-place is a wall, not a vocabulary lesson. These definitions surface as hover
@@ -23,7 +23,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'invariant',
     aliases: ['invariants', 'loop invariant'],
     definition:
-      'Something that stays true at every step of an algorithm, no matter how many steps have run — e.g. "everything left of the write pointer is already sorted". If you can name the invariant and show each step preserves it, you have proved the algorithm correct.',
+      'Something that stays true at every step of an algorithm, no matter how many steps have run - e.g. "everything left of the write pointer is already sorted". If you can name the invariant and show each step preserves it, you have proved the algorithm correct.',
   },
   {
     term: 'amortized',
@@ -35,7 +35,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'monotonic stack',
     aliases: ['monotonic deque', 'monotonic'],
     definition:
-      'A stack you keep sorted by popping anything that would break the order before pushing. Each element is pushed and popped at most once, so a whole scan stays O(n) — the standard tool for "nearest greater/smaller element" questions.',
+      'A stack you keep sorted by popping anything that would break the order before pushing. Each element is pushed and popped at most once, so a whole scan stays O(n) - the standard tool for "nearest greater/smaller element" questions.',
   },
   {
     term: 'memoization',
@@ -53,7 +53,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'in-place',
     aliases: ['in place'],
     definition:
-      'Modifying the input structure itself instead of building a new one, using at most O(1) extra memory. The trade: you save space but destroy the original — callers who still need it will be surprised.',
+      'Modifying the input structure itself instead of building a new one, using at most O(1) extra memory. The trade: you save space but destroy the original - callers who still need it will be surprised.',
   },
   {
     term: 'stable sort',
@@ -65,13 +65,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'sentinel',
     aliases: ['sentinel value', 'dummy node', 'dummy head'],
     definition:
-      'An extra fake value or node added so edge cases stop being special — a dummy head means "insert at the front" uses the same code as "insert in the middle". The risk: a sentinel chosen from real data\'s possible values can collide with it.',
+      'An extra fake value or node added so edge cases stop being special - a dummy head means "insert at the front" uses the same code as "insert in the middle". The risk: a sentinel chosen from real data\'s possible values can collide with it.',
   },
   {
     term: 'adjacency list',
     aliases: ['adjacency lists', 'adjacency matrix'],
     definition:
-      'The standard way to store a graph: for each node, a list of its neighbours. For V nodes and E edges it costs O(V+E) space, versus O(V²) for a full matrix — which is why sparse graphs always use lists.',
+      'The standard way to store a graph: for each node, a list of its neighbours. For V nodes and E edges it costs O(V+E) space, versus O(V²) for a full matrix - which is why sparse graphs always use lists.',
   },
   {
     term: 'relax',
@@ -89,7 +89,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'MSB',
     aliases: ['most significant bit', 'msb-first'],
     definition:
-      'The most significant bit — the leftmost, highest-value bit of a number. XOR-maximisation tricks work MSB-first because winning a higher bit outweighs every bit below it combined.',
+      'The most significant bit - the leftmost, highest-value bit of a number. XOR-maximisation tricks work MSB-first because winning a higher bit outweighs every bit below it combined.',
   },
   {
     term: 'LPS array',
@@ -101,19 +101,19 @@ export const glossary: GlossaryEntry[] = [
     term: 'pruning',
     aliases: ['prune', 'pruned', 'branch and bound'],
     definition:
-      'Cutting off a branch of a search the moment you can prove nothing down there can be a valid answer — e.g. stopping a combination search once the running sum exceeds the target. Same answers, far fewer paths walked.',
+      'Cutting off a branch of a search the moment you can prove nothing down there can be a valid answer - e.g. stopping a combination search once the running sum exceeds the target. Same answers, far fewer paths walked.',
   },
   {
     term: 'base case',
     aliases: ['base cases'],
     definition:
-      'The input a recursion answers directly without calling itself — an empty list, a null node, zero remaining. Every recursion is "base case + how to shrink toward it"; a missing or wrong base case is the most common recursion bug.',
+      'The input a recursion answers directly without calling itself - an empty list, a null node, zero remaining. Every recursion is "base case + how to shrink toward it"; a missing or wrong base case is the most common recursion bug.',
   },
   {
     term: 'call stack',
     aliases: ['recursion depth', 'stack frame', 'stack overflow'],
     definition:
-      'Where the language keeps track of every function call that has started but not finished. Each nested call adds a frame; recurse 100,000 deep and you exhaust it — which is why deep recursions get rewritten with an explicit stack.',
+      'Where the language keeps track of every function call that has started but not finished. Each nested call adds a frame; recurse 100,000 deep and you exhaust it - which is why deep recursions get rewritten with an explicit stack.',
   },
   {
     term: 'hash collision',
@@ -125,7 +125,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'topological order',
     aliases: ['topological sort', 'topo sort', 'toposort'],
     definition:
-      'An ordering of a dependency graph where every arrow points forward — prerequisites before the things that need them. Only possible when there is no cycle, which is why topological sort doubles as a cycle detector.',
+      'An ordering of a dependency graph where every arrow points forward - prerequisites before the things that need them. Only possible when there is no cycle, which is why topological sort doubles as a cycle detector.',
   },
   {
     term: 'DAG',
@@ -143,13 +143,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'heap property',
     aliases: ['min-heap', 'max-heap', 'priority queue'],
     definition:
-      'In a min-heap, every parent is ≤ its children, so the smallest element is always on top — found in O(1), removed in O(log n). A priority queue is the abstract "always give me the best item next", and a heap is its standard implementation.',
+      'In a min-heap, every parent is ≤ its children, so the smallest element is always on top - found in O(1), removed in O(log n). A priority queue is the abstract "always give me the best item next", and a heap is its standard implementation.',
   },
   {
     term: 'binary search on answer',
     aliases: ['search on answer', 'parametric search'],
     definition:
-      'Binary searching the answer\'s value rather than a position in an array. Works when "could the answer be at most X?" is a yes/no question that flips exactly once as X grows — find the flip point and you have the optimum.',
+      'Binary searching the answer\'s value rather than a position in an array. Works when "could the answer be at most X?" is a yes/no question that flips exactly once as X grows - find the flip point and you have the optimum.',
   },
   {
     term: 'prefix sum',
@@ -161,7 +161,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'two pointers',
     aliases: ['two-pointer', 'two pointer'],
     definition:
-      'Two indices walking the same data under a rule that guarantees nothing valid is skipped — usually one from each end, or a slow writer chased by a fast reader. The proof obligation is always the same sentence: "moving this pointer cannot skip an answer because …".',
+      'Two indices walking the same data under a rule that guarantees nothing valid is skipped - usually one from each end, or a slow writer chased by a fast reader. The proof obligation is always the same sentence: "moving this pointer cannot skip an answer because …".',
   },
   {
     term: 'sliding window',
@@ -179,13 +179,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'level-order',
     aliases: ['level order', 'breadth-first', 'bfs'],
     definition:
-      'Visiting a tree or graph one layer at a time — everything at distance 1, then distance 2, and so on — using a queue. In unweighted graphs the first time BFS reaches a node is provably via a shortest path.',
+      'Visiting a tree or graph one layer at a time - everything at distance 1, then distance 2, and so on - using a queue. In unweighted graphs the first time BFS reaches a node is provably via a shortest path.',
   },
   {
     term: 'subarray vs subsequence',
     aliases: ['subarray', 'subsequence', 'substring'],
     definition:
-      'A subarray (or substring) is contiguous — you cut one block out. A subsequence keeps the original order but may skip elements. [2,4] is a subsequence of [2,3,4] but not a subarray; the distinction changes which techniques apply.',
+      'A subarray (or substring) is contiguous - you cut one block out. A subsequence keeps the original order but may skip elements. [2,4] is a subsequence of [2,3,4] but not a subarray; the distinction changes which techniques apply.',
   },
   {
     term: 'lazy deletion',
@@ -197,7 +197,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'canonical coin system',
     aliases: ['canonical'],
     definition:
-      'A coin system where the greedy strategy (always take the biggest coin that fits) provably yields the fewest coins — US and Indian denominations qualify. There is no eyeball test for it: [1, 5, 11] looks fine and fails at 15 (11+1+1+1+1 vs 5+5+5).',
+      'A coin system where the greedy strategy (always take the biggest coin that fits) provably yields the fewest coins - US and Indian denominations qualify. There is no eyeball test for it: [1, 5, 11] looks fine and fails at 15 (11+1+1+1+1 vs 5+5+5).',
   },
   {
     term: 'asymptotic complexity',
@@ -209,7 +209,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'worst case',
     aliases: ['average case', 'expected time'],
     definition:
-      'The most an algorithm can cost over any input of a given size. "Expected" or "average" cost describes typical inputs — hash maps are expected O(1) but a worst case of colliding keys degrades them, which is why guarantees matter in interviews.',
+      'The most an algorithm can cost over any input of a given size. "Expected" or "average" cost describes typical inputs - hash maps are expected O(1) but a worst case of colliding keys degrades them, which is why guarantees matter in interviews.',
   },
   {
     term: 'divide and conquer',
@@ -233,7 +233,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'rolling hash',
     aliases: ['rabin-karp hash', 'polynomial hash'],
     definition:
-      'A hash of a window that can be updated in O(1) when the window slides one character — subtract the outgoing character\'s contribution, multiply, add the incoming one. Powers Rabin-Karp string search.',
+      'A hash of a window that can be updated in O(1) when the window slides one character - subtract the outgoing character\'s contribution, multiply, add the incoming one. Powers Rabin-Karp string search.',
   },
   {
     term: 'kadane',
@@ -245,19 +245,19 @@ export const glossary: GlossaryEntry[] = [
     term: 'matrix traversal',
     aliases: ['grid traversal', 'flood fill'],
     definition:
-      'Walking a 2-D grid cell by cell, usually with a direction array like [(0,1),(1,0),(0,-1),(-1,0)] for the four neighbours. Flood fill is BFS/DFS from a cell across same-valued neighbours — Number of Islands is the classic.',
+      'Walking a 2-D grid cell by cell, usually with a direction array like [(0,1),(1,0),(0,-1),(-1,0)] for the four neighbours. Flood fill is BFS/DFS from a cell across same-valued neighbours - Number of Islands is the classic.',
   },
   {
     term: 'tie-breaking',
     aliases: ['tie break', 'tiebreak'],
     definition:
-      'The rule for choosing between equally-good options — smallest index, alphabetical, earliest deadline. Problems often hide the real difficulty here: the algorithm is easy, and the stated tie-break is what forces a particular data structure.',
+      'The rule for choosing between equally-good options - smallest index, alphabetical, earliest deadline. Problems often hide the real difficulty here: the algorithm is easy, and the stated tie-break is what forces a particular data structure.',
   },
   {
     term: 'greedy',
     aliases: ['greedy choice', 'exchange argument'],
     definition:
-      'Taking the locally best option at each step and never reconsidering. Fast, but only correct when a proof (usually an exchange argument: "any optimal solution can be reshaped to start with the greedy choice without getting worse") backs it — greedy without a proof is a guess.',
+      'Taking the locally best option at each step and never reconsidering. Fast, but only correct when a proof (usually an exchange argument: "any optimal solution can be reshaped to start with the greedy choice without getting worse") backs it - greedy without a proof is a guess.',
   },
 ];
 

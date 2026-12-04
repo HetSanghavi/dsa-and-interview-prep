@@ -15,8 +15,8 @@ interface SolutionsTabProps {
 /**
  * Leaner than Editorial on purpose: just each approach's name, complexity, and
  * code via LanguagePicker (Python and Java run; C++ and JavaScript are read-only
- * ports — see LanguagePicker.tsx for why). Intuition/algorithm prose lives in the
- * Editorial tab instead. Shares the exact same reveal gate as Editorial —
+ * ports - see LanguagePicker.tsx for why). Intuition/algorithm prose lives in the
+ * Editorial tab instead. Shares the exact same reveal gate as Editorial -
  * ProblemViewer owns the single `approachesRevealed` state.
  */
 export const SolutionsTab: React.FC<SolutionsTabProps> = ({ question, approachesRevealed, onReveal, plan, onPlanChange }) => {

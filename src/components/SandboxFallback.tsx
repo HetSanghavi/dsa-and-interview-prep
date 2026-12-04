@@ -6,7 +6,7 @@ interface SandboxFallbackProps {
 }
 
 /**
- * No pre-coded approaches for this question yet — shown by both the Editorial
+ * No pre-coded approaches for this question yet - shown by both the Editorial
  * and Solutions tabs (neither has anything else to offer), same fallback the
  * old single "Approaches" section used to render in place of the gate.
  */

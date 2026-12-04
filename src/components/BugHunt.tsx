@@ -14,7 +14,7 @@ interface BugHuntProps {
 }
 
 /**
- * Debug this — the interview skill nobody rehearses.
+ * Debug this - the interview skill nobody rehearses.
  *
  * Writing code from scratch and repairing code that ALMOST works are different
  * muscles, and interviews increasingly test the second one ("here's a teammate's PR,
@@ -23,7 +23,7 @@ interface BugHuntProps {
  * with the same assertions that grade your own attempts.
  *
  * The reveal (what the bug was, and a diff against the intended fix) is earned by a
- * green run — but a "show me" escape hatch always exists, because being stuck forever
+ * green run - but a "show me" escape hatch always exists, because being stuck forever
  * teaches less than reading the answer does.
  */
 
@@ -36,7 +36,7 @@ interface BugEntry {
   bugKind: string;
 }
 
-// bugHunt.json is generated content — runtime-validate each entry so a half-shipped
+// bugHunt.json is generated content - runtime-validate each entry so a half-shipped
 // or hand-edited file degrades to "no panel on this question", never to a crash.
 const isBugEntry = (v: unknown): v is BugEntry => {
   if (!v || typeof v !== 'object') return false;
@@ -64,12 +64,12 @@ export const BugHunt: React.FC<BugHuntProps> = ({ question }) => {
   const [result, setResult] = useState<Awaited<ReturnType<typeof runPython>> | null>(null);
   const [hintShown, setHintShown] = useState(false);
   const [surrendered, setSurrendered] = useState(false);
-  // Failed graded runs so far — the free line-nudges below stay locked until the
+  // Failed graded runs so far - the free line-nudges below stay locked until the
   // SECOND miss, because the heuristics can land exactly on the planted bug and a
   // first-try spoiler would gut the hunt. Two misses = stuck enough that a pointer
   // beats frustration.
   const [failCount, setFailCount] = useState(0);
-  // Guards a slow run finishing after the viewer swapped questions — without it the
+  // Guards a slow run finishing after the viewer swapped questions - without it the
   // old question's verdict lands on the new one (same idiom as PythonPlayground).
   const liveQuestion = useRef(question.id);
 
@@ -84,7 +84,7 @@ export const BugHunt: React.FC<BugHuntProps> = ({ question }) => {
     setStatus('');
   }, [question.id, entry]);
 
-  if (!entry) return null; // no planted bug for this question — the panel simply isn't
+  if (!entry) return null; // no planted bug for this question - the panel simply isn't
 
   const persist = (next: string) => {
     setCode(next);
@@ -94,7 +94,7 @@ export const BugHunt: React.FC<BugHuntProps> = ({ question }) => {
   const execute = async () => {
     setRunning(true);
     setResult(null);
-    // Static message only — the live onPyodideProgress callback slot is single-owner
+    // Static message only - the live onPyodideProgress callback slot is single-owner
     // and belongs to the playground on this same page; stealing it would mute it.
     if (!isPyodideReady()) setStatus('Downloading Python (about 10 MB, one time)…');
     const ranFor = question.id;
@@ -106,12 +106,12 @@ export const BugHunt: React.FC<BugHuntProps> = ({ question }) => {
     setRunning(false);
   };
 
-  /** Tab indents, Cmd/Ctrl+Enter runs — the same editor manners as the playground,
+  /** Tab indents, Cmd/Ctrl+Enter runs - the same editor manners as the playground,
    *  literally: the indent itself is the playground's helper, so a repair here can
    *  never behave differently from an attempt there. */
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Tab') {
-      // Shift+Tab must keep moving focus OUT — capturing it too would be a keyboard trap.
+      // Shift+Tab must keep moving focus OUT - capturing it too would be a keyboard trap.
       if (e.shiftKey) return;
       e.preventDefault();
       const el = e.currentTarget;
@@ -130,7 +130,7 @@ export const BugHunt: React.FC<BugHuntProps> = ({ question }) => {
 
   const banner =
     passed === true
-      ? { bg: 'hsl(var(--easy) / 0.12)', border: 'hsl(var(--easy))', icon: <Check size={16} />, text: 'Fixed — the same tests that failed the buggy version now pass.' }
+      ? { bg: 'hsl(var(--easy) / 0.12)', border: 'hsl(var(--easy))', icon: <Check size={16} />, text: 'Fixed - the same tests that failed the buggy version now pass.' }
       : passed === false
         ? { bg: 'hsl(var(--hard) / 0.12)', border: 'hsl(var(--hard))', icon: <X size={16} />, text: 'Still broken. The assertion that caught it is below.' }
         : null;
@@ -153,7 +153,7 @@ export const BugHunt: React.FC<BugHuntProps> = ({ question }) => {
             <p style={{ fontSize: '0.78rem', color: 'hsl(var(--text-muted))' }}>
               {graded
                 ? 'This is the reference solution with a single real defect. Find it, fix it, prove it with the tests.'
-                : 'This is the reference solution with a single real defect. No shipped tests here — run it, reason, then compare against the fix.'}
+                : 'This is the reference solution with a single real defect. No shipped tests here - run it, reason, then compare against the fix.'}
             </p>
           </div>
           <button
@@ -182,7 +182,7 @@ export const BugHunt: React.FC<BugHuntProps> = ({ question }) => {
 
         <div style={{ padding: '1.25rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
           {/* CodeEditor instead of the bare textarea it replaced: the nudges below say
-              "line N", which is only followable with a gutter — and a repair deserves
+              "line N", which is only followable with a gutter - and a repair deserves
               the same editor manners (live highlight, auto-indent, the shared font
               size) as the playground above it. */}
           <CodeEditor
@@ -190,7 +190,7 @@ export const BugHunt: React.FC<BugHuntProps> = ({ question }) => {
             onChange={persist}
             onKeyDown={handleKeyDown}
             rows={Math.min(24, Math.max(10, code.split('\n').length + 2))}
-            ariaLabel="The buggy solution — edit it until the tests pass"
+            ariaLabel="The buggy solution - edit it until the tests pass"
           />
 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
@@ -246,7 +246,7 @@ export const BugHunt: React.FC<BugHuntProps> = ({ question }) => {
           )}
 
           {/* Feature 13, gated: free static nudges only once the hunt has genuinely
-              stalled (second failed check onwards) — see the failCount comment above. */}
+              stalled (second failed check onwards) - see the failCount comment above. */}
           {passed === false && failCount >= 2 && <LineNudges code={code} />}
 
           {result && (result.error || result.failedAssertion || result.stdout) && (
@@ -294,10 +294,10 @@ export const BugHunt: React.FC<BugHuntProps> = ({ question }) => {
                   {entry.bugExplanation}
                 </p>
               </div>
-              {/* Your repair vs the intended fix — two correct repairs can differ, and
+              {/* Your repair vs the intended fix - two correct repairs can differ, and
                   the diff is where you see whether yours was the surgical one. */}
               <SolutionDiff
-              caption="Green is your edit, violet is the shipped fix. If your version passes the tests it is ALSO a valid repair — the diff shows the reference, not the only answer." learnerCode={code} solutionCode={entry.fixedCode} />
+              caption="Green is your edit, violet is the shipped fix. If your version passes the tests it is ALSO a valid repair - the diff shows the reference, not the only answer." learnerCode={code} solutionCode={entry.fixedCode} />
             </div>
           )}
         </div>

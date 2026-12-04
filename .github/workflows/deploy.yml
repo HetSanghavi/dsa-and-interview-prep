@@ -1,6 +1,6 @@
 # Builds the Vite site and publishes it to GitHub Pages.
 #
-# The custom domain lives in public/CNAME, which Vite copies verbatim into dist/ —
+# The custom domain lives in public/CNAME, which Vite copies verbatim into dist/ -
 # Pages reads it from the published artifact, so the domain survives every deploy
 # without having to be re-entered in the repository settings.
 name: Deploy to Pages

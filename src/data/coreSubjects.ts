@@ -1,9 +1,9 @@
 /**
- * Core CS content registry — the one place the seven theory JSONs meet the app.
+ * Core CS content registry - the one place the seven theory JSONs meet the app.
  *
  * Lands at: src/data/coreSubjects.ts  (JSON content files land at src/data/core/*.json)
  *
- * The JSON shape is enforced by the Python gate (validate_core.py) before merge —
+ * The JSON shape is enforced by the Python gate (validate_core.py) before merge -
  * section/answer/card minimums, and every embedded code block actually executed.
  * json-modules.d.ts declares all JSON imports as `any` on purpose (literal-typing
  * multi-MB content files cost minutes per cold build), so the interfaces below are
@@ -21,7 +21,7 @@ import idiomsJson from './core/idioms.json';
 
 export interface CoreSection {
   title: string;
-  /** Prose; may embed ```fenced ASCII diagrams``` — render fences as <pre>,
+  /** Prose; may embed ```fenced ASCII diagrams``` - render fences as <pre>,
    *  exactly like DSAHub's theory view. */
   content: string;
   /** Optional Python, already executed (with its asserts) by the validator. */
@@ -37,7 +37,7 @@ export interface CoreInterviewQA {
 /**
  * ORDER IS IDENTITY for flashcards: review ids are `core-<subjectId>-card-<index>`,
  * so a learner's grades live against the card's position in this array. Content
- * updates must APPEND new cards, never reorder or delete existing ones — otherwise
+ * updates must APPEND new cards, never reorder or delete existing ones - otherwise
  * every grade after the edit point silently attaches to the wrong card.
  */
 export interface CoreFlashcard {
@@ -55,7 +55,7 @@ export interface CoreSubjectContent {
 
 export interface CoreSubject extends CoreSubjectContent {
   /** Stable id. Flashcard review ids (`core-<id>-card-<index>`) are built from it
-   *  and persist in the shared reviewSchedule — renaming an id orphans every grade
+   *  and persist in the shared reviewSchedule - renaming an id orphans every grade
    *  a learner has recorded for that subject. Never rename; add new ids instead. */
   id: string;
   /** Short label for the pill row; `subject` from the JSON stays the long title. */
@@ -72,7 +72,7 @@ const load = (id: string, label: string, raw: CoreSubjectContent): CoreSubject =
 /**
  * Study order, not alphabetical order: OOP first because its vocabulary is what LLD
  * answers are graded in; then the classic screening trio (OS, DBMS, CN) that phone
- * screens actually ask; LLD once OOP is in hand; and the HLD pair last — building
+ * screens actually ask; LLD once OOP is in hand; and the HLD pair last - building
  * blocks before case studies, because a case study is just blocks composed under
  * constraints.
  */

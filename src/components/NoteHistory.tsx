@@ -4,10 +4,10 @@ import { readJson, writeJson } from '../utils/persistence';
 import { SolutionDiff } from './SolutionDiff';
 
 /**
- * Feature 32 — version history for the My Notes textarea.
+ * Feature 32 - version history for the My Notes textarea.
  *
  * Notes save on every keystroke, which means every editing session silently
- * OVERWRITES the last one — the insight you wrote three weeks ago is gone the
+ * OVERWRITES the last one - the insight you wrote three weeks ago is gone the
  * moment you start "just tidying" today. This module keeps the last few session
  * boundaries recoverable: when a keystroke arrives after five quiet minutes, the
  * text the previous session left behind is snapshotted first, capped at five
@@ -18,7 +18,7 @@ import { SolutionDiff } from './SolutionDiff';
  * is what should create a version. The cap keeps a heavily-edited note from
  * hoarding storage the playground attempts need.
  *
- * The dropdown shows each snapshot with a SolutionDiff against the current text —
+ * The dropdown shows each snapshot with a SolutionDiff against the current text -
  * reusing the playground's diff with an honest caption, because "what did I change
  * since then?" is exactly a two-version line diff.
  *
@@ -32,7 +32,7 @@ interface NoteVersion {
 }
 
 interface NoteHist {
-  /** Epoch ms of the last observed keystroke — what defines a "session gap". */
+  /** Epoch ms of the last observed keystroke - what defines a "session gap". */
   lastWrite: number;
   /** Newest first. */
   versions: NoteVersion[];
@@ -40,7 +40,7 @@ interface NoteHist {
 
 const KEY = (questionId: string) => `notehist-${questionId}`;
 const SESSION_GAP_MS = 5 * 60_000;
-/** lastWrite only needs 5-minute resolution — rewriting the whole blob (up to five
+/** lastWrite only needs 5-minute resolution - rewriting the whole blob (up to five
  *  note-sized texts) on EVERY keystroke would be storage churn for nothing, so the
  *  timestamp refresh is throttled. Worst case the gap is measured 30s short, which
  *  cannot flip a >5-minute decision the wrong way by more than that. */
@@ -61,7 +61,7 @@ const isHist = (v: unknown): v is NoteHist =>
  * Call on every notes keystroke, BEFORE the new value is stored, with the text the
  * textarea held until now. Snapshots that text when the previous keystroke was more
  * than five minutes ago (a new session is starting over old work); otherwise just
- * keeps the session clock warm. `force` is for restores — the note being replaced
+ * keeps the session clock warm. `force` is for restores - the note being replaced
  * is itself worth keeping, whatever the clock says.
  */
 export const maybeSnapshotNote = (questionId: string, prevText: string, force = false): void => {
@@ -85,7 +85,7 @@ export const maybeSnapshotNote = (questionId: string, prevText: string, force = 
 
 interface NoteHistoryProps {
   questionId: string;
-  /** What the textarea shows right now — the "yours" side of every diff. */
+  /** What the textarea shows right now - the "yours" side of every diff. */
   currentText: string;
   /** Put this text back in the textarea (and its storage key). The component
    *  snapshots the current text first, so a restore never destroys anything. */
@@ -126,14 +126,14 @@ export const NoteHistory: React.FC<NoteHistoryProps> = ({ questionId, currentTex
 
   const restore = (v: NoteVersion) => {
     // Force-snapshot the outgoing text first: restore must be an exchange, never
-    // a deletion. Cap still applies — five versions is the contract.
+    // a deletion. Cap still applies - five versions is the contract.
     maybeSnapshotNote(questionId, currentText, true);
     onRestore(v.text);
     close();
   };
 
   return (
-    /* Absolute-positioned panel anchored to a relative wrapper — it overlays the
+    /* Absolute-positioned panel anchored to a relative wrapper - it overlays the
        card content below, not the page, so it is NOT fixed and needs no
        data-floating-ui. Escape closes from anywhere inside. */
     <div
@@ -151,7 +151,7 @@ export const NoteHistory: React.FC<NoteHistoryProps> = ({ questionId, currentTex
         className="btn btn-secondary"
         style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', padding: '0.4rem 0.8rem', fontSize: '0.78rem' }}
         aria-expanded={open}
-        aria-label="Note history — earlier versions of this note"
+        aria-label="Note history - earlier versions of this note"
         title="Earlier versions of this note"
         onClick={toggle}
       >
@@ -190,7 +190,7 @@ export const NoteHistory: React.FC<NoteHistoryProps> = ({ questionId, currentTex
           {versions.length === 0 ? (
             <p style={{ fontSize: '0.78rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.6 }}>
               No older versions yet. A snapshot is taken automatically when you come
-              back to edit this note after five quiet minutes — the text your last
+              back to edit this note after five quiet minutes - the text your last
               session left behind is what gets kept.
             </p>
           ) : (
@@ -231,7 +231,7 @@ export const NoteHistory: React.FC<NoteHistoryProps> = ({ questionId, currentTex
                   </div>
                   {selected === i && (
                     /* SolutionDiff labels its sides "+ only in yours / − only in the
-                       reference" — the caption makes "the reference" honest here. */
+                       reference" - the caption makes "the reference" honest here. */
                     <SolutionDiff
                       learnerCode={currentText}
                       solutionCode={v.text}

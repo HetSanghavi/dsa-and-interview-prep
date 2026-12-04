@@ -6,7 +6,7 @@ import { readRecentQuestions } from '../utils/recentQuestions';
 import { todayISO } from '../utils/review';
 
 interface ContinueCardProps {
-  /** Jump straight to the problem's page — same handler the review queue uses. */
+  /** Jump straight to the problem's page - same handler the review queue uses. */
   onOpenDsaQuestion: (q: Question) => void;
 }
 
@@ -17,11 +17,11 @@ interface ContinueCardProps {
  *
  * Half of every study session is spent re-finding yesterday's stopping point;
  * this card deletes that half. It reads the 'recent-questions' trail that
- * ProblemViewer stamps on open — opened, not solved, because the problem you
+ * ProblemViewer stamps on open - opened, not solved, because the problem you
  * bailed on is precisely the one worth coming back to.
  */
 
-/** "today" / "yesterday" / "5d ago" — enough resolution for a trail. */
+/** "today" / "yesterday" / "5d ago" - enough resolution for a trail. */
 const agoLabel = (onISO: string): string => {
   const days = Math.round(
     (new Date(todayISO() + 'T00:00:00').getTime() - new Date(onISO + 'T00:00:00').getTime()) /
@@ -33,7 +33,7 @@ const agoLabel = (onISO: string): string => {
 export const ContinueCard: React.FC<ContinueCardProps> = ({ onOpenDsaQuestion }) => {
   const rows = useMemo(() => {
     const byId = new Map(dsaQuestions.map((q) => [q.id, q]));
-    // Stale ids (question removed in a data update) drop silently — a dead row
+    // Stale ids (question removed in a data update) drop silently - a dead row
     // that opens nothing would teach the learner not to trust the card.
     return readRecentQuestions()
       .flatMap((e) => {

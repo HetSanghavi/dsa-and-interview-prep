@@ -3,7 +3,7 @@ import { Sun } from 'lucide-react';
 import { readJson } from '../utils/persistence';
 
 interface TimeOfDayProps {
-  /** Bumped by Stats whenever the tab re-activates — cue to re-read storage. */
+  /** Bumped by Stats whenever the tab re-activates - cue to re-read storage. */
   refresh: number;
 }
 
@@ -15,7 +15,7 @@ interface TimeOfDayProps {
  * Three logs can carry epoch-ms timestamps: 'focus-log', 'resolve-log' (the
  * timed re-solve feature's log) and 'drill-log'. Most historical rows only
  * carry a DATE (focus-log's `on` is 'YYYY-MM-DD'; classic drill rows likewise),
- * and a date has no hour — so those rows are honestly excluded rather than
+ * and a date has no hour - so those rows are honestly excluded rather than
  * smeared across midnight. The card therefore starts life "collecting" and
  * fills in as timestamped writers (timed re-solves today, whatever stamps rows
  * tomorrow) produce data. All three logs are duck-typed the way utils/digest
@@ -28,13 +28,13 @@ interface TimeOfDayProps {
 
 const MIN_POINTS = 15;    // below this: collecting state, no chart
 const SMALL_SAMPLE = 30;  // below this: chart + explicit small-sample caveat
-const BAND_HOURS = 3;     // 8 bands of 3h — hour-level bars would be noise at these Ns
+const BAND_HOURS = 3;     // 8 bands of 3h - hour-level bars would be noise at these Ns
 
 const isUnknownArray = (v: unknown): v is unknown[] => Array.isArray(v);
 
 /** Epoch-ms timestamp, from whichever field the writer chose. Epoch ms only
  *  (> 10^10): a 10-digit epoch-seconds value would parse as 1970 and lie, and
- *  string dates carry no hour at all — both are rejected on purpose. */
+ *  string dates carry no hour at all - both are rejected on purpose. */
 const tsOf = (e: unknown): number | null => {
   if (!e || typeof e !== 'object') return null;
   const r = e as Record<string, unknown>;
@@ -108,7 +108,7 @@ export const TimeOfDay: React.FC<TimeOfDayProps> = ({ refresh }) => {
       const band = Math.floor(new Date(ts).getHours() / BAND_HOURS);
       // Weight: one per event plus one per quarter-hour of logged duration, so a
       // 90-minute focus block outweighs a 4-minute re-solve. Duration is capped
-      // at 3h per row — a clock that slept overnight in a background tab would
+      // at 3h per row - a clock that slept overnight in a background tab would
       // otherwise own the whole chart.
       const mins = Math.min(minutesOf(row), 180);
       bands[band].events += 1;
@@ -156,7 +156,7 @@ export const TimeOfDay: React.FC<TimeOfDayProps> = ({ refresh }) => {
       {data.points < MIN_POINTS ? (
         <p style={{ fontSize: '0.85rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.6 }}>
           Collecting the clock: <strong>{data.points} of {MIN_POINTS}</strong> timestamped
-          data points so far. Only rows that record an actual time of day count — timed
+          data points so far. Only rows that record an actual time of day count - timed
           re-solves do; older focus and drill rows carry just the date and are honestly
           left out. Keep working; this fills in on its own.
         </p>
@@ -175,7 +175,7 @@ export const TimeOfDay: React.FC<TimeOfDayProps> = ({ refresh }) => {
                 const yTop = i * ROW_H + (ROW_H - BAR_H) / 2;
                 const w = b.weight > 0 ? Math.max((b.weight / maxWeight) * BAR_MAX, 2) : 0;
                 const detail =
-                  `${bandLabel(i)} — ${b.events} event${b.events === 1 ? '' : 's'}` +
+                  `${bandLabel(i)} - ${b.events} event${b.events === 1 ? '' : 's'}` +
                   (b.minutes > 0 ? `, ~${Math.round(b.minutes)} min` : '');
                 return (
                   <g key={i}>
@@ -206,7 +206,7 @@ export const TimeOfDay: React.FC<TimeOfDayProps> = ({ refresh }) => {
                     >
                       {b.events > 0 ? `${b.events}×` : ''}
                     </text>
-                    {/* Full-row hit target — a 10px bar is not a hover target. */}
+                    {/* Full-row hit target - a 10px bar is not a hover target. */}
                     <rect x={0} y={i * ROW_H} width={CHART_W} height={ROW_H} fill="transparent">
                       <title>{detail}</title>
                     </rect>
@@ -230,10 +230,10 @@ export const TimeOfDay: React.FC<TimeOfDayProps> = ({ refresh }) => {
 
           <p style={{ fontSize: '0.68rem', color: 'hsl(var(--text-muted))', lineHeight: 1.5 }}>
             {data.points < SMALL_SAMPLE
-              ? `Small sample — ${data.points} timestamped rows. Read this as a hint, not a law.`
+              ? `Small sample - ${data.points} timestamped rows. Read this as a hint, not a law.`
               : `${data.points} timestamped rows across focus, re-solve and drill logs.`}
             {data.best === null &&
-              ' Not enough outcome-bearing rows to say when work goes BEST yet — this only ranks when it happens.'}
+              ' Not enough outcome-bearing rows to say when work goes BEST yet - this only ranks when it happens.'}
           </p>
         </>
       )}

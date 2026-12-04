@@ -32,7 +32,7 @@ import { OfferCalc } from './OfferCalc';
 
 interface StatsProps {
   solvedDsaIds: string[];
-  /** Jump to a problem's page — used by the daily three. */
+  /** Jump to a problem's page - used by the daily three. */
   onOpenQuestion: (q: Question) => void;
   /** True while the Stats tab is on screen. The panel stays mounted (App hides it
    *  with display:none so the focus timer survives navigation), so this flag is
@@ -41,7 +41,7 @@ interface StatsProps {
 }
 
 /**
- * The Stats tab — four charts and two habits, all fed by data the app already keeps.
+ * The Stats tab - four charts and two habits, all fed by data the app already keeps.
  *
  * None of these numbers exist for their own sake: the radar says where an
  * interviewer would hurt you, the heatmap says whether you actually show up, the
@@ -71,7 +71,7 @@ const TopicTimeChart: React.FC<{ log: FocusEntry[] }> = ({ log }) => {
     const byId = new Map(dsaQuestions.map((q) => [q.id, q]));
     const perTopic = new Map<string, number>();
     log.forEach((e) => {
-      // Minutes with no problem open still count — they were spent — but under an
+      // Minutes with no problem open still count - they were spent - but under an
       // honest label instead of being smeared over a topic they didn't touch.
       const topic = e.questionId ? byId.get(e.questionId)?.topic ?? 'No problem open' : 'No problem open';
       perTopic.set(topic, (perTopic.get(topic) ?? 0) + e.minutes);
@@ -121,9 +121,9 @@ const TopicTimeChart: React.FC<{ log: FocusEntry[] }> = ({ log }) => {
                 fill="hsl(var(--text-secondary))"
               >
                 {r.label.length > 20 ? `${r.label.slice(0, 19)}…` : r.label}
-                <title>{`${r.label} — ${fmtMinutes(r.minutes)}`}</title>
+                <title>{`${r.label} - ${fmtMinutes(r.minutes)}`}</title>
               </text>
-              {/* Track first, then the fill — the empty remainder keeps rows comparable. */}
+              {/* Track first, then the fill - the empty remainder keeps rows comparable. */}
               <rect x={LABEL_W} y={yTop} width={BAR_MAX} height={BAR_H} rx={4} fill="hsl(var(--bg-tertiary))" />
               <path d={roundedRightBar(LABEL_W, yTop, w, BAR_H)} fill="hsl(var(--accent))" />
               <text
@@ -136,7 +136,7 @@ const TopicTimeChart: React.FC<{ log: FocusEntry[] }> = ({ log }) => {
                 {fmtMinutes(r.minutes)}
               </text>
               <rect x={0} y={i * ROW_H} width={TT_W} height={ROW_H} fill="transparent">
-                <title>{`${r.label} — ${fmtMinutes(r.minutes)}`}</title>
+                <title>{`${r.label} - ${fmtMinutes(r.minutes)}`}</title>
               </rect>
             </g>
           );
@@ -150,7 +150,7 @@ const TopicTimeChart: React.FC<{ log: FocusEntry[] }> = ({ log }) => {
 
 export const Stats: React.FC<StatsProps> = ({ solvedDsaIds, onOpenQuestion, active }) => {
   // Reviews, study days and the focus log are written by OTHER screens while this
-  // one sits hidden. Re-read on every activation instead of subscribing — Stats is
+  // one sits hidden. Re-read on every activation instead of subscribing - Stats is
   // a report, not a live feed, and a re-read on open is always fresh enough.
   const [dataVersion, setDataVersion] = useState(0);
   useEffect(() => {
@@ -186,10 +186,10 @@ export const Stats: React.FC<StatsProps> = ({ solvedDsaIds, onOpenQuestion, acti
         <MasteryDecay reviews={reviews} />
         <ReviewForecast reviews={reviews} />
         <StudyHeatmap studyDays={studyDays} reviews={reviews} />
-        {/* Gamification row — badges, personal bests, a friend mirror and the
+        {/* Gamification row - badges, personal bests, a friend mirror and the
             celebration switch, all read-only over data the app already keeps.
             dataVersion re-reads them whenever the tab re-activates. NOTE: the
-            AchievementGallery is also the app-wide achievement watcher — Stats
+            AchievementGallery is also the app-wide achievement watcher - Stats
             staying mounted (display:none) is what keeps its listener alive. */}
         <AchievementGallery refresh={dataVersion} />
         <RecordsCard refresh={dataVersion} />
@@ -200,7 +200,7 @@ export const Stats: React.FC<StatsProps> = ({ solvedDsaIds, onOpenQuestion, acti
         <BookmarksHub onOpenQuestion={onOpenQuestion} refresh={dataVersion} />
         <NotesHub onOpenQuestion={onOpenQuestion} refresh={dataVersion} />
         <CelebrationCard />
-        {/* Measurement + honesty only — the meter migrates and deletes nothing. */}
+        {/* Measurement + honesty only - the meter migrates and deletes nothing. */}
         <StorageMeter active={active} />
         {/* Mounted inside the kept-alive Stats tree on purpose: the reminder's
             setTimeout chain survives tab switches along with the focus timer. */}
@@ -220,7 +220,7 @@ export const Stats: React.FC<StatsProps> = ({ solvedDsaIds, onOpenQuestion, acti
           <TopicTimeChart log={focusLog} />
         </div>
         {/* [learnsci] Calibration + error journal. BOTH double as app-wide
-            listeners (scoring predictions, appending failures) — Stats staying
+            listeners (scoring predictions, appending failures) - Stats staying
             mounted behind display:none is what keeps them hearing
             dsa:tests-passed / dsa:tests-failed from any problem page. */}
         <CalibrationCard refresh={dataVersion} />

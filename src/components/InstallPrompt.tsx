@@ -11,9 +11,9 @@ import { readText, writeText } from '../utils/persistence';
  * offer can sit quietly in the sidebar until the learner wants it.
  *
  * The card renders nothing when: no event was ever stashed (Safari and Firefox
- * simply never fire it, and an Install button that cannot prompt would be a lie —
+ * simply never fire it, and an Install button that cannot prompt would be a lie -
  * absence is the honest fallback for THIS feature), the app is already running
- * installed (display-mode: standalone — advertising the door you came in through),
+ * installed (display-mode: standalone - advertising the door you came in through),
  * or the learner dismissed it once ('install-dismissed': a "no" shouldn't need
  * repeating on every visit).
  */
@@ -33,7 +33,7 @@ const DISMISS_KEY = 'install-dismissed';
 
 export const InstallPrompt: React.FC<InstallPromptProps> = ({ deferred }) => {
   const [dismissed, setDismissed] = useState(() => readText(DISMISS_KEY) === '1');
-  // A prompt() event is single-use — once spent, the card must stop offering it.
+  // A prompt() event is single-use - once spent, the card must stop offering it.
   const [consumed, setConsumed] = useState(false);
   const [prompting, setPrompting] = useState(false);
 
@@ -59,11 +59,11 @@ export const InstallPrompt: React.FC<InstallPromptProps> = ({ deferred }) => {
       setPrompting(true);
       await deferred.prompt();
       const choice = await deferred.userChoice;
-      // Saying "no" in the browser's own dialog is a dismissal too — treat it
+      // Saying "no" in the browser's own dialog is a dismissal too - treat it
       // like the card's X instead of re-offering forever.
       if (choice.outcome === 'dismissed') dismiss();
     } catch {
-      // A stale or already-used event — nothing to do but stop offering it.
+      // A stale or already-used event - nothing to do but stop offering it.
     }
     setConsumed(true);
       setPrompting(false);

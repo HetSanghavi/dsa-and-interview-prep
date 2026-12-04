@@ -1255,7 +1255,7 @@ def bfsOfGraph(V: int, adj: List[List[int]]) -> List[int]:
         output: '[0,2,4,3,1]',
         explanation:
           "From 0 the neighbours are taken in the listed order 2, 3, 1. Going to 2 first reaches 4 through it, " +
-          'and only once that branch is exhausted does the walk come back for 3 and then 1 — depth first, so 4 ' +
+          'and only once that branch is exhausted does the walk come back for 3 and then 1 - depth first, so 4 ' +
           'is reported before either of them.'
       }
     ],
@@ -1730,7 +1730,7 @@ dsaQuestions.forEach(q => {
 
   // The audit pass writes execution-verified approach ladders (Brute -> Better -> Optimal)
   // into dsaSolutions.json. Many of those questions are ALSO defined inline above with a
-  // lone "Optimal", so the richer JSON version has to win — otherwise the brute-force
+  // lone "Optimal", so the richer JSON version has to win - otherwise the brute-force
   // progression the learner is meant to walk through never reaches the page.
   //
   // The guarded condition is trace safety, not provenance: `trace` line numbers index into
@@ -1753,7 +1753,7 @@ dsaQuestions.forEach(q => {
 
   // Many questions shipped with a stub statement that just told the reader to go read the
   // problem on LeetCode. The prose pass replaced those with a real description, so take the
-  // JSON version whenever it is the substantive one — length is a good enough proxy, and it
+  // JSON version whenever it is the substantive one - length is a good enough proxy, and it
   // keeps a hand-written inline statement from being clobbered by a shorter generated one.
   const statement: string | undefined = solved?.problemStatement;
   if (statement && statement.length > (q.problemStatement || '').length) {
@@ -1761,19 +1761,19 @@ dsaQuestions.forEach(q => {
   }
 });
 
-// "View in another language" ports (utils: LanguagePicker) — hand-translated and
+// "View in another language" ports (utils: LanguagePicker) - hand-translated and
 // execution-verified against the same assertions as the Python version. Java is
 // runnable in-app (see utils/javaRunner.ts); C++ and JavaScript stay read-only, so
 // their correctness rests entirely on that offline verification. Keyed by
 // question id here rather than living inline per-approach in dsaSolutions.json, since
 // only a starter batch is translated so far and this keeps that partial coverage in
 // one place instead of scattered across hundreds of approach objects. Attached to
-// the SAME approach the id was translated FROM — every entry here is a port of that
-// question's Optimal approach — after the audited-swap pass above has already
+// the SAME approach the id was translated FROM - every entry here is a port of that
+// question's Optimal approach - after the audited-swap pass above has already
 // decided which approach object is actually "Optimal" for this question.
 Object.entries(dsaCodeTranslationsJson as Record<string, Record<string, string>>).forEach(([id, translations]) => {
   const q = dsaQuestions.find(x => x.id === id);
-  if (!q) return; // a ported id that no longer matches a live question — skip, never throw
+  if (!q) return; // a ported id that no longer matches a live question - skip, never throw
   const optimal = q.approaches.find(a => a.name === 'Optimal') ?? q.approaches[q.approaches.length - 1];
   if (optimal) optimal.translations = translations;
 });

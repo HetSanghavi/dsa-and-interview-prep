@@ -1,11 +1,11 @@
 /**
- * Async peer review — a solution and a note folded into a URL, the same
+ * Async peer review - a solution and a note folded into a URL, the same
  * backend-free transport as utils/challenge.ts (#pr=base64url(json), never a
  * query string, never touching a server).
  *
  * Pramp and interviewing.io solve peer/mock review with a live, scheduled human on
  * the other end. This app has no accounts, no matching queue and no server to run
- * one — but "send a friend your code and a question, get their written feedback
+ * one - but "send a friend your code and a question, get their written feedback
  * back" doesn't need real-time matching, and a hash link is a message with no
  * inbox to build. A request link and a response link are the same shape,
  * disambiguated by `kind`, so one small module and one receiving component (see
@@ -14,7 +14,7 @@
 
 import { b64urlDecode, b64urlEncode } from './challenge';
 
-// Generous but not unbounded — a URL is still a message, not a file transfer.
+// Generous but not unbounded - a URL is still a message, not a file transfer.
 // ~5000 + ~2000 chars of raw text, once JSON-wrapped and base64-inflated by ~4/3,
 // lands well under the length every modern browser handles as a normal link.
 const CODE_CAP = 5000;
@@ -51,7 +51,7 @@ export const buildReviewRequestUrl = (questionTitle: string, code: string, note:
   return `${origin}${pathname}${search}#pr=${encoded}`;
 };
 
-/** The reply carries the original code back too — the friend reading it later
+/** The reply carries the original code back too - the friend reading it later
  *  shouldn't need the request link still open in another tab to have context. */
 export const buildReviewResponseUrl = (questionTitle: string, code: string, feedback: string): string | null => {
   const payload: ReviewResponse = {

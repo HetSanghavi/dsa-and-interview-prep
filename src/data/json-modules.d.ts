@@ -2,8 +2,8 @@
  * The content files (solutions, traces, theory) are several megabytes of JSON.
  *
  * With `resolveJsonModule` on, TypeScript parses each one and infers a full literal
- * type for it — every question title becomes a key, every code string a string
- * literal — which pushed a cold `tsc -b` past two minutes. Nothing benefits from
+ * type for it - every question title becomes a key, every code string a string
+ * literal - which pushed a cold `tsc -b` past two minutes. Nothing benefits from
  * that work: every import site immediately casts (`as any`, `as unknown as T`)
  * because the real shapes are declared as interfaces in the same file.
  *

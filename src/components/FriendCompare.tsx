@@ -3,7 +3,7 @@ import { Users, Upload, X } from 'lucide-react';
 import { dsaQuestions } from '../data/dsaQuestions';
 import { sqlQuestions } from '../data/sqlQuestions';
 import { readStringArray, readStudyMeta, STORAGE_KEYS } from '../utils/persistence';
-// parseBackup is the SAME validator the Dashboard's restore flow uses — one
+// parseBackup is the SAME validator the Dashboard's restore flow uses - one
 // definition of "a real backup from this app". The difference is what happens
 // next: restore writes localStorage, this component only ever reads the result.
 import { parseBackup } from '../utils/backup';
@@ -14,7 +14,7 @@ interface FriendCompareProps {
   refresh: number;
 }
 
-/** The friend's progress, decoded from their export — held in memory only. */
+/** The friend's progress, decoded from their export - held in memory only. */
 interface FriendData {
   solvedDsa: Set<string>;
   solvedSql: number;
@@ -23,7 +23,7 @@ interface FriendData {
 }
 
 const parseFriendFile = (raw: string): FriendData => {
-  // Throws on anything that isn't this app's backup — the caller turns that
+  // Throws on anything that isn't this app's backup - the caller turns that
   // into one honest sentence instead of a half-rendered comparison.
   const entries = new Map(parseBackup(raw));
   const readArr = (key: string): string[] => {
@@ -38,7 +38,7 @@ const parseFriendFile = (raw: string): FriendData => {
   try {
     const meta = JSON.parse(entries.get('studyMeta') ?? '{}') as { studyDays?: unknown };
     if (Array.isArray(meta.studyDays)) studyDays = meta.studyDays.filter((d): d is string => typeof d === 'string');
-  } catch { /* no streak data in this backup — 0 is the honest number */ }
+  } catch { /* no streak data in this backup - 0 is the honest number */ }
   let exportedOn: string | null = null;
   try {
     const top = JSON.parse(raw) as { exportedAt?: unknown };
@@ -56,7 +56,7 @@ const parseFriendFile = (raw: string): FriendData => {
  * Side-by-side comparison against a friend's exported progress file.
  *
  * READ-ONLY by construction: the file is parsed in memory, rendered, and thrown
- * away — no code path here touches localStorage writes, so there is nothing a
+ * away - no code path here touches localStorage writes, so there is nothing a
  * malformed (or malicious) file could overwrite. The restore flow on the
  * Dashboard exists for actually importing; this is a mirror, not a door.
  */
@@ -160,7 +160,7 @@ export const FriendCompare: React.FC<FriendCompareProps> = ({ refresh }) => {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
             <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'hsl(var(--text-secondary))' }}>
-              Pattern coverage — you (pink) vs them (cyan)
+              Pattern coverage - you (pink) vs them (cyan)
             </span>
             {patterns.map(([p, ids]) => {
               const myCount = ids.filter((id) => mine.solvedDsa.has(id)).length;
@@ -190,7 +190,7 @@ export const FriendCompare: React.FC<FriendCompareProps> = ({ refresh }) => {
         </div>
       )}
 
-      {/* The promise that makes handing a file over feel safe — kept loud on purpose. */}
+      {/* The promise that makes handing a file over feel safe - kept loud on purpose. */}
       <p
         style={{
           fontSize: '0.72rem', lineHeight: 1.5, color: 'hsl(var(--text-secondary))',
@@ -199,7 +199,7 @@ export const FriendCompare: React.FC<FriendCompareProps> = ({ refresh }) => {
         }}
       >
         <strong>Nothing is imported.</strong> Their file is read in memory for this comparison
-        only — your progress, notes and schedule are untouched. Restoring a backup is a separate,
+        only - your progress, notes and schedule are untouched. Restoring a backup is a separate,
         explicit flow on the Dashboard.
       </p>
 

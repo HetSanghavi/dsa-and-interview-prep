@@ -51,6 +51,7 @@ export const SQLHub: React.FC<SQLHubProps> = ({
 
       {/* Mode Switcher */}
       <div 
+        className="tab-strip"
         style={{
           display: 'flex',
           gap: '1.5rem',
@@ -137,7 +138,7 @@ export const SQLHub: React.FC<SQLHubProps> = ({
                       {theory.summary}
                     </p>
 
-                    {/* The diagram for this section, when one exists — keyed by the
+                    {/* The diagram for this section, when one exists - keyed by the
                         section's own title and position, same contract as the DSA and
                         Core CS hubs. */}
                     <FigureBlock figKey={`sql:${theory.title}:${theoryIdx}`} />
@@ -209,7 +210,7 @@ export const SQLHub: React.FC<SQLHubProps> = ({
             </div>
 
             {/* Select Filters */}
-            <div style={{ display: 'flex', gap: '0.75rem' }}>
+            <div className="filter-selects" style={{ display: 'flex', gap: '0.75rem' }}>
               <select
                 className="btn btn-secondary"
                 style={{ padding: '0.5rem 1.5rem', fontSize: '0.85rem' }}

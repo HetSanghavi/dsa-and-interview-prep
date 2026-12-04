@@ -30,7 +30,7 @@ interface EditorialTabProps {
  * recall that used to live in "Your Turn". All of it gives away information
  * about the solution, so all of it stays behind the same reveal gate.
  *
- * Raw solution code is deliberately NOT here — see SolutionsTab.tsx for the
+ * Raw solution code is deliberately NOT here - see SolutionsTab.tsx for the
  * leaner, code-first view. This tab is intuition + algorithm trace + drills.
  */
 export const EditorialTab: React.FC<EditorialTabProps> = ({
@@ -106,7 +106,7 @@ export const EditorialTab: React.FC<EditorialTabProps> = ({
           fix reads while the code it fixes is still fresh. Renders nothing when
           the title has no entries. */}
       <CommonMistakes title={question.title} />
-      {/* [learnsci] Why-chain — three chained whys while the mechanism they
+      {/* [learnsci] Why-chain - three chained whys while the mechanism they
           interrogate is still on screen. */}
       <WhyChain questionId={question.id} />
 
@@ -129,13 +129,13 @@ export const EditorialTab: React.FC<EditorialTabProps> = ({
         <FollowUpSim question={question} />
       </div>
 
-      {/* Debug-this — a planted bug in the reference solution, repaired under the
+      {/* Debug-this - a planted bug in the reference solution, repaired under the
           same tests. Renders nothing for questions without a bugHunt.json entry. */}
       <div className="no-print">
         <BugHunt question={question} />
       </div>
 
-      {/* Probe drill — three interviewer probes aimed at this question's primary
+      {/* Probe drill - three interviewer probes aimed at this question's primary
           PATTERN. Renders nothing when the probe bank doesn't cover the pattern. */}
       <div className="no-print">
         <ProbeDrill question={question} />

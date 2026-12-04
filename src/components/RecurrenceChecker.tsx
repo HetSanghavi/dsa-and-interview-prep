@@ -2,7 +2,7 @@ import React, { useId, useState } from 'react';
 import { Sigma } from 'lucide-react';
 
 /**
- * Recurrence checker — the master theorem, shown working instead of recited.
+ * Recurrence checker - the master theorem, shown working instead of recited.
  *
  * Lands at: src/components/RecurrenceChecker.tsx (mounted on the Stats tab,
  * directly under the Big-O growth explorer).
@@ -11,11 +11,11 @@ import { Sigma } from 'lucide-react';
  * but Karatsuba is n^1.585. The why is one number: r = a/b^k, the ratio between
  * the cost of a recursion-tree level and the level above it. This card takes
  * T(n) = a·T(n/b) + n^k, walks the tree argument step by step with the learner's
- * actual numbers substituted in, and only THEN names the case — the name is the
+ * actual numbers substituted in, and only THEN names the case - the name is the
  * conclusion, not the method. Pure client-side math; nothing persisted.
  */
 
-/** Tolerant float equality — log_b(a) for a=8, b=2 lands at 2.9999999999999996,
+/** Tolerant float equality - log_b(a) for a=8, b=2 lands at 2.9999999999999996,
  *  and calling that "case 3" instead of "= 3" would be a floating-point lie. */
 const near = (x: number, y: number) => Math.abs(x - y) < 1e-9;
 
@@ -49,9 +49,9 @@ const PRESETS: Preset[] = [
   { name: 'Tree traversal', a: 2, b: 2, k: 0, blurb: 'recurse into both halves, O(1) at each node' },
   { name: 'Quickselect (even splits)', a: 1, b: 2, k: 1, blurb: 'linear partition, then recurse into one half' },
   { name: 'Karatsuba multiply', a: 3, b: 2, k: 1, blurb: '3 half-size multiplies instead of 4, linear combine' },
-  { name: 'Schoolbook D&C multiply', a: 4, b: 2, k: 1, blurb: 'all 4 half-size multiplies — the one Karatsuba beat' },
+  { name: 'Schoolbook D&C multiply', a: 4, b: 2, k: 1, blurb: 'all 4 half-size multiplies - the one Karatsuba beat' },
   { name: 'Strassen matrix multiply', a: 7, b: 2, k: 2, blurb: '7 half-size multiplies plus n² additions' },
-  { name: 'Stooge sort', a: 3, b: 1.5, k: 0, blurb: 'three overlapping 2/3-size sorts — famously terrible' },
+  { name: 'Stooge sort', a: 3, b: 1.5, k: 0, blurb: 'three overlapping 2/3-size sorts - famously terrible' },
 ];
 
 interface Verdict {
@@ -78,11 +78,11 @@ const analyse = (a: number, b: number, k: number): Verdict => {
       c,
       r,
       caseNo: 2,
-      caseName: 'balanced — every level costs the same',
+      caseName: 'balanced - every level costs the same',
       bound: near(k, 0) ? 'log n' : `${powTxt(k)} log n`,
       why:
         'Each level does exactly the same total work as the one above it, and the tree is ' +
-        'log_b(n) levels deep — so the answer is one level’s cost times the number of levels.',
+        'log_b(n) levels deep - so the answer is one level’s cost times the number of levels.',
     };
   }
   if (r > 1) {
@@ -94,7 +94,7 @@ const analyse = (a: number, b: number, k: number): Verdict => {
       bound: powTxt(c),
       exact: near(c, Math.round(c)) ? undefined : `n^log_${fmtNum(b)}(${fmtNum(a)})`,
       why:
-        'Level costs grow geometrically going down, so the last level — the leaves — carries ' +
+        'Level costs grow geometrically going down, so the last level - the leaves - carries ' +
         'almost all of the total. Counting leaves is the whole analysis.',
     };
   }
@@ -106,7 +106,7 @@ const analyse = (a: number, b: number, k: number): Verdict => {
     bound: powTxt(k),
     why:
       'Level costs shrink geometrically going down, so the top call’s own work already ' +
-      'dominates the sum — recursion below it is a rounding error.',
+      'dominates the sum - recursion below it is a rounding error.',
   };
 };
 
@@ -141,9 +141,9 @@ export const RecurrenceChecker: React.FC = () => {
   if (aStr.trim() === '' || bStr.trim() === '' || kStr.trim() === '' || !Number.isFinite(a) || !Number.isFinite(b) || !Number.isFinite(k)) {
     problems.push('All three of a, b, k must be numbers.');
   } else {
-    if (a < 1) problems.push('a must be ≥ 1 — the recurrence needs at least one recursive call per level.');
-    if (b <= 1) problems.push('b must be > 1 — each call has to shrink the input, or the recursion never bottoms out.');
-    if (k < 0) problems.push('k must be ≥ 0 — negative-exponent driving work is outside this simple form.');
+    if (a < 1) problems.push('a must be ≥ 1 - the recurrence needs at least one recursive call per level.');
+    if (b <= 1) problems.push('b must be > 1 - each call has to shrink the input, or the recursion never bottoms out.');
+    if (k < 0) problems.push('k must be ≥ 0 - negative-exponent driving work is outside this simple form.');
   }
   const v = problems.length === 0 ? analyse(a, b, k) : null;
 
@@ -196,21 +196,21 @@ export const RecurrenceChecker: React.FC = () => {
               {v.caseNo === 1 && (
                 <>
                   Since <span style={mono}>r = {fmtNum(v.r)} &gt; 1</span> (equivalently{' '}
-                  <span style={mono}>c &gt; k</span>), the per-level costs form a GROWING geometric series — its sum is dominated
+                  <span style={mono}>c &gt; k</span>), the per-level costs form a GROWING geometric series - its sum is dominated
                   by the last term, the <span style={mono}>{powTxt(v.c)}</span> leaves doing O(1) work each.
                 </>
               )}
               {v.caseNo === 2 && (
                 <>
                   Since <span style={mono}>r = 1</span> (equivalently <span style={mono}>c = k</span>), every one of the{' '}
-                  <span style={mono}>Θ(log n)</span> levels costs the same <span style={mono}>{powTxt(k)}</span> — total = level
+                  <span style={mono}>Θ(log n)</span> levels costs the same <span style={mono}>{powTxt(k)}</span> - total = level
                   cost × level count.
                 </>
               )}
               {v.caseNo === 3 && (
                 <>
                   Since <span style={mono}>r = {fmtNum(v.r)} &lt; 1</span> (equivalently{' '}
-                  <span style={mono}>c &lt; k</span>), the per-level costs form a SHRINKING geometric series — its sum is
+                  <span style={mono}>c &lt; k</span>), the per-level costs form a SHRINKING geometric series - its sum is
                   dominated by the first term, the root&rsquo;s own <span style={mono}>{powTxt(k)}</span>. (The textbook&rsquo;s
                   &ldquo;regularity condition&rdquo; is automatic here: for f(n) = n^k it is exactly r &lt; 1.)
                 </>
@@ -235,16 +235,16 @@ export const RecurrenceChecker: React.FC = () => {
     >
       <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.15rem', fontWeight: 700 }}>
         <Sigma size={18} color="hsl(var(--secondary))" />
-        Recurrence checker — master theorem
+        Recurrence checker - master theorem
       </h3>
       <p style={{ fontSize: '0.78rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.55 }}>
         For divide-and-conquer recurrences of the shape{' '}
         <span style={{ ...mono, color: 'hsl(var(--text-primary))' }}>T(n) = a·T(n/b) + n^k</span>: type your{' '}
         <span style={mono}>a</span>, <span style={mono}>b</span>, <span style={mono}>k</span> or start from a classic, and read
-        the bound off the recursion tree — derivation first, case number last.
+        the bound off the recursion tree - derivation first, case number last.
       </p>
 
-      {/* Presets — recognising a recurrence in the wild is half the skill. */}
+      {/* Presets - recognising a recurrence in the wild is half the skill. */}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
         {PRESETS.map(p => {
           const active = problems.length === 0 && presetActive(p);
@@ -254,7 +254,7 @@ export const RecurrenceChecker: React.FC = () => {
               className={`btn ${active ? 'btn-primary' : 'btn-secondary'}`}
               style={{ padding: '0.3rem 0.7rem', fontSize: '0.7rem' }}
               aria-pressed={active}
-              title={`T(n) = ${fmtNum(p.a)}·T(n/${fmtNum(p.b)}) + ${powTxt(p.k)} — ${p.blurb}`}
+              title={`T(n) = ${fmtNum(p.a)}·T(n/${fmtNum(p.b)}) + ${powTxt(p.k)} - ${p.blurb}`}
               onClick={() => setPreset(p)}
             >
               {p.name}
@@ -267,9 +267,9 @@ export const RecurrenceChecker: React.FC = () => {
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.9rem', alignItems: 'flex-end' }}>
         {(
           [
-            { id: 'a', label: 'a — subproblems per call', val: aStr, set: setAStr },
-            { id: 'b', label: 'b — input shrink factor', val: bStr, set: setBStr },
-            { id: 'k', label: 'k — exponent of local work n^k', val: kStr, set: setKStr },
+            { id: 'a', label: 'a - subproblems per call', val: aStr, set: setAStr },
+            { id: 'b', label: 'b - input shrink factor', val: bStr, set: setBStr },
+            { id: 'k', label: 'k - exponent of local work n^k', val: kStr, set: setKStr },
           ] as const
         ).map(f => (
           <div key={f.id} style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
@@ -317,7 +317,7 @@ export const RecurrenceChecker: React.FC = () => {
 
       {v && (
         <>
-          {/* The derivation — three numbered steps, learner's numbers substituted in */}
+          {/* The derivation - three numbered steps, learner's numbers substituted in */}
           <ol style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
             {steps.map((s, i) => (
               <li key={s.title} style={{ display: 'flex', gap: '0.7rem', alignItems: 'flex-start' }}>
@@ -352,7 +352,7 @@ export const RecurrenceChecker: React.FC = () => {
             ))}
           </ol>
 
-          {/* The verdict — named only after the argument has been made */}
+          {/* The verdict - named only after the argument has been made */}
           <div
             style={{
               background: 'hsl(var(--primary-glow))',
@@ -373,14 +373,14 @@ export const RecurrenceChecker: React.FC = () => {
                 color: 'hsl(var(--primary))',
               }}
             >
-              Case {v.caseNo} — {v.caseName}
+              Case {v.caseNo} - {v.caseName}
             </span>
             <span style={{ ...mono, fontSize: '1.3rem', fontWeight: 800, color: 'hsl(var(--text-primary))', wordBreak: 'break-word' }}>
               T(n) = Θ({v.bound})
             </span>
             {v.exact && (
               <span style={{ ...mono, fontSize: '0.72rem', color: 'hsl(var(--text-muted))' }}>
-                exact form Θ({v.exact}) — the decimal {fmtNum(v.c)} is its value
+                exact form Θ({v.exact}) - the decimal {fmtNum(v.c)} is its value
               </span>
             )}
             <p style={{ margin: 0, fontSize: '0.75rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.55 }}>{v.why}</p>
@@ -392,7 +392,7 @@ export const RecurrenceChecker: React.FC = () => {
       <p style={{ fontSize: '0.7rem', color: 'hsl(var(--text-muted))', lineHeight: 1.5 }}>
         This form covers driving work that is a pure power n^k. A log factor in the work term (like merge
         sort&rsquo;s cousin n log n) needs the extended master theorem, and subtract-style recurrences such as
-        T(n) = T(n−1) + n are not divide-and-conquer at all — different tool.
+        T(n) = T(n−1) + n are not divide-and-conquer at all - different tool.
       </p>
     </div>
   );

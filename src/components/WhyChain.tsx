@@ -3,22 +3,22 @@ import { Link2 } from 'lucide-react';
 import { readJson, writeJson, removeStoredValue } from '../utils/persistence';
 
 /**
- * Why-chain (learning-science track, feature 45) — three chained prompts after the
+ * Why-chain (learning-science track, feature 45) - three chained prompts after the
  * approaches: "Why does this work?" → "Why is that true?" → "What breaks without it?"
  *
  * One "why" gets you the textbook line; the second forces the mechanism under it;
- * the third is a destruction test — if you can't say what fails when the invariant
+ * the third is a destruction test - if you can't say what fails when the invariant
  * is removed, you memorised the invariant's NAME, not its job. Each prompt unlocks
  * only after the previous one has an answer, because the chain IS the exercise:
  * letting you answer #3 first would let you skip the two digs that make it honest.
  *
- * Answers persist per question ('whychain-<id>', in backups via APP_KEY) — unlike
+ * Answers persist per question ('whychain-<id>', in backups via APP_KEY) - unlike
  * the session-scoped reveal gate, an articulated mechanism is a note worth keeping.
  */
 
 const PROMPTS: { q: string; hint: string }[] = [
   { q: 'Why does this work?', hint: 'The invariant or property the optimal approach leans on.' },
-  { q: 'Why is that true?', hint: 'One level deeper — what guarantees that property holds?' },
+  { q: 'Why is that true?', hint: 'One level deeper - what guarantees that property holds?' },
   { q: 'What breaks without it?', hint: 'Remove the invariant: which input now produces a wrong answer?' },
 ];
 
@@ -32,7 +32,7 @@ const readChain = (id: string): string[] => readJson<string[]>(keyFor(id), ['', 
 export const WhyChain: React.FC<{ questionId: string }> = ({ questionId }) => {
   const [answers, setAnswers] = useState<string[]>(() => readChain(questionId));
 
-  // The viewer swaps questions in place — reload this question's chain.
+  // The viewer swaps questions in place - reload this question's chain.
   useEffect(() => {
     setAnswers(readChain(questionId));
   }, [questionId]);
@@ -68,11 +68,11 @@ export const WhyChain: React.FC<{ questionId: string }> = ({ questionId }) => {
       </h4>
       <p style={{ fontSize: '0.8rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.55 }}>
         Three whys, each digging under the last. If the chain snaps at step two, you
-        know the trick's name but not its mechanism — exactly what a follow-up question
+        know the trick's name but not its mechanism - exactly what a follow-up question
         is designed to expose.
       </p>
       {PROMPTS.map((p, i) => {
-        // Locked until the previous link holds — the chain is the point.
+        // Locked until the previous link holds - the chain is the point.
         const locked = i > 0 && !answered(i - 1);
         return (
           <div key={p.q} style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem', opacity: locked ? 0.5 : 1 }}>
@@ -83,7 +83,7 @@ export const WhyChain: React.FC<{ questionId: string }> = ({ questionId }) => {
               {i + 1}. {p.q}
               {locked && (
                 <span style={{ fontWeight: 500, fontSize: '0.7rem', color: 'hsl(var(--text-muted))' }}>
-                  {' '}— answer the one above first
+                  {' '}- answer the one above first
                 </span>
               )}
             </label>

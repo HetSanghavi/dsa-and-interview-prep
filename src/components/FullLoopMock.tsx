@@ -20,16 +20,16 @@ interface FullLoopMockProps {
 }
 
 /**
- * Full loop — one problem, sixty minutes, every phase of the real hour.
+ * Full loop - one problem, sixty minutes, every phase of the real hour.
  *
  * The classic drill rehearses coding under a clock; a real loop also grades the five
  * minutes BEFORE the code and the twenty minutes after it. This mode scripts the whole
  * hour: plan (5), code (35), follow-ups (10), explain (10), each phase auto-advancing
- * when its slice is spent — interviewers move on whether you're ready or not.
+ * when its slice is spent - interviewers move on whether you're ready or not.
  *
  * Everything you write lands under the SAME keys the problem page reads (plan-<id>,
  * followup-<id>-<i>, explain-<id>), so the loop's artifacts greet you in the plan gate,
- * the push-back walker and the Feynman box next time you open that question — the loop
+ * the push-back walker and the Feynman box next time you open that question - the loop
  * composes with the rest of the site instead of keeping a private notebook.
  *
  * Clocks are timestamps, never counters (the house rule): reload resumes mid-phase with
@@ -39,7 +39,7 @@ interface FullLoopMockProps {
 
 const KEY = 'full-loop';
 
-/** Silence-coach setting — a SEPARATE key from the loop blob on purpose: `full-loop`
+/** Silence-coach setting - a SEPARATE key from the loop blob on purpose: `full-loop`
  *  is cleared the moment an hour ends, and "nudge me every N minutes" is a
  *  preference that should survive into the next loop. 0 = coach off. */
 const CONFIG_KEY = 'full-loop-config';
@@ -51,15 +51,15 @@ const isLoopConfig = (v: unknown): v is LoopConfig =>
 /** Rotating lines so the coach doesn't wear one groove into your ear. No mic
  *  anywhere: this trains the narration RHYTHM, it never checks compliance. */
 const NUDGE_LINES = [
-  'Narrate your current step — which line are you writing, and why?',
-  'Say the invariant out loud — what is still true after this iteration?',
-  'Name the case you are handling right now — and the one you are postponing.',
+  'Narrate your current step - which line are you writing, and why?',
+  'Say the invariant out loud - what is still true after this iteration?',
+  'Name the case you are handling right now - and the one you are postponing.',
 ];
 
 const PHASES = [
   {
     label: 'Plan', minutes: 5, icon: <ListChecks size={14} />,
-    brief: 'Restate the problem in your own words, pick an approach, and name its time/space cost. No code yet — the plan is what the interviewer is actually grading here.',
+    brief: 'Restate the problem in your own words, pick an approach, and name its time/space cost. No code yet - the plan is what the interviewer is actually grading here.',
   },
   {
     label: 'Code', minutes: 35, icon: <Code2 size={14} />,
@@ -67,7 +67,7 @@ const PHASES = [
   },
   {
     label: 'Follow-ups', minutes: 10, icon: <MessageSquare size={14} />,
-    brief: 'The push-back round. Answer each follow-up in writing — direction, cost, and what you would give up.',
+    brief: 'The push-back round. Answer each follow-up in writing - direction, cost, and what you would give up.',
   },
   {
     label: 'Explain', minutes: 10, icon: <GraduationCap size={14} />,
@@ -87,7 +87,7 @@ interface LoopState {
   outcomes: ('done' | 'timeout')[];
 }
 
-// Strict shape check before trusting localStorage — a stale or hand-edited blob must
+// Strict shape check before trusting localStorage - a stale or hand-edited blob must
 // degrade to "no loop", never to a crash (same bar the classic drill sets).
 const isLoopState = (v: unknown): v is LoopState => {
   if (!v || typeof v !== 'object') return false;
@@ -101,7 +101,7 @@ const isLoopState = (v: unknown): v is LoopState => {
   );
 };
 
-/** A textarea that reads/writes an existing app storage key — the glue that makes the
+/** A textarea that reads/writes an existing app storage key - the glue that makes the
  *  loop's writing show up on the problem page (and vice versa). */
 const PersistedTextarea: React.FC<{
   storageKey: string;
@@ -132,7 +132,7 @@ const PersistedTextarea: React.FC<{
 };
 
 export const FullLoopMock: React.FC<FullLoopMockProps> = ({ onOpenQuestion }) => {
-  // Resume straight from storage — a reload mid-loop keeps the clock bleeding.
+  // Resume straight from storage - a reload mid-loop keeps the clock bleeding.
   const [loop, setLoop] = useState<LoopState | null>(() => readJson<LoopState | null>(KEY, null, isLoopState));
   const [report, setReport] = useState<{ questionId: string; outcomes: ('done' | 'timeout')[] } | null>(null);
   const [now, setNow] = useState(() => Date.now());
@@ -143,7 +143,7 @@ export const FullLoopMock: React.FC<FullLoopMockProps> = ({ onOpenQuestion }) =>
     readJson<LoopConfig>(CONFIG_KEY, { nudgeEveryMin: NUDGE_DEFAULT_MIN }, isLoopConfig));
   const saveCfg = (c: LoopConfig) => { setCfg(c); writeJson(CONFIG_KEY, c); };
   const [nudge, setNudge] = useState<{ until: number; text: string } | null>(null);
-  // Which nudge slot fired last — a ref: firing is a side effect of the clock,
+  // Which nudge slot fired last - a ref: firing is a side effect of the clock,
   // not a reason to re-render.
   const lastNudgeRef = useRef(0);
 
@@ -162,7 +162,7 @@ export const FullLoopMock: React.FC<FullLoopMockProps> = ({ onOpenQuestion }) =>
   }, [loop]);
 
   // App hides MockDrill (and us inside it) with display:none while the learner is on
-  // the problem page — exactly when the phase clock matters most. Same offsetParent
+  // the problem page - exactly when the phase clock matters most. Same offsetParent
   // trick as MockDrill's floating bar; no deps on purpose, it re-checks every render.
   useEffect(() => {
     const hidden = !!panelRef.current && panelRef.current.offsetParent === null;
@@ -174,11 +174,11 @@ export const FullLoopMock: React.FC<FullLoopMockProps> = ({ onOpenQuestion }) =>
     const boundary = loop.phaseStartedAt + PHASES[loop.phase].minutes * 60_000;
     // Auto-advance re-bases to the SCHEDULED boundary, not Date.now(): if the tab slept
     // through two phases, the catch-up loop below must consume their budgets, not
-    // refund them — otherwise a reload is a pause button.
+    // refund them - otherwise a reload is a pause button.
     const t = auto ? boundary : Date.now();
     const outcomes = [...loop.outcomes, auto ? 'timeout' as const : 'done' as const];
     if (loop.phase + 1 >= PHASES.length) {
-      // Loop over — clear storage so a reload can't resurrect a dead hour, then leave
+      // Loop over - clear storage so a reload can't resurrect a dead hour, then leave
       // one row in the shared drill history (one outcome per phase).
       removeStoredValue(KEY);
       appendDrillLog(outcomes, 'full-loop');
@@ -199,7 +199,7 @@ export const FullLoopMock: React.FC<FullLoopMockProps> = ({ onOpenQuestion }) =>
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [now, loop]);
 
-  // Phase or loop change resets the coach's count — nudges are per-code-phase.
+  // Phase or loop change resets the coach's count - nudges are per-code-phase.
   useEffect(() => {
     lastNudgeRef.current = 0;
     setNudge(null);
@@ -243,10 +243,10 @@ export const FullLoopMock: React.FC<FullLoopMockProps> = ({ onOpenQuestion }) =>
     return (
       <div className="animate-in" style={{ maxWidth: '720px', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
         <div>
-          <h3 style={{ fontSize: '1.4rem', fontWeight: 800 }}>Loop complete{q ? ` — ${q.title}` : ''}</h3>
+          <h3 style={{ fontSize: '1.4rem', fontWeight: 800 }}>Loop complete{q ? ` - ${q.title}` : ''}</h3>
           <p style={{ fontSize: '0.85rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.6 }}>
             Logged to the drill history. Your plan, follow-up answers and explanation are
-            saved on the problem page itself — they'll greet you there next visit.
+            saved on the problem page itself - they'll greet you there next visit.
           </p>
         </div>
         <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
@@ -296,12 +296,12 @@ export const FullLoopMock: React.FC<FullLoopMockProps> = ({ onOpenQuestion }) =>
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
           <Timer size={18} color="hsl(var(--secondary))" />
-          <h3 style={{ fontSize: '1.1rem', fontWeight: 700 }}>Full loop — the whole hour</h3>
+          <h3 style={{ fontSize: '1.1rem', fontWeight: 700 }}>Full loop - the whole hour</h3>
         </div>
         <p style={{ fontSize: '0.85rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.6 }}>
           One random problem, four scripted phases: 5 minutes to plan, 35 to code, 10 of
           follow-up push-back, 10 to explain it back. Each phase advances itself when its
-          time is spent — you can move on early, but you can't linger. Reloading doesn't
+          time is spent - you can move on early, but you can't linger. Reloading doesn't
           stop the clock; there's no pause in the real hour either.
         </p>
         <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
@@ -319,7 +319,7 @@ export const FullLoopMock: React.FC<FullLoopMockProps> = ({ onOpenQuestion }) =>
             </span>
           ))}
         </div>
-        {/* Silence coach — rhythm training for thinking out loud. The setting lives
+        {/* Silence coach - rhythm training for thinking out loud. The setting lives
             under full-loop-config so it outlives each individual hour. */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
           <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem', color: 'hsl(var(--text-secondary))', cursor: 'pointer' }}>
@@ -345,7 +345,7 @@ export const FullLoopMock: React.FC<FullLoopMockProps> = ({ onOpenQuestion }) =>
           )}
           <span style={{ fontSize: '0.72rem', color: 'hsl(var(--text-muted))' }}>
             During the code phase: a gentle "narrate your step" toast at this rhythm.
-            No mic — it never listens, only reminds.
+            No mic - it never listens, only reminds.
           </span>
         </div>
         <div>
@@ -374,7 +374,7 @@ export const FullLoopMock: React.FC<FullLoopMockProps> = ({ onOpenQuestion }) =>
         <h3 style={{ fontSize: '1.05rem', fontWeight: 700, flex: 1, minWidth: '160px' }}>
           Phase {loop.phase + 1} of {PHASES.length}: {phase.label}
         </h3>
-        {/* Phase timeline — past phases keep their earned color, like the drill's dots. */}
+        {/* Phase timeline - past phases keep their earned color, like the drill's dots. */}
         <div style={{ display: 'flex', gap: '0.35rem', alignItems: 'center' }}>
           {PHASES.map((p, i) => (
             <span
@@ -412,7 +412,7 @@ export const FullLoopMock: React.FC<FullLoopMockProps> = ({ onOpenQuestion }) =>
           {fmtMs(remaining)}
         </div>
         <div style={{ fontSize: '0.75rem', color: 'hsl(var(--text-muted))', marginTop: '0.3rem' }}>
-          {phase.minutes} min for this phase — it advances itself at 0:00
+          {phase.minutes} min for this phase - it advances itself at 0:00
         </div>
       </div>
 
@@ -438,12 +438,12 @@ export const FullLoopMock: React.FC<FullLoopMockProps> = ({ onOpenQuestion }) =>
             <p style={{ fontSize: '0.88rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.65 }}>
               {q.problemStatement}
             </p>
-            {/* Same key as the problem page's plan gate — the plan you write here has
+            {/* Same key as the problem page's plan gate - the plan you write here has
                 already unlocked the approaches when you open the problem next phase. */}
             <PersistedTextarea
               storageKey={`plan-${q.id}`}
               ariaLabel="Your plan for this problem"
-              placeholder='e.g. "Sort, then walk two pointers from both ends — O(n log n) time, O(1) extra."'
+              placeholder='e.g. "Sort, then walk two pointers from both ends - O(n log n) time, O(1) extra."'
               rows={4}
             />
           </>
@@ -468,7 +468,7 @@ export const FullLoopMock: React.FC<FullLoopMockProps> = ({ onOpenQuestion }) =>
                   <p style={{ fontSize: '0.88rem', fontStyle: 'italic', color: 'hsl(var(--text-primary))', lineHeight: 1.5 }}>
                     "{f}"
                   </p>
-                  {/* Same keys as the push-back walker on the problem page — answers
+                  {/* Same keys as the push-back walker on the problem page - answers
                       written under the clock resurface there for the slow re-read. */}
                   <PersistedTextarea
                     storageKey={`followup-${q.id}-${i}`}
@@ -482,7 +482,7 @@ export const FullLoopMock: React.FC<FullLoopMockProps> = ({ onOpenQuestion }) =>
           ) : (
             <p style={{ fontSize: '0.82rem', color: 'hsl(var(--text-muted))', lineHeight: 1.6 }}>
               This problem ships no follow-ups. Use the time to invent the two an
-              interviewer would ask — "can you do better on space?" is never off the table.
+              interviewer would ask - "can you do better on space?" is never off the table.
             </p>
           )
         )}
@@ -490,13 +490,13 @@ export const FullLoopMock: React.FC<FullLoopMockProps> = ({ onOpenQuestion }) =>
         {loop.phase === 2 && (
           /* The probe drill rides the follow-up phase: three pattern-matched pushes
              beyond the scripted follow-ups, writing the SAME probe-<id>-<n> keys the
-             problem page's panel reads — answers made under the clock greet you
+             problem page's panel reads - answers made under the clock greet you
              there. Renders nothing for patterns the bank doesn't cover. */
           <ProbeDrill question={q} />
         )}
 
         {loop.phase === 3 && (
-          /* Same key as the Feynman box on the problem page — this IS that box, under a clock. */
+          /* Same key as the Feynman box on the problem page - this IS that box, under a clock. */
           <PersistedTextarea
             storageKey={`explain-${q.id}`}
             ariaLabel="Explain this solution as if to your interviewer"
@@ -507,12 +507,12 @@ export const FullLoopMock: React.FC<FullLoopMockProps> = ({ onOpenQuestion }) =>
 
         <div>
           <button className="btn btn-secondary" onClick={() => advance(false)}>
-            {isLast ? <><CheckCircle size={16} /> Finish the loop</> : <>Done early — next phase <ChevronRight size={16} /></>}
+            {isLast ? <><CheckCircle size={16} /> Finish the loop</> : <>Done early - next phase <ChevronRight size={16} /></>}
           </button>
         </div>
       </div>
 
-      {/* Silence-coach toast — a portal like the clock below, and for the same
+      {/* Silence-coach toast - a portal like the clock below, and for the same
           reason. role="status": announced politely, never steals focus from the
           editor mid-keystroke. Top-center because the bottom corners are taken:
           review nudge (left), drill/loop clocks (center), focus timer (right). */}
@@ -549,7 +549,7 @@ export const FullLoopMock: React.FC<FullLoopMockProps> = ({ onOpenQuestion }) =>
           document.body,
         )}
 
-      {/* Floating phase clock, portaled to <body> — visible while App hides this panel
+      {/* Floating phase clock, portaled to <body> - visible while App hides this panel
           with display:none (the Code phase lives on the problem page). Never collides
           with MockDrill's classic bar: a running classic drill unmounts this component
           entirely (the setup screen it lives on is gone). */}
@@ -563,7 +563,7 @@ export const FullLoopMock: React.FC<FullLoopMockProps> = ({ onOpenQuestion }) =>
               zIndex: 120, display: 'flex', alignItems: 'center', gap: '0.6rem',
               padding: '0.5rem 1rem', borderRadius: '999px',
               border: '1px solid hsl(var(--border-color))',
-              boxShadow: '0 8px 24px hsl(var(--primary) / 0.25)',
+              boxShadow: '0 8px 24px hsl(0 0% 0% / 0.4)',
               maxWidth: 'min(92vw, 560px)',
             }}
           >

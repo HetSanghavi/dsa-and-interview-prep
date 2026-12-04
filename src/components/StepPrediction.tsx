@@ -3,7 +3,7 @@ import { Crosshair, ArrowRight, RotateCcw, Trophy } from 'lucide-react';
 import { hashSeed, mulberry32, seededShuffle } from '../utils/practiceRandom';
 
 interface StepPredictionProps {
-  /** Guided trace steps ({ line, desc, vars, ... }) — the same array the player consumes. */
+  /** Guided trace steps ({ line, desc, vars, ... }) - the same array the player consumes. */
   trace: any[];
   /** Optimal code, used to quote the exact line the trace is paused on. */
   code: string;
@@ -14,14 +14,14 @@ interface StepPredictionProps {
  *
  * Watching a trace scroll past is recognition; saying what the variables will be
  * BEFORE the next step plays is recall, and it is the difference between "I followed
- * that" and "I could have written that". At a few checkpoints — steps where the
- * variables actually changed — this pauses and offers three candidate next-states:
+ * that" and "I could have written that". At a few checkpoints - steps where the
+ * variables actually changed - this pauses and offers three candidate next-states:
  * the real one and two fakes that are each exactly one honest slip away (a value off
  * by one, or two values swapped), because those are the mistakes people really make
  * when hand-tracing.
  *
  * Checkpoints and distractors are deterministic (seeded from step indices), so the
- * quiz is the same on every run of the same problem — a score you can try to beat.
+ * quiz is the same on every run of the same problem - a score you can try to beat.
  */
 
 type Vars = Record<string, unknown>;
@@ -85,7 +85,7 @@ const makeDistractors = (truth: Vars, rng: () => number): Vars[] => {
   const first = Math.floor(rng() * Math.max(1, numeric.length));
   tryNudge(first, rng() < 0.5 ? 1 : -1);
   trySwap();
-  // Keep nudging other keys / directions until two DISTINCT fakes exist (or give up —
+  // Keep nudging other keys / directions until two DISTINCT fakes exist (or give up -
   // a state too bare to fake convincingly is not worth quizzing).
   let guard = 0;
   while (out.length < 2 && numeric.length > 0 && guard < 8) {
@@ -96,7 +96,7 @@ const makeDistractors = (truth: Vars, rng: () => number): Vars[] => {
 };
 
 const buildCheckpoints = (trace: any[]): Checkpoint[] => {
-  // Only steps whose vars CHANGED are worth predicting — "nothing moved" is a
+  // Only steps whose vars CHANGED are worth predicting - "nothing moved" is a
   // trick question, and interviews don't ask those.
   const changed: number[] = [];
   for (let i = 1; i < trace.length; i++) {
@@ -134,7 +134,7 @@ export const StepPrediction: React.FC<StepPredictionProps> = ({ trace, code }) =
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
 
-  // A new trace is a new quiz — half-finished score from the previous problem
+  // A new trace is a new quiz - half-finished score from the previous problem
   // would be describing the WRONG code.
   useEffect(() => {
     setCk(0);
@@ -192,7 +192,7 @@ export const StepPrediction: React.FC<StepPredictionProps> = ({ trace, code }) =
       <>
         {header(null)}
         <p style={{ fontSize: '0.82rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.55 }}>
-          This trace's variables never change in a way worth quizzing — just play it
+          This trace's variables never change in a way worth quizzing - just play it
           below and watch the structure instead.
         </p>
       </>,
@@ -202,7 +202,7 @@ export const StepPrediction: React.FC<StepPredictionProps> = ({ trace, code }) =
   if (finished) {
     const verdict =
       score === checkpoints.length
-        ? 'You were ahead of the trace the whole way — that is what owning the algorithm feels like.'
+        ? 'You were ahead of the trace the whole way - that is what owning the algorithm feels like.'
         : score >= checkpoints.length / 2
           ? 'Close. Replay the player below and watch the steps you missed go by.'
           : 'The trace surprised you more than it should. Step through it slowly below, then come back.';
@@ -250,7 +250,7 @@ export const StepPrediction: React.FC<StepPredictionProps> = ({ trace, code }) =
           <code
             style={{
               alignSelf: 'flex-start', fontFamily: 'var(--font-mono)', fontSize: '0.78rem',
-              background: '#090d16', color: '#f8fafc', padding: '0.3rem 0.6rem',
+              background: '#0d0d0d', color: '#f8fafc', padding: '0.3rem 0.6rem',
               borderRadius: '6px', border: '1px solid hsl(var(--border-color))',
             }}
           >

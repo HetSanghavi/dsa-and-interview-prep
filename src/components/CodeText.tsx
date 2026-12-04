@@ -1,17 +1,17 @@
 import React, { useMemo } from 'react';
 
 /**
- * Renders prose with its code fragments lifted out as inline monospace chips —
+ * Renders prose with its code fragments lifted out as inline monospace chips -
  * the `nums` / `target` chips a real problem statement is full of.
  *
  * The question data is plain prose strings, not markup, so there is nothing to
  * parse: this matches the fragments instead. Two sources, in priority order:
  *
- *   1. Backtick spans, if an author ever writes them — explicit intent wins.
+ *   1. Backtick spans, if an author ever writes them - explicit intent wins.
  *   2. A deliberately NARROW set of shapes that cannot occur in English:
  *      a comparison chain (`1 <= nums.length <= 10^5`), big-O (`O(n log n)`),
  *      and an indexed name (`nums[i]`). Arithmetic operators are excluded on
- *      purpose — "in-place" would match `a - b` and every hyphenated word in
+ *      purpose - "in-place" would match `a - b` and every hyphenated word in
  *      the sheet would turn into a chip.
  *
  * Verified against every problemStatement and constraint in dsaQuestions.ts:
@@ -23,7 +23,7 @@ import React, { useMemo } from 'react';
 const IDENT = String.raw`[A-Za-z_]\w*(?:\.\w+|\[[^\]\n]*\])*`;
 const NUM = String.raw`-?\d+(?:\^\d+)?`;
 const OPERAND = `(?:${IDENT}|${NUM})`;
-/** `m, n` in `1 <= m, n <= 200`. Only legal before a comparison — otherwise
+/** `m, n` in `1 <= m, n <= 200`. Only legal before a comparison - otherwise
  *  "nums[i] > 0, break" would swallow the ", break". */
 const LIST = `${OPERAND}(?:\\s*,\\s*${OPERAND})*`;
 const CMP = String.raw`\s*(?:<=|>=|==|!=|<|>)\s*`;

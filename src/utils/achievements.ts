@@ -1,9 +1,9 @@
 /**
- * Achievements — a fixed set of 21 badges computed from data the app already keeps.
+ * Achievements - a fixed set of 21 badges computed from data the app already keeps.
  *
  * Nothing here writes new telemetry: every test reads the same localStorage the rest
  * of the site maintains (solves, study days, review history, drill log, focus log).
- * That keeps badges honest — they can only reward work that actually happened — and
+ * That keeps badges honest - they can only reward work that actually happened - and
  * it means deleting the 'achievements' key loses nothing but the unlock dates: the
  * next evaluation re-earns every badge the data still supports.
  *
@@ -19,7 +19,7 @@ import { longestPlanRun } from './planStreak';
 
 const KEY = 'achievements';
 
-/** Everything a badge test is allowed to look at — one snapshot, built once per
+/** Everything a badge test is allowed to look at - one snapshot, built once per
  *  evaluation, so twenty tests cost one localStorage sweep instead of twenty. */
 export interface StateSnapshot {
   dsaSolved: number;
@@ -27,7 +27,7 @@ export interface StateSnapshot {
   sqlSolved: number;
   sqlTotal: number;
   bookmarks: number;
-  /** Longest run of consecutive study days EVER — not the current streak, which
+  /** Longest run of consecutive study days EVER - not the current streak, which
    *  resets; a badge once earned must stay earnable from the same history. */
   longestStreak: number;
   /** True when a 30+ day gap between study days was followed by a return. */
@@ -38,20 +38,20 @@ export interface StateSnapshot {
   anyTopicComplete: boolean;
   /** Total graded recall entries across the whole review ladder. */
   reviewCount: number;
-  /** Problems at review step >= 3 (the 21/45-day rungs — durable recall). */
+  /** Problems at review step >= 3 (the 21/45-day rungs - durable recall). */
   matureCount: number;
   /** Raw drill-log rows; `mode` distinguishes classic/sprint/full-loop
-   *  (legacy rows without it are classic — the only writer before modes existed). */
+   *  (legacy rows without it are classic - the only writer before modes existed). */
   drillRows: { outcomes: string[]; mode?: string }[];
   focusMinutes: number;
   /** Distinct bug-hunt exercises with a saved edit (bughunt-* keys). */
   bugHuntsWorked: number;
-  /** Local hour of THIS evaluation — only meaningful when liveSolve is true. */
+  /** Local hour of THIS evaluation - only meaningful when liveSolve is true. */
   hour: number;
   /** True when the evaluation was triggered by a solve happening right now,
-   *  false on app load — time-of-day badges must reward the act, not the login. */
+   *  false on app load - time-of-day badges must reward the act, not the login. */
   liveSolve: boolean;
-  /** Longest consecutive run of plan-weeks met within a single plan — recorded
+  /** Longest consecutive run of plan-weeks met within a single plan - recorded
    *  LIVE by the GoalStreak widget into 'plan-met-log' (utils/planStreak),
    *  never reconstructed after the fact. */
   planWeeksMetRun: number;
@@ -60,7 +60,7 @@ export interface StateSnapshot {
 export interface AchievementDef {
   id: string;
   name: string;
-  /** Shown while locked — tells the learner how to earn it, never spoils dates. */
+  /** Shown while locked - tells the learner how to earn it, never spoils dates. */
   hint: string;
   test: (s: StateSnapshot) => boolean;
 }
@@ -88,11 +88,11 @@ export const longestStreakEver = (studyDays: string[]): { length: number; endedO
 };
 
 /**
- * Streak mercy — DISPLAY-layer only, the real streak math in utils/persistence is
+ * Streak mercy - DISPLAY-layer only, the real streak math in utils/persistence is
  * untouched. When yesterday slipped but the day before had activity, returns the
  * streak the learner is one solve away from "resuming" (the run that ended the day
  * before yesterday, plus today); null when mercy doesn't apply (today or yesterday
- * already has activity, or the miss is older than one day — a real reset).
+ * already has activity, or the miss is older than one day - a real reset).
  */
 export const computeStreakMercy = (studyDays: string[]): number | null => {
   const days = new Set(studyDays);
@@ -112,7 +112,7 @@ export const computeStreakMercy = (studyDays: string[]): number | null => {
 // ---- The 20 badges -------------------------------------------------------------
 
 export const ACHIEVEMENTS: AchievementDef[] = [
-  { id: 'first-solve', name: 'First blood', hint: 'Solve your first problem — DSA or SQL, either counts.',
+  { id: 'first-solve', name: 'First blood', hint: 'Solve your first problem - DSA or SQL, either counts.',
     test: (s) => s.dsaSolved + s.sqlSolved >= 1 },
   { id: 'ten-dsa', name: 'Double digits', hint: 'Solve 10 DSA problems.',
     test: (s) => s.dsaSolved >= 10 },
@@ -120,11 +120,11 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     test: (s) => s.dsaSolved >= 50 },
   { id: 'hundred-dsa', name: 'Century', hint: 'Solve 100 DSA problems.',
     test: (s) => s.dsaSolved >= 100 },
-  { id: 'sheet-complete', name: 'Sheet slayer', hint: `Solve the whole sheet — all ${dsaQuestions.length} problems.`,
+  { id: 'sheet-complete', name: 'Sheet slayer', hint: `Solve the whole sheet - all ${dsaQuestions.length} problems.`,
     test: (s) => s.dsaSolved >= s.dsaTotal },
-  { id: 'all-sql', name: 'Query master', hint: `Solve every SQL question — all ${sqlQuestions.length}.`,
+  { id: 'all-sql', name: 'Query master', hint: `Solve every SQL question - all ${sqlQuestions.length}.`,
     test: (s) => s.sqlSolved >= s.sqlTotal },
-  { id: 'clean-drill', name: 'Clean sheet', hint: 'Finish a mock drill with every problem marked Done — no skips, no timeouts.',
+  { id: 'clean-drill', name: 'Clean sheet', hint: 'Finish a mock drill with every problem marked Done - no skips, no timeouts.',
     test: (s) => s.drillRows.some((r) => (r.mode ?? 'classic') === 'classic' && r.outcomes.length > 0 && r.outcomes.every((o) => o === 'done')) },
   { id: 'five-drills', name: 'Drill sergeant', hint: 'Finish 5 drill sessions of any kind.',
     test: (s) => s.drillRows.length >= 5 },
@@ -140,7 +140,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   // opening the app at 6:59 over yesterday's work.
   { id: 'night-owl', name: 'Night owl', hint: 'Solve a problem before 7 in the morning.',
     test: (s) => s.liveSolve && s.hour < 7 },
-  { id: 'comeback', name: 'The comeback', hint: 'Return to studying after a break of 30+ days. Life happens — coming back is the badge.',
+  { id: 'comeback', name: 'The comeback', hint: 'Return to studying after a break of 30+ days. Life happens - coming back is the badge.',
     test: (s) => s.comeback },
   { id: 'bug-hunter', name: 'Bug hunter', hint: 'Rework 5 buggy solutions in the bug-hunt exercises.',
     test: (s) => s.bugHuntsWorked >= 5 },
@@ -160,7 +160,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   // Fed by GoalStreak's live weekly-met detection ('plan-met-log'): a week only
   // enters the log while it IS the current week, so the badge can't be farmed
   // by building an easy plan over work already done.
-  { id: 'planner', name: 'Planner', hint: 'Meet every weekly plan target — DSA, SQL and reviews — 3 weeks in a row.',
+  { id: 'planner', name: 'Planner', hint: 'Meet every weekly plan target - DSA, SQL and reviews - 3 weeks in a row.',
     test: (s) => s.planWeeksMetRun >= 3 },
 ];
 
@@ -244,7 +244,7 @@ export const readUnlocked = (): Record<string, string> =>
 
 /**
  * Run every still-locked badge against a fresh snapshot; persist and return the
- * ones that just unlocked. Unlock dates are write-once — re-earning is impossible
+ * ones that just unlocked. Unlock dates are write-once - re-earning is impossible
  * because a badge, once in the map, is never tested again.
  */
 export const evaluateAchievements = (

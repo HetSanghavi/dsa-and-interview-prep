@@ -10,13 +10,13 @@ import { readJson, readText, removeStoredValue, writeJson, writeText } from '../
  *  - CalibrationPrompt lives INSIDE the recall gate on the problem page: before the
  *    solutions are revealed, you predict whether your first graded run will pass
  *    ("sure / likely / coin-flip", persisted `predict-<id>`). For Hard questions it
- *    also asks the pre-mortem — "what will probably go wrong?" (`premortem-<id>`),
+ *    also asks the pre-mortem - "what will probably go wrong?" (`premortem-<id>`),
  *    which the error journal echoes back if a failure really happens.
  *
  *  - CalibrationCard lives on Stats and is ALSO the app-wide scorer: Stats stays
  *    mounted behind display:none (the FocusTimer/AchievementGallery contract), so
  *    its listener hears `dsa:tests-passed` / `dsa:tests-failed` from any problem
- *    page. The first graded run after a prediction CONSUMES the prediction —
+ *    page. The first graded run after a prediction CONSUMES the prediction -
  *    "will your FIRST run pass" is the question, so run #2 must not score it.
  *
  * Why this matters: interviewers probe how well you know what you know. Saying
@@ -27,9 +27,9 @@ import { readJson, readText, removeStoredValue, writeJson, writeText } from '../
  * mutation gauntlet) as a deliberate, named pair: grinding through problems without
  * ever finding out whether the SOLVING got any better is exactly the pattern behind
  * gamification burnout research (streak counts reward showing up, not improving).
- * These two are the app's actual feedback signal — one on whether your tests are
+ * These two are the app's actual feedback signal - one on whether your tests are
  * as thorough as you think, one on whether your confidence is as calibrated as you
- * think — and naming them the same thing is what makes that legible instead of
+ * think - and naming them the same thing is what makes that legible instead of
  * two more panels among twenty.
  */
 
@@ -80,7 +80,7 @@ export const CalibrationPrompt: React.FC<CalibrationPromptProps> = ({ questionId
   });
   const [premortem, setPremortem] = useState<string>(() => readText(`premortem-${questionId}`));
 
-  // The gate re-renders in place when the viewer swaps questions — re-read both.
+  // The gate re-renders in place when the viewer swaps questions - re-read both.
   useEffect(() => {
     const raw = readText(`predict-${questionId}`);
     setSaid(isConfidence(raw) ? raw : null);
@@ -88,7 +88,7 @@ export const CalibrationPrompt: React.FC<CalibrationPromptProps> = ({ questionId
   }, [questionId]);
 
   const pick = (c: Confidence) => {
-    // A second click on the same option retracts it — a forced prediction you
+    // A second click on the same option retracts it - a forced prediction you
     // can't take back would just teach people to never click "sure".
     const next = said === c ? null : c;
     if (next) writeText(`predict-${questionId}`, next);
@@ -98,7 +98,7 @@ export const CalibrationPrompt: React.FC<CalibrationPromptProps> = ({ questionId
 
   const onPremortem = (v: string) => {
     setPremortem(v);
-    // Empty deletes the key — an emptied line is a retracted worry, not data.
+    // Empty deletes the key - an emptied line is a retracted worry, not data.
     if (v.trim()) writeText(`premortem-${questionId}`, v);
     else removeStoredValue(`premortem-${questionId}`);
   };
@@ -126,7 +126,7 @@ export const CalibrationPrompt: React.FC<CalibrationPromptProps> = ({ questionId
       }}
     >
       {/* [learnsci] Named the same as the mutation gauntlet (PythonPlayground.tsx) on
-          purpose — both exist to catch what a raw solve-count can't. Solving problem
+          purpose - both exist to catch what a raw solve-count can't. Solving problem
           #200 feels like progress whether or not you actually knew what you were doing;
           this is the one that tells you which it was. */}
       <span style={{ fontSize: '0.66rem', fontWeight: 700, letterSpacing: '0.04em', color: 'hsl(var(--secondary))' }}>
@@ -146,13 +146,13 @@ export const CalibrationPrompt: React.FC<CalibrationPromptProps> = ({ questionId
       </div>
       <span style={{ fontSize: '0.7rem', color: 'hsl(var(--text-muted))', lineHeight: 1.5 }}>
         Your answer is scored against what actually happens (see the calibration card on
-        Stats) — knowing how sure to be is a skill interviews probe directly.
+        Stats) - knowing how sure to be is a skill interviews probe directly.
       </span>
       {difficulty === 'Hard' && (
         /* Pre-mortem, Hard questions only: on easies the answer is noise, on hards
            naming the failure ahead of time ("off-by-one at the window edge") is the
            cheapest rehearsal there is. Echoed beside the error-journal entry when
-           the failure really arrives. Optional — an empty line costs nothing. */
+           the failure really arrives. Optional - an empty line costs nothing. */
         <input
           type="text"
           value={premortem}
@@ -235,16 +235,16 @@ export const CalibrationCard: React.FC<{ refresh?: number }> = ({ refresh = 0 })
         Calibration
       </h3>
       <p style={{ fontSize: '0.72rem', color: 'hsl(var(--text-muted))', lineHeight: 1.5, marginTop: '-0.5rem' }}>
-        A raw solve count can't tell you this — whether "I'm sure" actually means you're sure.
+        A raw solve count can't tell you this - whether "I'm sure" actually means you're sure.
       </p>
       {log.length < 10 ? (
-        /* Under 10 scored predictions a percentage is an anecdote, not a measure —
+        /* Under 10 scored predictions a percentage is an anecdote, not a measure -
            say "collecting" instead of printing a number that will swing wildly. */
         <p style={{ fontSize: '0.85rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.6 }}>
           Before revealing a solution, predict whether your first run will pass (the
           "sure / likely / coin-flip" row in the plan gate). After 10 scored predictions
           this card shows how often each level of confidence is right.
-          {log.length > 0 && <> Collecting — <strong>{log.length} of 10</strong> so far.</>}
+          {log.length > 0 && <> Collecting - <strong>{log.length} of 10</strong> so far.</>}
         </p>
       ) : (
         <>
@@ -260,7 +260,7 @@ export const CalibrationCard: React.FC<{ refresh?: number }> = ({ refresh = 0 })
                   <div
                     style={{
                       width: `${r.pct ?? 0}%`, height: '100%', borderRadius: '3px',
-                      background: 'linear-gradient(90deg, hsl(var(--primary)), hsl(var(--secondary)))',
+                      background: 'hsl(var(--primary))',
                       transition: 'width 0.5s ease',
                     }}
                   />
@@ -277,7 +277,7 @@ export const CalibrationCard: React.FC<{ refresh?: number }> = ({ refresh = 0 })
             if (sure.pct !== null && sure.n >= 5 && sure.pct < 80) {
               return (
                 <p style={{ fontSize: '0.75rem', color: 'hsl(var(--medium))', lineHeight: 1.5 }}>
-                  When you say <strong>sure</strong>, you pass {sure.pct}% — that gap is
+                  When you say <strong>sure</strong>, you pass {sure.pct}% - that gap is
                   worth knowing before an interviewer finds it for you.
                 </p>
               );

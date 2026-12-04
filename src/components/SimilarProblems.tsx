@@ -4,12 +4,12 @@ import { dsaQuestions, type Question } from '../data/dsaQuestions';
 import { ResourceLinks } from './ResourceLinks';
 
 /**
- * "Practice the same patterns" — the five sheet problems most similar to the open one.
+ * "Practice the same patterns" - the five sheet problems most similar to the open one.
  *
  * Similarity is pattern overlap, not topic: interviews are pattern-matched ("this is
  * two-pointers wearing a new costume"), and the patterns field exists exactly for
  * that. Ranking: two shared patterns beat one, one beats none, and same-topic breaks
- * ties — encoded as shared*2 + sameTopic so every 2-shared candidate outranks every
+ * ties - encoded as shared*2 + sameTopic so every 2-shared candidate outranks every
  * 1-shared one regardless of topic. Sheet order (a stable sort) settles what remains.
  *
  * Lands at: src/components/SimilarProblems.tsx  (mounted in ProblemViewer after the
@@ -18,7 +18,7 @@ import { ResourceLinks } from './ResourceLinks';
 
 interface SimilarProblemsProps {
   question: Question;
-  /** Optional — App wires this to swap the open problem in place. Without it the
+  /** Optional - App wires this to swap the open problem in place. Without it the
    *  rows render as plain text: a button that does nothing would be a lie. */
   onOpenQuestion?: (q: Question) => void;
 }
@@ -87,7 +87,7 @@ export const SimilarProblems: React.FC<SimilarProblemsProps> = ({ question, onOp
 
       {similar.length === 0 ? (
         <p style={{ fontSize: '0.85rem', color: 'hsl(var(--text-muted))', lineHeight: 1.6 }}>
-          No pattern overlap found for this problem in the sheet — the search links below
+          No pattern overlap found for this problem in the sheet - the search links below
           still lead somewhere useful.
         </p>
       ) : (
@@ -112,7 +112,7 @@ export const SimilarProblems: React.FC<SimilarProblemsProps> = ({ question, onOp
         </div>
       )}
 
-      {/* Small outbound row, same card — searches by title, honestly labelled */}
+      {/* Small outbound row, same card - searches by title, honestly labelled */}
       <ResourceLinks title={question.title} />
     </div>
   );

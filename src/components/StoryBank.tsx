@@ -4,14 +4,14 @@ import { readJson, writeJson } from '../utils/persistence';
 import { ReadAloud } from './ReadAloud';
 
 /**
- * Story bank — the behavioral round, pre-written.
+ * Story bank - the behavioral round, pre-written.
  *
  * "Tell me about a time…" rewards preparation more than any coding question does, and
  * is prepared for less than any of them. Six slots cover the prompts that actually get
  * asked; each is drafted beat by beat (Situation / Task / Action / Result) because a
  * story assembled live rambles, and a story assembled here doesn't.
  *
- * 30–60 words per beat ≈ a two-minute answer spoken aloud — long enough to land,
+ * 30–60 words per beat ≈ a two-minute answer spoken aloud - long enough to land,
  * short enough that the interviewer still gets their follow-up. The word counter's
  * color is a nudge, never a gate: nothing here locks.
  */
@@ -32,18 +32,18 @@ const isStory = (v: unknown): v is Story => {
 };
 
 const SLOTS: { id: string; label: string; prompt: string }[] = [
-  { id: 'bug-shipped', label: 'A bug you shipped', prompt: 'The one that reached users — what broke, how you found it, what the cleanup taught you.' },
-  { id: 'deadline', label: 'A deadline that hurt', prompt: 'Scope, clock, or both — what you cut, kept, and communicated when time ran out.' },
+  { id: 'bug-shipped', label: 'A bug you shipped', prompt: 'The one that reached users - what broke, how you found it, what the cleanup taught you.' },
+  { id: 'deadline', label: 'A deadline that hurt', prompt: 'Scope, clock, or both - what you cut, kept, and communicated when time ran out.' },
   { id: 'disagreement', label: 'A disagreement', prompt: 'A technical or priority clash you worked through without pulling rank or caving.' },
   { id: 'learning', label: 'Learning fast', prompt: 'Something you had to get competent at quicker than was comfortable.' },
-  { id: 'ownership', label: 'Owning it end to end', prompt: 'A thing that succeeded or failed on your watch alone — and what you did about that.' },
+  { id: 'ownership', label: 'Owning it end to end', prompt: 'A thing that succeeded or failed on your watch alone - and what you did about that.' },
   { id: 'helping', label: 'Helping someone', prompt: 'Unblocking a teammate when it cost you time you did not have.' },
 ];
 
 const FIELDS: { key: keyof Story; label: string; hint: string }[] = [
   { key: 's', label: 'Situation', hint: 'Where were you, and what was at stake?' },
   { key: 't', label: 'Task', hint: 'What were YOU responsible for?' },
-  { key: 'a', label: 'Action', hint: 'What did you actually do — "I", not "we"?' },
+  { key: 'a', label: 'Action', hint: 'What did you actually do - "I", not "we"?' },
   { key: 'r', label: 'Result', hint: 'What changed? Numbers if you have them.' },
 ];
 
@@ -53,7 +53,7 @@ const wordCount = (text: string) => (text.trim() ? text.trim().split(/\s+/).leng
 // green in the 30–60 word pocket that speaks in 20–40 seconds.
 const cueFor = (n: number): { color: string; note: string } => {
   if (n === 0) return { color: 'hsl(var(--text-muted))', note: '' };
-  if (n < 30) return { color: 'hsl(var(--medium))', note: 'thin — aim for 30+' };
+  if (n < 30) return { color: 'hsl(var(--medium))', note: 'thin - aim for 30+' };
   if (n <= 60) return { color: 'hsl(var(--easy))', note: 'right-sized' };
   return { color: 'hsl(var(--medium))', note: 'trim toward 60' };
 };
@@ -71,7 +71,7 @@ export const StoryBank: React.FC = () => {
   const update = (slotId: string, field: keyof Story, value: string) => {
     setStories(prev => {
       const next = { ...prev, [slotId]: { ...prev[slotId], [field]: value } };
-      // Write-through per keystroke, like every other box on the site — behavioral
+      // Write-through per keystroke, like every other box on the site - behavioral
       // stories are exactly the data you don't want to lose to a closed tab.
       writeJson(`story-${slotId}`, next[slotId]);
       return next;
@@ -97,12 +97,12 @@ export const StoryBank: React.FC = () => {
         Story bank
       </h3>
       <p style={{ fontSize: '0.8rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.55 }}>
-        The behavioral round is the most predictable interview you'll face — the same six
+        The behavioral round is the most predictable interview you'll face - the same six
         prompts, everywhere. Draft each beat now; in the room you only have to remember,
         not invent.
       </p>
 
-      {/* Slot chips — the n/4 counter shows which stories are still hollow. */}
+      {/* Slot chips - the n/4 counter shows which stories are still hollow. */}
       <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
         {SLOTS.map(s => {
           const filled = FIELDS.filter(f => wordCount(stories[s.id][f.key]) > 0).length;
@@ -149,7 +149,7 @@ export const StoryBank: React.FC = () => {
             <textarea
               value={story[field.key]}
               onChange={e => update(slot.id, field.key, e.target.value)}
-              aria-label={`${slot.label} — ${field.label}`}
+              aria-label={`${slot.label} - ${field.label}`}
               placeholder={field.hint}
               rows={3}
               style={{
@@ -176,7 +176,7 @@ export const StoryBank: React.FC = () => {
             <span style={{ fontSize: '0.78rem', fontWeight: 700, flex: 1, minWidth: '160px' }}>
               The whole story, read aloud
             </span>
-            {/* Reuses the site-wide read-aloud button — hearing your own story at
+            {/* Reuses the site-wide read-aloud button - hearing your own story at
                 speaking pace is the only honest length check. */}
             <ReadAloud text={compiled} label={`your "${slot.label}" story`} />
             <span style={{ fontSize: '0.7rem', color: 'hsl(var(--text-muted))', whiteSpace: 'nowrap' }}>

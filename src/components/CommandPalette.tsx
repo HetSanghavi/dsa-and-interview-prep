@@ -10,7 +10,7 @@ import type { SQLQuestion } from '../data/sqlQuestions';
 import { coreSubjects } from '../data/coreSubjects';
 
 /** Quick-action ids the palette can fire. App owns the switch that maps each id
- *  onto a handler it already has — the palette adds reach, never behaviour, so
+ *  onto a handler it already has - the palette adds reach, never behaviour, so
  *  there stays exactly one implementation of "export progress" etc. */
 export type PaletteActionId =
   | 'start-drill'
@@ -24,7 +24,7 @@ interface PaletteAction {
   id: PaletteActionId;
   label: string;
   /** Extra lowercase words a searcher might type ("dark", "backup") that the
-   *  visible label doesn't contain — matching should follow intent, not phrasing. */
+   *  visible label doesn't contain - matching should follow intent, not phrasing. */
   keywords: string;
   icon: React.ReactNode;
 }
@@ -48,13 +48,13 @@ export interface OpenTheoryDetail {
 }
 
 /** sessionStorage, not localStorage, on purpose: this is one navigation's worth
- *  of intent, not user data — it must not outlive the tab or ride along in backups. */
+ *  of intent, not user data - it must not outlive the tab or ride along in backups. */
 const PENDING_THEORY_KEY = 'open-theory-pending';
 
 /**
  * CoreHub/DSAHub call this on mount AND on every 'open-theory' event. The stash
  * is the single source of truth so a pick made while the hub was unmounted still
- * applies once it mounts — no bet on whose effect subscribes first. A request
+ * applies once it mounts - no bet on whose effect subscribes first. A request
  * meant for the OTHER hub is left in place for it; garbage is deleted.
  */
 export const consumePendingTheoryOpen = (kind: 'core' | 'dsa'): OpenTheoryDetail | null => {
@@ -69,14 +69,14 @@ export const consumePendingTheoryOpen = (kind: 'core' | 'dsa'): OpenTheoryDetail
       typeof d.subjectOrTopic !== 'string' ||
       typeof d.sectionIndex !== 'number'
     ) {
-      sessionStorage.removeItem(PENDING_THEORY_KEY); // not a request — drop it
+      sessionStorage.removeItem(PENDING_THEORY_KEY); // not a request - drop it
       return null;
     }
-    if (d.kind !== kind) return null; // the other hub's mail — leave it
+    if (d.kind !== kind) return null; // the other hub's mail - leave it
     sessionStorage.removeItem(PENDING_THEORY_KEY);
     return d;
   } catch {
-    // sessionStorage itself unavailable (some private modes) — the event-only
+    // sessionStorage itself unavailable (some private modes) - the event-only
     // path in `choose` still covers a hub that is already mounted.
     return null;
   }
@@ -89,7 +89,7 @@ interface TheoryEntry {
   where: string;
   sectionIndex: number;
   title: string;
-  /** First ~120 chars of prose, lowercased fences stripped — enough to match on,
+  /** First ~120 chars of prose, lowercased fences stripped - enough to match on,
    *  cheap to hold for every section in the app. */
   preview: string;
 }
@@ -101,7 +101,7 @@ let theoryIndex: TheoryEntry[] | null = null;
  *  build it's a plain array lookup (the content is static per load). */
 const getTheoryIndex = (): TheoryEntry[] => {
   if (theoryIndex) return theoryIndex;
-  // Even segments of a ```-split are prose; the odd ones are ASCII diagrams —
+  // Even segments of a ```-split are prose; the odd ones are ASCII diagrams -
   // noise in a one-line preview and worse as search-match bait.
   const strip = (content: string) =>
     content
@@ -133,7 +133,7 @@ interface CommandPaletteProps {
   onOpenSql: (q: SQLQuestion) => void;
   /** Fired with the chosen quick-action id; App maps ids onto existing handlers. */
   onAction?: (actionId: PaletteActionId) => void;
-  /** Fired when a Theory hit is chosen, AFTER the pending request is stashed —
+  /** Fired when a Theory hit is chosen, AFTER the pending request is stashed -
    *  App switches to the right tab and the hub picks the request up on mount. */
   onOpenTheory?: (kind: 'core' | 'dsa') => void;
 }
@@ -171,7 +171,7 @@ const GroupHeader: React.FC<{ children: React.ReactNode }> = ({ children }) => (
  * someone mid-revision thinks in problem names ("trapping rain") and patterns
  * ("monotonic"), so both match. The empty state shows quick actions (the app's
  * most-reached-for verbs), and typing also searches every Core CS + DSA theory
- * section by title and opening words — theory buried four clicks deep is theory
+ * section by title and opening words - theory buried four clicks deep is theory
  * nobody re-reads.
  */
 export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, onOpenDsa, onOpenSql, onAction, onOpenTheory }) => {
@@ -182,7 +182,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
   const dialogRef = useRef<HTMLDivElement>(null);
   /** Whatever had focus before ⌘K opened us. ⌘K fires from anywhere, including
    *  mid-sentence in the Notes textarea, so closing must put the caret back
-   *  instead of dropping focus on <body> — the same contract ShortcutsModal keeps. */
+   *  instead of dropping focus on <body> - the same contract ShortcutsModal keeps. */
   const prevFocus = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -193,7 +193,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
       // Focus after the overlay paints.
       requestAnimationFrame(() => inputRef.current?.focus());
     } else if (prevFocus.current?.isConnected) {
-      // isConnected: choosing a hit navigates, which unmounts whatever had focus —
+      // isConnected: choosing a hit navigates, which unmounts whatever had focus -
       // there is nothing to return to, and the new screen owns focus from here.
       prevFocus.current.focus();
     }
@@ -252,7 +252,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
       // Stash first, then navigate, then ping. The stash is the source of truth
       // (a hub mounting AFTER the tab switch finds it there); the event is only
       // the "check now" nudge for a hub that is already on screen.
-      try { sessionStorage.setItem(PENDING_THEORY_KEY, JSON.stringify(detail)); } catch { /* private-mode quota — the event still covers the mounted-hub case */ }
+      try { sessionStorage.setItem(PENDING_THEORY_KEY, JSON.stringify(detail)); } catch { /* private-mode quota - the event still covers the mounted-hub case */ }
       onOpenTheory?.(h.t.kind);
       window.dispatchEvent(new CustomEvent('open-theory', { detail }));
     }
@@ -266,7 +266,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
     else if (e.key === 'Enter' && hits[cursor]) { e.preventDefault(); choose(hits[cursor]); }
     else if (e.key === 'Tab') {
       // aria-modal="true" is a promise. Without a wrap, Tab walks straight out of
-      // the palette onto the sidebar behind the dimmed overlay — where Escape is
+      // the palette onto the sidebar behind the dimmed overlay - where Escape is
       // dead and every click is swallowed by the backdrop. Same first/last wrap
       // GuidedTour uses.
       const card = dialogRef.current;
@@ -285,7 +285,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
   };
 
   // Keep the highlighted row in view while arrowing through. Looked up by the
-  // data-row stamp, not childNodes[cursor] — group headers sit between rows now.
+  // data-row stamp, not childNodes[cursor] - group headers sit between rows now.
   useEffect(() => {
     listRef.current?.querySelector(`[data-row="${cursor}"]`)?.scrollIntoView({ block: 'nearest' });
   }, [cursor]);
@@ -390,7 +390,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
         {!query.trim() && (
           <div style={{ padding: '1rem 1.1rem', fontSize: '0.75rem', color: 'hsl(var(--text-muted))', lineHeight: 1.7, borderTop: '1px solid hsl(var(--border-color))' }}>
             Type to search {dsaQuestions.length} DSA problems and {sqlQuestions.length} SQL problems by
-            name, topic, or pattern — plus every Core CS & DSA theory section, and the actions above.
+            name, topic, or pattern - plus every Core CS & DSA theory section, and the actions above.
             <strong> ↑↓</strong> to move, <strong>Enter</strong> to run. Press <strong>?</strong> anywhere
             for the full shortcut sheet.
           </div>

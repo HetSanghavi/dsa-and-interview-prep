@@ -6,7 +6,7 @@ import { Trophy, CalendarClock } from 'lucide-react';
  *
  * Practice without a date attached drifts; a visible "the next real scoreboard
  * is in 2d 6h" is the cheapest deadline there is. LeetCode's contest calendar
- * is fixed and public, so "when is the next one" is pure clock arithmetic —
+ * is fixed and public, so "when is the next one" is pure clock arithmetic -
  * no network call, no API key, works offline:
  *
  *   Weekly:   every Sunday 02:30 UTC.
@@ -14,21 +14,21 @@ import { Trophy, CalendarClock } from 'lucide-react';
  *             166 started 2025-09-27 14:30 UTC (a Saturday); every biweekly
  *             since is that instant plus a multiple of exactly 14 days, which
  *             also yields the contest number. Working in UTC epoch ms
- *             sidesteps DST entirely — UTC has none.
+ *             sidesteps DST entirely - UTC has none.
  *
  * The countdown is derived from Date.now() on every tick, never accumulated,
  * so a throttled or slept interval can delay the repaint but never skew the
- * number — same policy as MockDrill's clock.
+ * number - same policy as MockDrill's clock.
  */
 
 const DAY_MS = 86_400_000;
 const WEEK_MS = 7 * DAY_MS;
 const BIWEEKLY_PERIOD_MS = 14 * DAY_MS;
-// Biweekly Contest 143, 2025-09-27 14:30 UTC — the documented parity anchor.
+// Biweekly Contest 143, 2025-09-27 14:30 UTC - the documented parity anchor.
 // Month is 0-based: 8 = September.
 const BIWEEKLY_ANCHOR_MS = Date.UTC(2025, 8, 27, 14, 30, 0);
 const BIWEEKLY_ANCHOR_NUMBER = 166; // 2025-09-27 was Biweekly 166 (from #1 on 2019-06-01, 14-day cadence)
-// Both contest formats run 90 minutes — lets us say "live now" instead of
+// Both contest formats run 90 minutes - lets us say "live now" instead of
 // pretending a contest in progress is a week away.
 const CONTEST_LENGTH_MS = 90 * 60_000;
 
@@ -55,7 +55,7 @@ const fmtCountdown = (ms: number): string => {
   const hh = Math.floor((s % 86_400) / 3600);
   const mm = Math.floor((s % 3600) / 60);
   const ss = s % 60;
-  // Days out, drop the seconds — nobody watches them tick at 5 days' distance.
+  // Days out, drop the seconds - nobody watches them tick at 5 days' distance.
   // Under a day, the seconds ARE the drama.
   return d > 0
     ? `${d}d ${hh}h ${mm}m`
@@ -105,7 +105,7 @@ export const ContestCountdown: React.FC = () => {
         Next contests
       </h3>
       <p style={{ fontSize: '0.78rem', color: 'hsl(var(--text-muted))' }}>
-        LeetCode's schedule, on your clock. A contest is a mock drill someone else grades — the
+        LeetCode's schedule, on your clock. A contest is a mock drill someone else grades - the
         nearest real deadline this practice has.
       </p>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>

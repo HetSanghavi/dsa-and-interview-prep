@@ -17,12 +17,12 @@ import { readFocusLog } from '../utils/focusLog';
  * time, a summary of what moved this session (solves, reviews, focus minutes) is
  * stashed under 'session-mark'; the NEXT open greets the learner with one small
  * "Last session: …" toast and consumes the mark. Closing a tab feels like
- * dropping the thread — being told exactly what yesterday-you banked is the
+ * dropping the thread - being told exactly what yesterday-you banked is the
  * cheapest possible on-ramp back in.
  *
  * visibilitychange-to-hidden is the trigger (not beforeunload) because it is the
  * one signal that fires reliably on mobile tab switches, desktop closes AND
- * plain navigation — and re-stashing on every qualifying hide means the mark
+ * plain navigation - and re-stashing on every qualifying hide means the mark
  * always holds the session's latest totals, so a missed final event costs
  * nothing but the last few minutes.
  *
@@ -32,7 +32,7 @@ import { readFocusLog } from '../utils/focusLog';
  */
 
 interface SessionMark {
-  /** Epoch ms the stash was written — display-only provenance. */
+  /** Epoch ms the stash was written - display-only provenance. */
   at: number;
   solved: number;
   reviews: number;
@@ -52,7 +52,7 @@ const isSessionMark = (v: unknown): v is SessionMark =>
 
 /** One storage sweep of the three totals a session can move. Review history is
  *  capped at 20 entries per item (utils/review), so a marathon that evicts old
- *  entries can undercount by a hair — undercounting is the honest direction. */
+ *  entries can undercount by a hair - undercounting is the honest direction. */
 const totalsNow = () => ({
   solved:
     readStringArray(STORAGE_KEYS.solvedDsaIds).length +
@@ -71,7 +71,7 @@ export const SessionSummary: React.FC = () => {
     readJson<SessionMark | null>(KEY, null, isSessionMark),
   );
 
-  // This session's baseline — captured once, never updated: the mark must
+  // This session's baseline - captured once, never updated: the mark must
   // describe the whole session, not the slice since the last tab switch.
   const [baseline] = useState(totalsNow);
 
@@ -89,7 +89,7 @@ export const SessionSummary: React.FC = () => {
           activeMs.current += Date.now() - visibleSince.current;
           visibleSince.current = null;
         }
-        // Only sessions with real time in them earn a stash — a 30-second
+        // Only sessions with real time in them earn a stash - a 30-second
         // glance producing "Last session: 0 solved…" would train the learner
         // to ignore the toast on the days it matters.
         if (activeMs.current >= MIN_ACTIVE_MS) {
@@ -97,7 +97,7 @@ export const SessionSummary: React.FC = () => {
           writeJson(KEY, {
             at: Date.now(),
             // Un-solving mid-session can push a delta negative; a negative
-            // "solved" is nonsense, so clamp — same stance as planEngine.
+            // "solved" is nonsense, so clamp - same stance as planEngine.
             solved: Math.max(0, now.solved - baseline.solved),
             reviews: Math.max(0, now.reviews - baseline.reviews),
             focusMin: Math.max(0, now.focusMin - baseline.focusMin),
@@ -119,7 +119,7 @@ export const SessionSummary: React.FC = () => {
     if (!last) return;
     removeStoredValue(KEY);
     if (last.solved + last.reviews + last.focusMin === 0) {
-      // Ten quiet minutes of reading is a fine session — but an all-zero toast
+      // Ten quiet minutes of reading is a fine session - but an all-zero toast
       // has nothing to say, so it says nothing.
       setLast(null);
       return;
@@ -133,7 +133,7 @@ export const SessionSummary: React.FC = () => {
   if (!last || last.solved + last.reviews + last.focusMin === 0) return null;
 
   return (
-    // role="status": announced politely, never steals focus — same manners as
+    // role="status": announced politely, never steals focus - same manners as
     // the DueReviewNudge. Top-center because bottom-left/center/right are all
     // claimed by other floating surfaces (nudge / drill bar / focus clock).
     <div

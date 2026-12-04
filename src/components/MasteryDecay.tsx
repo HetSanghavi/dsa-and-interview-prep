@@ -14,14 +14,14 @@ interface MasteryDecayProps {
  *
  * ReadinessRadar answers "how prepared am I" as a blended snapshot; this answers a
  * narrower, more urgent question: assuming you review nothing else today, which
- * patterns are fading fastest? FSRS (utils/fsrs.ts) already models exactly this —
+ * patterns are fading fastest? FSRS (utils/fsrs.ts) already models exactly this -
  * retrievability(t, stability) is the probability you could still recall it t days
- * after the last review — so this is the first UI in the app that reads that model
+ * after the last review - so this is the first UI in the app that reads that model
  * directly instead of only using it to schedule the next due date.
  *
  * Only patterns with at least one REVIEWED problem show up: solved-but-never-graded
  * problems have no stability to decay from, and showing a fake 0% would just be
- * noise. Sorted worst-first — the point is "what to touch today", not a leaderboard.
+ * noise. Sorted worst-first - the point is "what to touch today", not a leaderboard.
  */
 
 const SPARK_DAYS = 21;
@@ -71,7 +71,7 @@ export const MasteryDecay: React.FC<MasteryDecayProps> = ({ reviews }) => {
         </h3>
         <p style={{ fontSize: '0.85rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.6 }}>
           Grade a recall ("Got it / Shaky / Blanked") on a few problems and this fills in with the
-          patterns actually at risk of fading — nothing to decay from yet.
+          patterns actually at risk of fading - nothing to decay from yet.
         </p>
       </div>
     );
@@ -88,7 +88,7 @@ export const MasteryDecay: React.FC<MasteryDecayProps> = ({ reviews }) => {
           Mastery decay
         </h3>
         <p style={{ fontSize: '0.78rem', color: 'hsl(var(--text-muted))', marginTop: '0.2rem' }}>
-          Predicted recall right now, worst first — assuming you review nothing else today.
+          Predicted recall right now, worst first - assuming you review nothing else today.
         </p>
       </div>
 
@@ -133,7 +133,7 @@ export const MasteryDecay: React.FC<MasteryDecayProps> = ({ reviews }) => {
       </div>
 
       <p style={{ fontSize: '0.68rem', color: 'hsl(var(--text-muted))', lineHeight: 1.5 }}>
-        Only patterns with at least one graded recall show up — solved-but-ungraded problems have
+        Only patterns with at least one graded recall show up - solved-but-ungraded problems have
         no stability for FSRS to decay from yet. The line sketches the next {SPARK_DAYS} days'
         forgetting curve if you touch nothing else in that pattern.
       </p>

@@ -1,12 +1,12 @@
 /**
- * DevOps content registry — the DevOps counterpart of coreSubjects.ts.
+ * DevOps content registry - the DevOps counterpart of coreSubjects.ts.
  *
  * Lands at: src/data/devopsSubjects.ts  (content files at src/data/devops/*.json)
  *
  * These reuse Core CS's shape and its renderer: CoreHub takes `subjects` and an
  * `idPrefix`, so DevOpsHub is a four-line wrapper rather than a second copy of a
  * 645-line component. The prefix is 'devops', which keeps flashcard review ids
- * (`devops-<subjectId>-card-<index>`) in their own namespace — a DevOps deck and a
+ * (`devops-<subjectId>-card-<index>`) in their own namespace - a DevOps deck and a
  * Core CS deck can never collide in the shared review ledger.
  *
  * ORDER IS A LEARNING PATH, not alphabetical: the machine and the version control
@@ -15,7 +15,7 @@
  * you already know what a container and a pipeline are.
  *
  * ADDING A SUBJECT: drop the JSON in src/data/devops/, import it, add one load()
- * line. Nothing else changes — the hub is fully data-driven. Ids are identity for
+ * line. Nothing else changes - the hub is fully data-driven. Ids are identity for
  * review grades, so never rename one; add a new id instead.
  */
 import type { CoreSubject, CoreSubjectContent } from './coreSubjects';
@@ -48,7 +48,7 @@ export const devopsSubjects: CoreSubject[] = [
   // The box and the history of what is on it.
   load('linux', 'Linux', linuxJson),
   load('git', 'Git', gitJson),
-  // How boxes reach each other — assumed by everything below.
+  // How boxes reach each other - assumed by everything below.
   load('networking', 'Networking', networkingJson),
   // Packaging, then scheduling the packages.
   load('docker', 'Docker', dockerJson),

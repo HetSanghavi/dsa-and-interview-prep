@@ -12,7 +12,7 @@ interface GoalStreakProps {
 /**
  * Lands at: src/components/GoalStreak.tsx
  *
- * Consecutive plan-weeks met — the plan card's scoreboard, mounted right under it.
+ * Consecutive plan-weeks met - the plan card's scoreboard, mounted right under it.
  *
  * This component is ALSO the detector: it re-measures the current week whenever
  * solve counts move (props) or a grade lands ('review-changed'), and the moment
@@ -21,7 +21,7 @@ interface GoalStreakProps {
  * lives here rather than in PlanWizard so the wizard stays a form + meter and
  * the streak machinery has one owner.
  *
- * Renders nothing without a plan — a streak over targets that don't exist would
+ * Renders nothing without a plan - a streak over targets that don't exist would
  * be decoration.
  */
 
@@ -47,11 +47,11 @@ export const GoalStreak: React.FC<GoalStreakProps> = ({ dsaSolvedCount, sqlSolve
       }
       // Read-only measurement: PlanWizard (mounted just above) owns committing
       // the week-rollover rebase; a second writer would race it. On the one
-      // render before that commit lands, deltas here read 0 — never negative,
+      // render before that commit lands, deltas here read 0 - never negative,
       // never inflated.
       const progress = measureWeek(config, plan, dsaSolvedCount, sqlSolvedCount);
       const week = progress.week;
-      // An all-zero week (hours too low to schedule anything) cannot be "met" —
+      // An all-zero week (hours too low to schedule anything) cannot be "met" -
       // a streak of empty weeks would be a badge for setting the bar on the floor.
       const hasTargets = week.dsaTarget + week.sqlTarget + week.reviewTarget > 0;
       const met =
@@ -61,7 +61,7 @@ export const GoalStreak: React.FC<GoalStreakProps> = ({ dsaSolvedCount, sqlSolve
         progress.reviewsDone >= week.reviewTarget;
 
       if (met && recordPlanWeekMet(config.startedOn, progress.weekIndex, todayISO())) {
-        // A NEW win (recordPlanWeekMet returns false on re-evaluations) — tell the
+        // A NEW win (recordPlanWeekMet returns false on re-evaluations) - tell the
         // achievement watcher so the 'planner' badge can test the fresh run. Safe
         // against loops: the next evaluation finds the entry already recorded.
         window.dispatchEvent(new Event('progress-changed'));
@@ -127,7 +127,7 @@ export const GoalStreak: React.FC<GoalStreakProps> = ({ dsaSolvedCount, sqlSolve
         {view.pips.map((p) => (
           <span
             key={p.week}
-            title={`Week ${p.week + 1}${p.current ? ' (now)' : ''} — ${p.met ? 'met' : p.current ? 'in play' : 'missed'}`}
+            title={`Week ${p.week + 1}${p.current ? ' (now)' : ''} - ${p.met ? 'met' : p.current ? 'in play' : 'missed'}`}
             style={{
               width: '11px', height: '11px', borderRadius: '3px',
               background: p.met ? 'hsl(var(--easy) / 0.85)' : 'hsl(var(--bg-tertiary))',
@@ -155,7 +155,7 @@ export const GoalStreak: React.FC<GoalStreakProps> = ({ dsaSolvedCount, sqlSolve
 
       <span style={{ flexBasis: '100%', fontSize: '0.68rem', color: 'hsl(var(--text-muted))', lineHeight: 1.5 }}>
         A week counts the moment DSA, SQL and review targets all land while it&rsquo;s live
-        {view.metThisWeek ? ' — this week already counts.' : '.'}
+        {view.metThisWeek ? ' - this week already counts.' : '.'}
       </span>
     </div>
   );

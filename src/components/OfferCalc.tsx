@@ -3,14 +3,14 @@ import { IndianRupee, Scale } from 'lucide-react';
 import { readJson, writeJson } from '../utils/persistence';
 
 /**
- * Offer decoder — what an Indian CTC letter actually pays per month.
+ * Offer decoder - what an Indian CTC letter actually pays per month.
  *
  * The interview prep on this site ends in an offer letter, and offer letters here
- * are written in CTC — a number nobody receives. This card walks one (or two) offers
+ * are written in CTC - a number nobody receives. This card walks one (or two) offers
  * from headline CTC to a monthly in-hand ESTIMATE under the new tax regime, and
  * draws where the rest goes: tax, retirals, ESOP paper.
  *
- * Everything is client-side arithmetic over constants declared below — no fetches,
+ * Everything is client-side arithmetic over constants declared below - no fetches,
  * nothing leaves the browser. The tax table is deliberately a plain editable
  * constant with the FY stamped on it: Finance Acts change yearly and a future
  * reader should fix ONE block, not an algorithm.
@@ -43,7 +43,7 @@ const REBATE_87A_LIMIT = 1_200_000;
 /** Health & education cess on the tax amount. */
 const CESS = 0.04;
 /** Surcharge tiers (new regime caps at 25%). Marginal relief on surcharge is NOT
- *  modelled — near a threshold this overestimates slightly. */
+ *  modelled - near a threshold this overestimates slightly. */
 const SURCHARGE: { over: number; rate: number }[] = [
   { over: 5_000_000, rate: 0.1 },
   { over: 10_000_000, rate: 0.15 },
@@ -54,7 +54,7 @@ const PROF_TAX = 2_400;
 /** Payroll convention: basic salary assumed at 50% of fixed pay. */
 const BASIC_FRACTION = 0.5;
 /** EPF: 12% of basic from the employee AND 12% from the employer (uncapped here;
- *  many employers cap at the ₹15,000/mo statutory basic — a listed assumption). */
+ *  many employers cap at the ₹15,000/mo statutory basic - a listed assumption). */
 const EPF_RATE = 0.12;
 /** Gratuity accrual as CTC line item: 15/26ths of a month of basic per year. */
 const GRATUITY_RATE = 0.0481;
@@ -119,7 +119,7 @@ const computeOffer = (o: OfferInputs) => {
   const employerPf = o.pf ? Math.round(basic * EPF_RATE) : 0;
   const gratuityAmt = o.gratuity ? Math.round(basic * GRATUITY_RATE) : 0;
   // New regime: standard deduction only. The employee's own EPF is NOT deductible
-  // (no 80C here) — it reduces take-home, not taxable income.
+  // (no 80C here) - it reduces take-home, not taxable income.
   const tax = incomeTax(Math.max(0, cash - STANDARD_DEDUCTION));
   const inHandAnnual = Math.max(0, cash - tax - employeePf - PROF_TAX);
   const esopPerYear = o.esopTotal > 0 && o.vestYears > 0 ? Math.round(o.esopTotal / o.vestYears) : 0;
@@ -278,7 +278,7 @@ const OfferColumn: React.FC<{
             </div>
             {c.esopPerYear > 0 && (
               <div style={{ fontSize: '0.7rem', color: 'hsl(var(--text-muted))', marginTop: '0.2rem' }}>
-                ESOP averages {fmtINR(c.esopPerYear)}/yr on paper — nothing vests before the
+                ESOP averages {fmtINR(c.esopPerYear)}/yr on paper - nothing vests before the
                 year-{Math.max(1, Math.round(offer.cliffYears))} cliff, and it is not cash until liquidity.
               </div>
             )}
@@ -322,10 +322,10 @@ export const OfferCalc: React.FC = () => {
     >
       <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.15rem', fontWeight: 700 }}>
         <IndianRupee size={18} color="hsl(var(--easy))" />
-        Offer decoder — CTC to in-hand
+        Offer decoder - CTC to in-hand
       </h3>
       <p style={{ fontSize: '0.8rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.55 }}>
-        An <strong>estimate</strong> under the FY 2025-26 <em>new</em> tax regime — CTC is a
+        An <strong>estimate</strong> under the FY 2025-26 <em>new</em> tax regime - CTC is a
         number nobody receives. Fill in the letter's parts and see the month.
         Nothing leaves this browser.
       </p>
@@ -375,10 +375,10 @@ export const OfferCalc: React.FC = () => {
         </summary>
         <ul style={{ paddingLeft: '1.1rem', marginTop: '0.4rem', fontSize: '0.72rem', color: 'hsl(var(--text-muted))', lineHeight: 1.6, display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
           <li>New regime, FY 2025-26 slabs; ₹{STANDARD_DEDUCTION.toLocaleString('en-IN')} standard deduction; §87A rebate to ₹12L with marginal relief; 4% cess; surcharge above ₹50L without its marginal relief. Old regime not modelled.</li>
-          <li>Basic assumed {BASIC_FRACTION * 100}% of fixed. EPF 12% + 12% on full basic (statutory ₹15k/mo cap ignored — many employers waive it). Gratuity at 4.81% of basic when toggled.</li>
-          <li>Professional tax ₹{PROF_TAX.toLocaleString('en-IN')}/yr (state-dependent). Bonus treated as paid evenly — an annual payout means leaner months than shown.</li>
+          <li>Basic assumed {BASIC_FRACTION * 100}% of fixed. EPF 12% + 12% on full basic (statutory ₹15k/mo cap ignored - many employers waive it). Gratuity at 4.81% of basic when toggled.</li>
+          <li>Professional tax ₹{PROF_TAX.toLocaleString('en-IN')}/yr (state-dependent). Bonus treated as paid evenly - an annual payout means leaner months than shown.</li>
           <li>ESOP shown at grant value, excluded from in-hand: it is taxed at vesting/exercise and is not cash until a liquidity event. Startup paper ≠ listed RSUs.</li>
-          <li>The whole tax model is one commented constant block at the top of <code>OfferCalc.tsx</code> — edit it when the Finance Act changes.</li>
+          <li>The whole tax model is one commented constant block at the top of <code>OfferCalc.tsx</code> - edit it when the Finance Act changes.</li>
         </ul>
       </details>
     </div>

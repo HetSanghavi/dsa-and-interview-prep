@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Square, Volume2 } from 'lucide-react';
 
 interface ReadAloudProps {
-  /** Read verbatim — pass prose, not markup. */
+  /** Read verbatim - pass prose, not markup. */
   text: string;
   /** Names what is being read, for screen readers ("Read the problem statement aloud"). */
   label: string;
@@ -10,7 +10,7 @@ interface ReadAloudProps {
 
 /**
  * Listen instead of read. Hearing a problem statement while your eyes stay on the
- * examples is closer to how interviews actually deliver problems — someone talks,
+ * examples is closer to how interviews actually deliver problems - someone talks,
  * you scan. Uses the browser's built-in SpeechSynthesis, so nothing is downloaded
  * and unsupported browsers simply never see the button.
  */
@@ -18,7 +18,7 @@ export const ReadAloud: React.FC<ReadAloudProps> = ({ text, label }) => {
   const [speaking, setSpeaking] = useState(false);
   const supported = typeof window !== 'undefined' && 'speechSynthesis' in window;
 
-  // The viewer swaps problems while this stays mounted — a voice still reading the
+  // The viewer swaps problems while this stays mounted - a voice still reading the
   // PREVIOUS problem over the new page is worse than silence.
   useEffect(() => {
     if (!supported) return;
@@ -50,7 +50,7 @@ export const ReadAloud: React.FC<ReadAloudProps> = ({ text, label }) => {
     utterance.rate = 0.95;
     // Prefer an English voice (the content is English), letting the platform default
     // win ties. getVoices() can legitimately be empty before the async voice list
-    // loads — then the engine's own default reads, which is the right fallback.
+    // loads - then the engine's own default reads, which is the right fallback.
     const voices = window.speechSynthesis.getVoices();
     const enVoice =
       voices.find(v => v.lang.startsWith('en') && v.default) ??

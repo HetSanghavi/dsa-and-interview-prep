@@ -1,11 +1,11 @@
 /**
- * Friend-challenge links — a drill setup folded into a URL.
+ * Friend-challenge links - a drill setup folded into a URL.
  *
  * The payload travels as #ch=base64url(json) in the hash, NOT a query string:
  * hashes never reach a server or its logs, survive static hosting, and a broken
  * one degrades to a normal page load instead of a 404. Titles travel instead of
  * internal ids so a pasted link is human-inspectable ("what am I being dared
- * into?") and stays valid across id churn in data updates — the receiving app
+ * into?") and stays valid across id churn in data updates - the receiving app
  * re-validates every title against its own catalogue before arming anything.
  */
 
@@ -51,19 +51,19 @@ export const b64urlDecode = (s: string): string | null => {
     const bin = atob(s.replace(/-/g, '+').replace(/_/g, '/'));
     return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
   } catch {
-    return null; // hand-mangled link — the caller shows nothing, never an error page
+    return null; // hand-mangled link - the caller shows nothing, never an error page
   }
 };
 
 /**
  * Full shareable URL for the current origin. Returns null only when the encoding
  * APIs are missing (callers fall back to not offering the button's copy).
- * Titles are capped defensively — a URL is a terrible transport for a novel.
+ * Titles are capped defensively - a URL is a terrible transport for a novel.
  */
 export const buildChallengeUrl = (titles: string[], mode: ChallengeMode): string | null => {
   const payload: ChallengePayload = {
     // Dedupe (a repeated title would become the same drill problem twice) and
-    // truncate by CODE POINTS — t.slice can split a surrogate pair and the lone
+    // truncate by CODE POINTS - t.slice can split a surrogate pair and the lone
     // half fails the decode-side title match, silently dropping the question.
     titles: [...new Set(titles)].slice(0, 10).map((t) => [...t].slice(0, 120).join('')),
     mode: MODES.includes(mode) ? mode : 'any',
@@ -78,7 +78,7 @@ export const buildChallengeUrl = (titles: string[], mode: ChallengeMode): string
  * Parse a location.hash into a challenge, or null for anything that isn't one.
  * Deliberately strict: this is the one place untrusted URL bytes enter the app,
  * so unknown shapes, absurd counts and non-string titles all read as "no
- * challenge" — never as an exception during App's mount.
+ * challenge" - never as an exception during App's mount.
  */
 export const parseChallengeHash = (hash: string): ChallengePayload | null => {
   const m = /^#ch=([A-Za-z0-9_-]+)$/.exec(hash);

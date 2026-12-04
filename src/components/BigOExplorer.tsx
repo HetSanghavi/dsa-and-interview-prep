@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { TrendingUp, X } from 'lucide-react';
 
 /**
- * Big-O growth explorer — six canonical curves on one interactive chart.
+ * Big-O growth explorer - six canonical curves on one interactive chart.
  *
  * Lands at: src/components/BigOExplorer.tsx
  *
@@ -38,8 +38,8 @@ const CURVES: Curve[] = [
 
 /**
  * Map a complexity badge token ("O(N log N)", "O(n^2)", "O(2^N)") onto a curve id.
- * Anything this cannot name with certainty — O(m·n), O(V+E), O(n^3), amortised
- * forms — returns null, and the caller highlights nothing rather than guessing.
+ * Anything this cannot name with certainty - O(m·n), O(V+E), O(n^3), amortised
+ * forms - returns null, and the caller highlights nothing rather than guessing.
  */
 export const parseBigO = (token: string): CurveId | null => {
   const t = token
@@ -62,7 +62,7 @@ export const parseBigO = (token: string): CurveId | null => {
   }
 };
 
-// Chart geometry (viewBox units — the SVG itself scales to its container).
+// Chart geometry (viewBox units - the SVG itself scales to its container).
 const VW = 520;
 const VH = 240;
 const PAD = { left: 44, right: 14, top: 12, bottom: 26 };
@@ -95,7 +95,7 @@ export const BigOExplorer: React.FC<BigOExplorerProps> = ({ highlight = null }) 
   const chart = useMemo(() => {
     // Y ceiling is the n² curve's top, NOT 2^n's: with 2^n as the ceiling every
     // other curve would flatten into one indistinguishable floor line. 2^n instead
-    // exits through the top of the chart — which IS the lesson.
+    // exits through the top of the chart - which IS the lesson.
     const topLog = Math.max(2 * Math.log10(n), 1);
     const paths = CURVES.map(curve => {
       const pts: string[] = [];
@@ -161,7 +161,7 @@ export const BigOExplorer: React.FC<BigOExplorerProps> = ({ highlight = null }) 
             </text>
           );
         })}
-        {/* Y ticks: floor, midpoint, ceiling — labelled in operations */}
+        {/* Y ticks: floor, midpoint, ceiling - labelled in operations */}
         {[0, 0.5, 1].map(f => {
           const y = PAD.top + PH - f * PH;
           const lv = logScale ? f * chart.topLog : Math.log10(Math.max(f, 1e-9)) + chart.topLog;
@@ -177,7 +177,7 @@ export const BigOExplorer: React.FC<BigOExplorerProps> = ({ highlight = null }) 
         <text x={PAD.left + PW} y={PAD.top + 8} fontSize="8.5" textAnchor="end" fill="hsl(var(--text-muted))">
           steps{logScale ? ' (log scale)' : ''}
         </text>
-        {/* Curves — highlighted one drawn last so it sits on top */}
+        {/* Curves - highlighted one drawn last so it sits on top */}
         {[...chart.paths]
           .sort((a, b) => Number(a.curve.id === highlight) - Number(b.curve.id === highlight))
           .map(({ curve, d, clipped }) => {
@@ -193,13 +193,13 @@ export const BigOExplorer: React.FC<BigOExplorerProps> = ({ highlight = null }) 
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
-                <title>{`${curve.label}${clipped ? ' — leaves the chart' : ''}`}</title>
+                <title>{`${curve.label}${clipped ? ' - leaves the chart' : ''}`}</title>
               </path>
             );
           })}
       </svg>
 
-      {/* Legend — swatch colors match stroke colors 1:1 */}
+      {/* Legend - swatch colors match stroke colors 1:1 */}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem 0.9rem' }}>
         {CURVES.map(c => (
           <span
@@ -259,7 +259,7 @@ export const BigOExplorer: React.FC<BigOExplorerProps> = ({ highlight = null }) 
         </table>
       </div>
       <p style={{ fontSize: '0.72rem', color: 'hsl(var(--text-muted))', lineHeight: 1.5 }}>
-        The ceiling is pinned to n² so the cheaper curves stay readable — 2ⁿ exits
+        The ceiling is pinned to n² so the cheaper curves stay readable - 2ⁿ exits
         the top almost immediately, which is exactly why exponential solutions die
         past n ≈ 25.
       </p>
@@ -270,14 +270,14 @@ export const BigOExplorer: React.FC<BigOExplorerProps> = ({ highlight = null }) 
 /**
  * The "see it on the curve" affordance next to a complexity badge: a small button
  * that opens the explorer in a modal with that approach's time complexity
- * highlighted. Unparseable forms (O(m·n), O(V+E), ...) still open the chart —
+ * highlighted. Unparseable forms (O(m·n), O(V+E), ...) still open the chart -
  * just with nothing spotlighted, never with a wrong guess.
  */
 export const BigOCurveButton: React.FC<{ token: string }> = ({ token }) => {
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
 
-  // Focus lands on the close button so Escape/Enter work immediately; no trap —
+  // Focus lands on the close button so Escape/Enter work immediately; no trap -
   // Tab can leave, Escape and backdrop click both close.
   useEffect(() => {
     if (open) closeRef.current?.focus();

@@ -42,7 +42,7 @@ const subscribeFont = (listener: () => void) => {
 
 const getFont = () => currentFont;
 
-/** Live editor font size in px — every mounted CodeEditor re-renders when it changes. */
+/** Live editor font size in px - every mounted CodeEditor re-renders when it changes. */
 export const useEditorFont = () => useSyncExternalStore(subscribeFont, getFont);
 
 /** A− / A+ stepper. Exported on its own so each host can place it in its own toolbar. */
@@ -87,11 +87,11 @@ export const EditorFontControl: React.FC = () => {
 /* ---- The editor ---------------------------------------------------------------------
    Overlay technique: the coloured code lives in a pointer-events-none layer BEHIND a
    textarea whose glyphs are transparent (caret stays visible via caretColor). Both
-   surfaces — plus the line-number gutter — share the exact same font metrics and
+   surfaces - plus the line-number gutter - share the exact same font metrics and
    padding, and are scroll-synced imperatively, so the caret always floats over the
    coloured glyph it "owns". */
 
-/** Shared by textarea, gutter and highlight layer — alignment depends on it. */
+/** Shared by textarea, gutter and highlight layer - alignment depends on it. */
 const LINE_HEIGHT = 1.6;
 const PAD = '1rem';
 
@@ -103,22 +103,22 @@ interface CodeEditorProps {
   onChange: (next: string) => void;
   /**
    * Host key handling runs FIRST; if it calls preventDefault (the playground's Tab
-   * indent and Cmd/Ctrl+Enter run), the editor adds nothing — those behaviours
+   * indent and Cmd/Ctrl+Enter run), the editor adds nothing - those behaviours
    * predate this component and must keep working exactly as before.
    */
   onKeyDown?: (e: React.KeyboardEvent<HTMLTextAreaElement>) => void;
   rows?: number;
-  /** The textarea is the only focusable part — this names it for screen readers. */
+  /** The textarea is the only focusable part - this names it for screen readers. */
   ariaLabel: string;
   /**
    * Per-line tokeniser. Python by default; SqlPlayground can pass an SQL one later
-   * without this file changing — the editor knows nothing about the language.
+   * without this file changing - the editor knows nothing about the language.
    */
   highlightLine?: (line: string) => React.ReactNode[];
   /**
    * Opt-in footer strip: this text on the left, a live "Ln X, Col Y" caret
    * readout on the right. Off unless a host asks for it, because the left half
-   * is a claim about persistence only the HOST can make truthfully — the editor
+   * is a claim about persistence only the HOST can make truthfully - the editor
    * does not save anything itself.
    */
   statusText?: string;
@@ -126,7 +126,7 @@ interface CodeEditorProps {
   ref?: React.Ref<HTMLTextAreaElement>;
 }
 
-/** 1-based line and column of `pos` within `text` — what an editor footer means
+/** 1-based line and column of `pos` within `text` - what an editor footer means
  *  by "Ln 3, Col 12". */
 const caretAt = (text: string, pos: number) => {
   const before = text.slice(0, pos);
@@ -169,13 +169,13 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
     if (gutterRef.current) gutterRef.current.scrollTop = el.scrollTop;
   };
 
-  // Edits and font changes move content without firing a scroll event — re-sync after
+  // Edits and font changes move content without firing a scroll event - re-sync after
   // every commit so the layers can never be left one keystroke behind.
   useEffect(syncScroll);
 
   /** Replace the value and put the caret where the edit leaves it. */
   /** Insert via setRangeText so the browser records it on the textarea's native
-   *  undo stack — replacing `value` wholesale wipes Cmd+Z history on every
+   *  undo stack - replacing `value` wholesale wipes Cmd+Z history on every
    *  auto-close/indent, which readers of their own half-typed code rely on. */
   const applyEdit = (el: HTMLTextAreaElement, insert: string, start: number, end: number, caret: number) => {
     el.setRangeText(insert, start, end, 'preserve');
@@ -200,7 +200,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
       return;
     }
 
-    // Auto-close — only on an empty selection, so selecting text and typing a bracket
+    // Auto-close - only on an empty selection, so selecting text and typing a bracket
     // keeps the native "replace selection" behaviour.
     if (empty && PAIRS[e.key]) {
       // Quotes double as closers; skip pairing right after a word character so an
@@ -214,7 +214,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
     }
 
     // Auto-indent: Python's block structure IS whitespace, so Enter carries the
-    // current depth over — and goes one level deeper after a colon, because that is
+    // current depth over - and goes one level deeper after a colon, because that is
     // what the colon means. Plain Enter only: modified Enter belongs to the host.
     if (e.key === 'Enter' && empty && !e.metaKey && !e.ctrlKey && !e.altKey) {
       e.preventDefault();
@@ -286,7 +286,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
 
       <div style={{ position: 'relative', flex: 1, minWidth: 0 }}>
         {/* Highlight layer, painted behind the textarea. overflow:hidden (not auto) so
-            it can never grow its own scrollbars — it only mirrors the textarea's. */}
+            it can never grow its own scrollbars - it only mirrors the textarea's. */}
         <div
           ref={layerRef}
           aria-hidden="true"

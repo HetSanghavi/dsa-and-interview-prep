@@ -22,7 +22,7 @@ interface PlanWizardProps {
 /**
  * Lands at: src/components/PlanWizard.tsx
  *
- * Three questions — when, how many hours, what mix — become a weekly plan the
+ * Three questions - when, how many hours, what mix - become a weekly plan the
  * Dashboard can hold you to. The wizard exists because "I'll finish the sheet
  * before my interview" is a hope, not a plan, until it's divided by the calendar.
  *
@@ -32,7 +32,7 @@ interface PlanWizardProps {
  */
 
 // Sliders are relative WEIGHTS (each 0–10), normalized to percentages at read
-// time — three sliders that must sum to 100 fight the user on every drag.
+// time - three sliders that must sum to 100 fight the user on every drag.
 interface FormState {
   mode: 'date' | 'weeks';
   targetDate: string;
@@ -46,7 +46,7 @@ interface FormState {
 const barColor = (pct: number) =>
   pct >= 100 ? 'hsl(var(--easy))' : pct >= 50 ? 'hsl(var(--medium))' : 'hsl(var(--hard))';
 
-/** One "done X of Y" row — same visual grammar as the Dashboard's pattern bars. */
+/** One "done X of Y" row - same visual grammar as the Dashboard's pattern bars. */
 const TargetBar: React.FC<{ label: string; done: number; target: number }> = ({
   label,
   done,
@@ -59,7 +59,7 @@ const TargetBar: React.FC<{ label: string; done: number; target: number }> = ({
         <span style={{ fontWeight: 600 }}>{label}</span>
         <span style={{ color: 'hsl(var(--text-muted))' }}>
           {done}/{target}
-          {target === 0 && ' — nothing planned'}
+          {target === 0 && ' - nothing planned'}
         </span>
       </div>
       <div style={{ height: '6px', borderRadius: '3px', background: 'hsl(var(--bg-tertiary))', overflow: 'hidden' }}>
@@ -144,7 +144,7 @@ export const PlanWizard: React.FC<PlanWizardProps> = ({
     ? measureWeek(config, plan, dsaSolvedCount, sqlSolvedCount)
     : null;
 
-  // A week rollover surfaces as progress.rebasedPlan — commit it ONCE, outside
+  // A week rollover surfaces as progress.rebasedPlan - commit it ONCE, outside
   // render, and update our own state so the next render measures from the new
   // baseline instead of re-stamping forever.
   const rebased = progress?.rebasedPlan;
@@ -207,12 +207,12 @@ export const PlanWizard: React.FC<PlanWizardProps> = ({
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
           <p style={{ fontSize: '0.8rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.55 }}>
             {remainingDsa + remainingSql === 0
-              ? 'Everything is solved — a plan here would only schedule victory laps. Reviews still come due on their own ladder.'
+              ? 'Everything is solved - a plan here would only schedule victory laps. Reviews still come due on their own ladder.'
               : `${remainingDsa} DSA + ${remainingSql} SQL problems remain. Say when and how much, and this becomes weekly targets.`}
           </p>
 
           <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
-            {/* Date OR weeks — a toggle, because asking for both invites contradiction. */}
+            {/* Date OR weeks - a toggle, because asking for both invites contradiction. */}
             <div style={{ display: 'flex', gap: '0.35rem' }}>
               <button
                 className={form.mode === 'date' ? 'btn btn-primary' : 'btn btn-secondary'}
@@ -346,7 +346,7 @@ export const PlanWizard: React.FC<PlanWizardProps> = ({
                   <strong style={{ color: 'hsl(var(--medium))' }}>
                     Behind by {progress.behind.total} item{progress.behind.total === 1 ? '' : 's'}
                   </strong>{' '}
-                  for day {progress.daysElapsed} of 7 — smallest catch-up:{' '}
+                  for day {progress.daysElapsed} of 7 - smallest catch-up:{' '}
                   {/* Reviews first: at ~5 minutes each they're the cheapest way back on pace. */}
                   {[
                     progress.behind.reviews > 0 && `${progress.behind.reviews} review${progress.behind.reviews === 1 ? '' : 's'}`,
@@ -360,7 +360,7 @@ export const PlanWizard: React.FC<PlanWizardProps> = ({
               ) : progress.ahead > 0 ? (
                 <>
                   <strong style={{ color: 'hsl(var(--easy))' }}>Ahead by {progress.ahead}</strong> on day{' '}
-                  {progress.daysElapsed} of 7 — banked, not borrowed. Keep the streak fed.
+                  {progress.daysElapsed} of 7 - banked, not borrowed. Keep the streak fed.
                 </>
               ) : (
                 <>
@@ -374,13 +374,13 @@ export const PlanWizard: React.FC<PlanWizardProps> = ({
           {plan && plan.uncoveredDsa + plan.uncoveredSql > 0 && (
             <p style={{ fontSize: '0.72rem', color: 'hsl(var(--text-muted))', lineHeight: 1.5 }}>
               Honest print: at {config?.hoursPerWeek}h/week this mix leaves ~{plan.uncoveredDsa} DSA
-              {plan.uncoveredSql > 0 && ` + ${plan.uncoveredSql} SQL`} uncovered by the end — more
+              {plan.uncoveredSql > 0 && ` + ${plan.uncoveredSql} SQL`} uncovered by the end - more
               hours, more weeks, or a heavier DSA share would close it.
             </p>
           )}
           {progress.planEnded && (
             <p style={{ fontSize: '0.75rem', color: 'hsl(var(--medium))' }}>
-              The planned window is over — rebuild to cut fresh targets from what remains.
+              The planned window is over - rebuild to cut fresh targets from what remains.
             </p>
           )}
 

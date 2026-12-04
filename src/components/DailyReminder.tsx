@@ -10,14 +10,14 @@ import { dueQuestionIds } from '../utils/review';
  * A daily "your reviews are waiting" ping at a time the learner picks.
  *
  * Honesty first: this runs on a setTimeout chain, so it only fires while the
- * app is OPEN in a tab — the card says so in plain words instead of pretending
+ * app is OPEN in a tab - the card says so in plain words instead of pretending
  * to be a background service. Notification permission is requested ONLY on the
  * explicit enable click (an unasked permission prompt is how notifications get
- * blocked forever — same stance as Toast.tsx), and a denied/unsupported browser
+ * blocked forever - same stance as Toast.tsx), and a denied/unsupported browser
  * gets an in-app toast instead of silence.
  *
  * Stats stays mounted behind display:none while other tabs are open (see
- * App.tsx), which is exactly what keeps this timer alive across navigation —
+ * App.tsx), which is exactly what keeps this timer alive across navigation -
  * and exactly why the fallback toast must render through a portal, or it would
  * be hidden along with the tab it lives in.
  */
@@ -53,8 +53,8 @@ const msUntil = (time: string): number => {
 const dueMessage = () => {
   const due = dueQuestionIds().length;
   return due > 0
-    ? `${due} problem${due === 1 ? ' is' : 's are'} due for review — recall fades on a schedule.`
-    : 'Nothing due right now — a good moment to get ahead of tomorrow.';
+    ? `${due} problem${due === 1 ? ' is' : 's are'} due for review - recall fades on a schedule.`
+    : 'Nothing due right now - a good moment to get ahead of tomorrow.';
 };
 
 export const DailyReminder: React.FC = () => {
@@ -104,7 +104,7 @@ export const DailyReminder: React.FC = () => {
   }, [cfg.enabled, cfg.time]);
 
   const enable = () => {
-    // Permission is requested HERE and only here — behind the learner's own click.
+    // Permission is requested HERE and only here - behind the learner's own click.
     if ('Notification' in window && Notification.permission === 'default') {
       Notification.requestPermission()
         .then((p) => setPermission(p))
@@ -115,9 +115,9 @@ export const DailyReminder: React.FC = () => {
 
   const statusLine =
     permission === 'unsupported'
-      ? 'This browser has no system notifications — you’ll get an in-app note instead.'
+      ? 'This browser has no system notifications - you’ll get an in-app note instead.'
       : permission === 'denied'
-        ? 'Notifications are blocked in browser settings — falling back to an in-app note.'
+        ? 'Notifications are blocked in browser settings - falling back to an in-app note.'
         : permission === 'granted'
           ? 'System notifications are on.'
           : 'Enabling will ask for notification permission once.';
@@ -136,7 +136,7 @@ export const DailyReminder: React.FC = () => {
         Daily reminder
       </h3>
       <p style={{ fontSize: '0.78rem', color: 'hsl(var(--text-muted))', lineHeight: 1.55 }}>
-        A once-a-day ping with what’s due. Works while the app is open — install the
+        A once-a-day ping with what’s due. Works while the app is open - install the
         app for the badge.
       </p>
 

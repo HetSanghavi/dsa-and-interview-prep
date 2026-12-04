@@ -14,7 +14,7 @@ import {
 /**
  * Sign-in for an app that has no server.
  *
- * There is no account here and there is not going to be one — every byte of
+ * There is no account here and there is not going to be one - every byte of
  * progress lives in this browser. What this button signs you into is a named
  * local profile: the same mechanism the display panel exposes under "Profiles",
  * surfaced where people actually look for a login. Two people sharing a laptop
@@ -22,8 +22,8 @@ import {
  * whole-for-whole trade, never a merge.
  *
  * The copy is deliberate about this. Calling it "Sign in" and letting someone
- * assume their progress is on a server somewhere — recoverable after a cache
- * clear, syncing to their phone — would be a lie the first wiped browser
+ * assume their progress is on a server somewhere - recoverable after a cache
+ * clear, syncing to their phone - would be a lie the first wiped browser
  * exposes. So the button says sign in, and the panel says exactly what that
  * means.
  *
@@ -74,7 +74,7 @@ export const ProfileButton: React.FC = () => {
     const ok = await saveProfile(name);
     setBusy(false);
     if (!ok) {
-      setNote('Could not save — this browser may be blocking IndexedDB (private window?).');
+      setNote('Could not save - this browser may be blocking IndexedDB (private window?).');
       return;
     }
     // Naming the current data also claims it, which is what makes a later switch safe.
@@ -87,22 +87,22 @@ export const ProfileButton: React.FC = () => {
   const switchTo = async (name: string) => {
     if (busy || name === active) return;
     if (!active) {
-      setNote('Name this browser’s progress first (box below) — otherwise switching would overwrite it with no way back.');
+      setNote('Name this browser’s progress first (box below) - otherwise switching would overwrite it with no way back.');
       return;
     }
     const entries = await readProfileEntries(name);
     if (!entries) {
-      setNote(`Profile "${name}" could not be read — nothing was changed.`);
+      setNote(`Profile "${name}" could not be read - nothing was changed.`);
       return;
     }
     if (!window.confirm(
-      `Switch to "${name}"?\n\nEverything on this browser is saved into "${active}" first, then "${name}" takes over and the page reloads. Nothing is merged — profiles trade places whole.\n\n${compareBackups(entries)}`,
+      `Switch to "${name}"?\n\nEverything on this browser is saved into "${active}" first, then "${name}" takes over and the page reloads. Nothing is merged - profiles trade places whole.\n\n${compareBackups(entries)}`,
     )) return;
 
     setBusy(true);
     if (!(await saveProfile(active))) {
       setBusy(false);
-      setNote(`Could not bank the current data into "${active}" — switch cancelled, nothing changed.`);
+      setNote(`Could not bank the current data into "${active}" - switch cancelled, nothing changed.`);
       return;
     }
     if (!restoreEntries(entries)) {
@@ -144,7 +144,7 @@ export const ProfileButton: React.FC = () => {
           </div>
 
           <p style={{ fontSize: '0.72rem', color: 'hsl(var(--text-muted))', lineHeight: 1.5 }}>
-            No account, no server — a profile is a named copy of your progress kept in
+            No account, no server - a profile is a named copy of your progress kept in
             this browser. Good for sharing a laptop; it will not follow you to another
             device, and clearing site data clears it.
           </p>

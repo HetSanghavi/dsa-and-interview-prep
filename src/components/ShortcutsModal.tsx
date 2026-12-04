@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Keyboard, X } from 'lucide-react';
 
 /**
- * '?' cheat sheet — every REAL keyboard shortcut in the app on one card.
+ * '?' cheat sheet - every REAL keyboard shortcut in the app on one card.
  *
  * The list below was read out of the actual handlers, not imagined:
  *  - ⌘/Ctrl+K …… App.tsx (palette toggle)
@@ -11,7 +11,7 @@ import { Keyboard, X } from 'lucide-react';
  *  - ⌘/Ctrl+Enter, Tab, Shift+Tab …… PythonPlayground.tsx / SqlPlayground.tsx /
  *    SqlSandbox.tsx / CodeEditor.tsx
  *  - Esc …… every overlay (palette, settings popover, dialogs, this sheet)
- * If a shortcut isn't wired somewhere, it doesn't get a row — a cheat sheet
+ * If a shortcut isn't wired somewhere, it doesn't get a row - a cheat sheet
  * that flatters the app teaches people to stop trusting it.
  *
  * Lands at: src/components/ShortcutsModal.tsx (mounted once, app-wide, in App)
@@ -24,7 +24,7 @@ interface Row {
 }
 
 const ROWS: Row[] = [
-  { keys: ['⌘/Ctrl', 'K'], does: 'Open the command palette — problems, theory sections, quick actions', where: 'Anywhere' },
+  { keys: ['⌘/Ctrl', 'K'], does: 'Open the command palette - problems, theory sections, quick actions', where: 'Anywhere' },
   { keys: ['↑', '↓', 'Enter'], does: 'Move through palette results and run the highlighted one', where: 'Command palette' },
   { keys: ['j', 'k'], does: 'Walk the highlight down / up the visible question rows', where: 'DSA question list' },
   { keys: ['o', 'Enter'], does: 'Open the highlighted question', where: 'DSA question list' },
@@ -32,7 +32,7 @@ const ROWS: Row[] = [
   { keys: ['b'], does: 'Toggle bookmark on the highlighted question', where: 'DSA question list' },
   { keys: ['⌘/Ctrl', 'Enter'], does: 'Run your code against the tests / run the query', where: 'Python playground & SQL sandbox' },
   { keys: ['Tab'], does: 'Indent four spaces (it is a code editor, not a form)', where: 'Code editors' },
-  { keys: ['Shift', 'Tab'], does: 'Leave the editor — Tab is never a trap here', where: 'Code editors' },
+  { keys: ['Shift', 'Tab'], does: 'Leave the editor - Tab is never a trap here', where: 'Code editors' },
   { keys: ['Esc'], does: 'Close the nearest open thing: palette, popover, dialog, this sheet', where: 'Anywhere' },
   { keys: ['?'], does: 'Open (or close) this cheat sheet', where: 'Anywhere you are not typing' },
 ];
@@ -57,10 +57,10 @@ const Key: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 export const ShortcutsModal: React.FC = () => {
   const [open, setOpen] = useState(false);
   // Mirrored into a ref so the mount-once window listener below never reads a
-  // stale closure — the same idiom useListNavigation uses.
+  // stale closure - the same idiom useListNavigation uses.
   const openRef = useRef(false);
   const panelRef = useRef<HTMLDivElement>(null);
-  /** Whatever had focus before '?' opened us — restored on close so keyboard
+  /** Whatever had focus before '?' opened us - restored on close so keyboard
    *  users land back where they were, not at the top of the page. */
   const prevFocus = useRef<HTMLElement | null>(null);
 
@@ -83,7 +83,7 @@ export const ShortcutsModal: React.FC = () => {
         setBoth(!openRef.current);
       } else if (e.key === 'Escape' && openRef.current) {
         // Bubble phase on purpose: capture-phase Escape handlers (the settings
-        // popover) get to close their own thing first and stop propagation —
+        // popover) get to close their own thing first and stop propagation -
         // one press, one closed thing.
         setBoth(false);
       }
@@ -171,7 +171,7 @@ export const ShortcutsModal: React.FC = () => {
 
         <span style={{ fontSize: '0.72rem', color: 'hsl(var(--text-muted))', lineHeight: 1.6 }}>
           The single-letter keys (j/k/o/s/b, ?) sleep whenever you are typing in any
-          input or editor — typed text is text, never navigation.
+          input or editor - typed text is text, never navigation.
         </span>
       </div>
     </div>

@@ -12,7 +12,7 @@ import {
 } from '../utils/review';
 
 /**
- * SQL flashcard deck — CoreHub's deck mechanics (due-first queue, 20-new cap, the
+ * SQL flashcard deck - CoreHub's deck mechanics (due-first queue, 20-new cap, the
  * easy/shaky/blanked grade triad) applied to one flat deck of SQL cards. Deliberately
  * self-contained rather than a CoreHub refactor: CoreHub's deck is entangled with its
  * subject navigation, and extracting it would put two shipping surfaces at risk to
@@ -31,7 +31,7 @@ interface SqlFlashcard {
 
 /** ORDER IS IDENTITY: review ids are `sqlcard-<index>`, so a learner's grades live
  *  against a card's position in sqlFlashcards.json. Content updates must APPEND new
- *  cards, never reorder or delete — same contract as coreSubjects.ts flashcards. */
+ *  cards, never reorder or delete - same contract as coreSubjects.ts flashcards. */
 const cards = sqlFlashcardsJson as SqlFlashcard[];
 const cardId = (index: number) => `sqlcard-${index}`;
 
@@ -73,7 +73,7 @@ const StatChip: React.FC<{ value: number; label: string; hue: string }> = ({ val
 
 export const SqlDeck: React.FC = () => {
   const [reviews, setReviews] = useState<ReviewState>(() => readReviews());
-  // Session queue is a snapshot advanced by position, NOT recomputed per grade —
+  // Session queue is a snapshot advanced by position, NOT recomputed per grade -
   // a live-derived queue would reshuffle under the learner's hands mid-session.
   const [queue, setQueue] = useState<string[]>(() => buildQueue(readReviews(), NEW_PER_SESSION));
   const [pos, setPos] = useState(0);
@@ -103,7 +103,7 @@ export const SqlDeck: React.FC = () => {
     return { due, fresh, learning, mature };
   }, [reviews]);
 
-  /** Soonest a not-yet-due card comes back — for the all-clear panel. */
+  /** Soonest a not-yet-due card comes back - for the all-clear panel. */
   const nextDueDays = useMemo(() => {
     let best: number | null = null;
     cards.forEach((_, i) => {
@@ -120,7 +120,7 @@ export const SqlDeck: React.FC = () => {
     return cards[idx] ?? null;
   }, [currentId]);
 
-  // Grading is the ONLY way a card advances — never on flip, never on skip —
+  // Grading is the ONLY way a card advances - never on flip, never on skip -
   // because an auto-grade is a schedule built on data the learner never gave.
   const grade = (recall: Recall) => {
     if (!currentId) return;
@@ -147,7 +147,7 @@ export const SqlDeck: React.FC = () => {
     setQueue(q => [...q, ...more]);
   };
 
-  // The stub JSON ships empty until the generated deck lands — say so honestly
+  // The stub JSON ships empty until the generated deck lands - say so honestly
   // instead of rendering a zero-card session screen.
   if (cards.length === 0) {
     return (
@@ -165,7 +165,7 @@ export const SqlDeck: React.FC = () => {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-      {/* Deck stats — same ledger vocabulary as the Stats tab and CoreHub */}
+      {/* Deck stats - same ledger vocabulary as the Stats tab and CoreHub */}
       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
         <StatChip value={deckStats.due} label="due today" hue="medium" />
         <StatChip value={deckStats.fresh} label="new" hue="secondary" />
@@ -174,7 +174,7 @@ export const SqlDeck: React.FC = () => {
       </div>
 
       {currentId && currentCard ? (
-        /* key={currentId} remounts the card so animate-in replays per card —
+        /* key={currentId} remounts the card so animate-in replays per card -
            prefers-reduced-motion flattens it via the global CSS block. */
         <div
           key={currentId}
@@ -210,7 +210,7 @@ export const SqlDeck: React.FC = () => {
           {!showBack ? (
             <>
               <p style={{ fontSize: '0.8rem', color: 'hsl(var(--text-muted))' }}>
-                Say it before you flip — recognising the back is not the same as recalling it.
+                Say it before you flip - recognising the back is not the same as recalling it.
               </p>
               <button
                 type="button"
@@ -233,7 +233,7 @@ export const SqlDeck: React.FC = () => {
               >
                 {currentCard.back}
               </div>
-              {/* Grading is the only exit — flipping never schedules anything */}
+              {/* Grading is the only exit - flipping never schedules anything */}
               <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
                 {GRADES.map(g => (
                   <button
@@ -264,7 +264,7 @@ export const SqlDeck: React.FC = () => {
         </div>
       ) : (
         /* Session over (or nothing to do). New cards only mix in AFTER due ones, and
-           only up to the cap — "keep going" is the explicit opt-in for more today. */
+           only up to the cap - "keep going" is the explicit opt-in for more today. */
         <div
           className="glass animate-in"
           style={{
@@ -280,7 +280,7 @@ export const SqlDeck: React.FC = () => {
             {freshBeyondQueue > 0
               ? `${freshBeyondQueue} new card${freshBeyondQueue === 1 ? '' : 's'} ${freshBeyondQueue === 1 ? 'is' : 'are'} waiting beyond today's cap of ${NEW_PER_SESSION}.`
               : nextDueDays !== null
-                ? `The next card comes back in ${nextDueDays} day${nextDueDays === 1 ? '' : 's'} — that gap is the schedule working, not a reason to re-cram.`
+                ? `The next card comes back in ${nextDueDays} day${nextDueDays === 1 ? '' : 's'} - that gap is the schedule working, not a reason to re-cram.`
                 : 'Every card in this deck is scheduled. Come back when some fall due.'}
           </p>
           <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>

@@ -5,13 +5,13 @@ import { readText, writeText } from '../utils/persistence';
 import probeBankJson from '../data/probeBank.json';
 
 /**
- * Probe drill — the sharper pushes behind the scripted follow-ups.
+ * Probe drill - the sharper pushes behind the scripted follow-ups.
  *
  * A question's followUps are ABOUT this problem; a real interviewer also probes the
  * PATTERN itself ("why can't the window ever shrink past the answer?"). This draws
  * three probes from the pattern bank that match the question's primary pattern,
  * demands a written answer, and only then reveals what an interviewer is listening
- * for — reading the rubric first would turn recall practice into recognition.
+ * for - reading the rubric first would turn recall practice into recognition.
  *
  * Mounted twice on purpose: as a standalone panel on the problem page, and inside
  * the full loop's follow-up phase. Both write the SAME `probe-<id>-<n>` keys, so an
@@ -48,7 +48,7 @@ const bank: Record<string, Probe[]> = (() => {
   return out;
 })();
 
-/** Stable tiny hash — the seed that makes "this question's three probes" a fact
+/** Stable tiny hash - the seed that makes "this question's three probes" a fact
  *  about the question rather than a fact about today's Math.random(). */
 const hashId = (s: string): number => {
   let h = 0;
@@ -112,12 +112,12 @@ export const ProbeDrill: React.FC<ProbeDrillProps> = ({ question }) => {
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
         <Ear size={18} color="hsl(var(--medium))" aria-hidden="true" />
         <h4 style={{ fontWeight: 700, fontSize: '1rem', flex: 1, minWidth: '160px' }}>
-          Probe drill — {primary}
+          Probe drill - {primary}
         </h4>
       </div>
       <p style={{ fontSize: '0.8rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.55 }}>
         Three pushes an interviewer aims at the <em>pattern</em>, not this exact problem.
-        Answer in writing first — the "listening for" line only shows after you commit,
+        Answer in writing first - the "listening for" line only shows after you commit,
         because reading the rubric before answering is recognition, not recall.
       </p>
 
@@ -141,7 +141,7 @@ export const ProbeDrill: React.FC<ProbeDrillProps> = ({ question }) => {
               value={answer}
               onChange={e => setAnswer(n, e.target.value)}
               aria-label={`Your answer to probe ${ord + 1}`}
-              placeholder="Answer like you're in the room — direction first, then cost."
+              placeholder="Answer like you're in the room - direction first, then cost."
               rows={3}
               style={{
                 width: '100%', resize: 'vertical', fontFamily: 'var(--font-sans)', fontSize: '0.85rem',
@@ -163,7 +163,7 @@ export const ProbeDrill: React.FC<ProbeDrillProps> = ({ question }) => {
                 </button>
                 {answer.trim().length === 0 && (
                   <span style={{ fontSize: '0.7rem', color: 'hsl(var(--text-muted))' }}>
-                    write something first — even a wrong direction beats a blank
+                    write something first - even a wrong direction beats a blank
                   </span>
                 )}
               </div>
@@ -187,7 +187,7 @@ export const ProbeDrill: React.FC<ProbeDrillProps> = ({ question }) => {
       })}
 
       <span style={{ fontSize: '0.68rem', color: 'hsl(var(--text-muted))' }}>
-        Answers save on this browser — the full loop's follow-up phase shows these same
+        Answers save on this browser - the full loop's follow-up phase shows these same
         three probes, and your answers travel with them.
       </span>
     </div>

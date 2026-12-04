@@ -18,19 +18,19 @@ import {
 import { readBlindMode, readWarmupEnabled, setBlindMode, setWarmupEnabled } from '../utils/studyModes';
 
 /**
- * Display settings (features 45–48) — a gear in the Sidebar footer opening a small
+ * Display settings (features 45–48) - a gear in the Sidebar footer opening a small
  * popover: text size, font, high contrast, reduce motion. Every change applies
  * instantly (utils/uiPrefs stamps <html>) and persists; main.tsx re-stamps the
  * saved choices before first paint, the same boot path the theme uses.
  *
  * Popover, not page: these are set once and left alone, so they must not cost a
- * whole screen — the same reasoning as the ThemeToggle living down here.
+ * whole screen - the same reasoning as the ThemeToggle living down here.
  *
  * Lands at: src/components/SettingsPanel.tsx
  */
 
 /** Shared look for segmented-choice buttons. Selection is carried by aria-pressed
- *  plus a border/weight change — never colour alone. */
+ *  plus a border/weight change - never colour alone. */
 const segStyle = (active: boolean): React.CSSProperties => ({
   flex: 1,
   padding: '0.4rem 0.3rem',
@@ -69,7 +69,7 @@ export const SettingsPanel: React.FC = () => {
   // [platform-safety] Compact density (feature 38) mirrors 'ui-density' the
   // same way; utils/density owns the truth and the <html> stamp.
   const [compact, setCompact] = useState(() => readDensity() === 'compact');
-  // [learnsci] Study modes — warm-up gate + blind mode. utils/studyModes owns the
+  // [learnsci] Study modes - warm-up gate + blind mode. utils/studyModes owns the
   // truth; these mirrors only drive re-renders (same stance as uiPrefs above).
   const [warmupOn, setWarmupOn] = useState(readWarmupEnabled);
   const [blindOn, setBlindOn] = useState(readBlindMode);
@@ -82,7 +82,7 @@ export const SettingsPanel: React.FC = () => {
     if (open) panelRef.current?.focus();
   }, [open]);
 
-  // [discover] The ⌘K palette's "Open display settings" action — the panel is
+  // [discover] The ⌘K palette's "Open display settings" action - the panel is
   // easy to miss down in the footer, and the palette is exactly how buried
   // things get found. Event, not lifted state: App shouldn't own this popover.
   useEffect(() => {
@@ -95,11 +95,11 @@ export const SettingsPanel: React.FC = () => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        // Capture + stop so a screen-level Escape handler doesn't ALSO fire —
+        // Capture + stop so a screen-level Escape handler doesn't ALSO fire -
         // one press should close the nearest thing, not two things.
         e.stopPropagation();
         setOpen(false);
-        // Focus returns to the invoker — the popover contract that keeps
+        // Focus returns to the invoker - the popover contract that keeps
         // keyboard users from being dumped back at the top of the page.
         gearRef.current?.focus();
       }
@@ -107,7 +107,7 @@ export const SettingsPanel: React.FC = () => {
     const onDown = (e: PointerEvent) => {
       const t = e.target as Node;
       if (panelRef.current?.contains(t) || gearRef.current?.contains(t)) return;
-      // Click-away closes WITHOUT stealing focus — the click already chose a
+      // Click-away closes WITHOUT stealing focus - the click already chose a
       // new target, and yanking focus back would fight that choice.
       setOpen(false);
     };
@@ -161,7 +161,7 @@ export const SettingsPanel: React.FC = () => {
           tabIndex={-1}
           role="dialog"
           aria-label="Display settings"
-          /* ui-settings-pop exists only for the <=900px top-bar flip in CSS —
+          /* ui-settings-pop exists only for the <=900px top-bar flip in CSS -
              "above the gear" is off-screen when the footer is in the top bar. */
           className="glass animate-pop ui-settings-pop"
           style={{
@@ -258,7 +258,7 @@ export const SettingsPanel: React.FC = () => {
               Compact layout
             </label>
             <span style={{ fontSize: '0.7rem', color: 'hsl(var(--text-muted))', lineHeight: 1.5 }}>
-              Tighter cards and lists — more on screen, less breathing room.
+              Tighter cards and lists - more on screen, less breathing room.
             </span>
           </div>
 
@@ -293,7 +293,7 @@ export const SettingsPanel: React.FC = () => {
               Blind mode
             </label>
             <span style={{ fontSize: '0.7rem', color: 'hsl(var(--text-muted))', lineHeight: 1.5 }}>
-              Hides difficulty labels everywhere — interviews never tell you how hard it is.
+              Hides difficulty labels everywhere - interviews never tell you how hard it is.
             </span>
           </div>
 

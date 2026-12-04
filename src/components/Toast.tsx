@@ -19,7 +19,7 @@ const MIN_DUE = 3;
 /**
  * Load-time reminder that the review queue has piled up.
  *
- * The Dashboard already shows what's due — but only to people who open the
+ * The Dashboard already shows what's due - but only to people who open the
  * Dashboard. This meets them wherever they land. The system Notification API is
  * used ONLY when permission is already granted (some other surface asked and
  * the user said yes); it is never requested here, because an unasked permission
@@ -27,7 +27,7 @@ const MIN_DUE = 3;
  * in-app toast, which needs no permission at all.
  */
 export const DueReviewNudge: React.FC<DueReviewNudgeProps> = ({ onJump }) => {
-  // Snapshot once on mount: this is a load-time nudge, not a live counter —
+  // Snapshot once on mount: this is a load-time nudge, not a live counter -
   // the Dashboard panel is the live view.
   const [dueCount] = useState(() => dueQuestionIds().length);
   const [dismissed, setDismissed] = useState(() => readText(SEEN_KEY) === todayISO());
@@ -49,13 +49,13 @@ export const DueReviewNudge: React.FC<DueReviewNudgeProps> = ({ onJump }) => {
         onJump();
         n.close();
       };
-      // A delivered notification counts as today's nudge — no double-dipping
+      // A delivered notification counts as today's nudge - no double-dipping
       // with the toast, no repeat on the next reload.
       writeText(SEEN_KEY, todayISO());
       setViaSystem(true);
     } catch {
       // Some browsers (Android Chrome) throw on the constructor outside a
-      // service worker — the toast below covers them.
+      // service worker - the toast below covers them.
     }
     // Mount-once on purpose: one nudge per load, decided with load-time state.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -70,16 +70,16 @@ export const DueReviewNudge: React.FC<DueReviewNudgeProps> = ({ onJump }) => {
 
   return (
     // role="status": announced politely by screen readers without stealing
-    // focus — a reminder must never interrupt what someone is typing.
+    // focus - a reminder must never interrupt what someone is typing.
     <div data-floating-ui="true"
       role="status"
       className="glass animate-in"
       style={{
         // Bottom-LEFT: the focus clock owns bottom-right and the drill bar owns
-        // bottom-center — three fixed overlays can be alive at once, and a buried
+        // bottom-center - three fixed overlays can be alive at once, and a buried
         // dismiss button is worse than no toast.
         position: 'fixed', bottom: '1rem', left: '1rem',
-        // Above MockDrill's floating timer bar (120) — a nudge you can't see
+        // Above MockDrill's floating timer bar (120) - a nudge you can't see
         // because a clock overlaps it never gets dismissed, only re-shown.
         zIndex: 130,
         display: 'flex', alignItems: 'center', gap: '0.75rem',
@@ -95,7 +95,7 @@ export const DueReviewNudge: React.FC<DueReviewNudgeProps> = ({ onJump }) => {
           {dueCount} problems are due for review
         </p>
         <p style={{ fontSize: '0.72rem', color: 'hsl(var(--text-muted))', marginTop: '0.15rem' }}>
-          Solved once isn't held — the ladder brought these back on purpose.
+          Solved once isn't held - the ladder brought these back on purpose.
         </p>
       </div>
       <button

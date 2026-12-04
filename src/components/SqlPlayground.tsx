@@ -35,7 +35,7 @@ const ResultTable: React.FC<{ headers: string[]; rows: (string | number | null)[
 );
 
 /** Plain-language decoding under the raw engine error. Local (and duplicated in
- *  SqlSandbox) the same way ResultTable is — these two surfaces deliberately do not
+ *  SqlSandbox) the same way ResultTable is - these two surfaces deliberately do not
  *  import each other's internals. */
 const ErrorHint: React.FC<{ error?: string }> = ({ error }) => {
   const hint = decodeSqlError(error);
@@ -57,7 +57,7 @@ const ErrorHint: React.FC<{ error?: string }> = ({ error }) => {
 
 /** The TestWriter verdict: the learner's predicted rows vs rows actually produced. */
 const PredictionReport: React.FC<{ diff: PredictionDiff; sourceNote: string }> = ({ diff, sourceNote }) => {
-  // A missed prediction is information, not failure — amber, never red.
+  // A missed prediction is information, not failure - amber, never red.
   const tone = diff.matches ? 'easy' : 'medium';
   const rowList = (rows: string[][], label: string) => (
     <div>
@@ -85,7 +85,7 @@ const PredictionReport: React.FC<{ diff: PredictionDiff; sourceNote: string }> =
         {diff.matches ? <Check size={15} /> : <X size={15} />}
         <span>
           {diff.matches
-            ? `Prediction exactly right — all ${diff.total} row${diff.total === 1 ? '' : 's'}.`
+            ? `Prediction exactly right - all ${diff.total} row${diff.total === 1 ? '' : 's'}.`
             : `${diff.matched} of ${diff.total} row${diff.total === 1 ? '' : 's'} predicted · ${diff.missing.length} missed · ${diff.extra.length} predicted but absent.`}
         </span>
       </div>
@@ -95,7 +95,7 @@ const PredictionReport: React.FC<{ diff: PredictionDiff; sourceNote: string }> =
       {diff.missing.length > 0 && rowList(diff.missing, 'IN THE REAL OUTPUT, MISSING FROM YOUR PREDICTION')}
       {diff.extra.length > 0 && rowList(diff.extra, 'IN YOUR PREDICTION, NOT IN THE REAL OUTPUT')}
       <span style={{ fontSize: '0.7rem', color: 'hsl(var(--text-muted))', lineHeight: 1.5 }}>
-        Compared against {sourceNote}. Row order is ignored — without ORDER BY, SQL promises none.
+        Compared against {sourceNote}. Row order is ignored - without ORDER BY, SQL promises none.
       </span>
     </div>
   );
@@ -103,7 +103,7 @@ const PredictionReport: React.FC<{ diff: PredictionDiff; sourceNote: string }> =
 
 /**
  * Learning SQL without running SQL is barely learning. This executes the reader's query
- * against the question's own sample tables — a real SQLite database built in the browser —
+ * against the question's own sample tables - a real SQLite database built in the browser -
  * and compares the rows to the expected answer.
  */
 export const SqlPlayground: React.FC<SqlPlaygroundProps> = ({
@@ -153,7 +153,7 @@ export const SqlPlayground: React.FC<SqlPlaygroundProps> = ({
   const persistPrediction = (next: string) => {
     setPrediction(next);
     writeText(predictKey, next);
-    // The stored verdicts describe text that no longer exists — drop them.
+    // The stored verdicts describe text that no longer exists - drop them.
     setRefDiff(null);
     setPredNote(null);
   };
@@ -180,13 +180,13 @@ export const SqlPlayground: React.FC<SqlPlaygroundProps> = ({
     const rows = parsePredictionRows(prediction);
     setRefDiff(null);
     if (rows.length === 0) {
-      setPredNote('Type at least one predicted row first — one line per row.');
+      setPredNote('Type at least one predicted row first - one line per row.');
       return;
     }
     setPredNote(null);
     setPredRunning(true);
     const ranFor = questionId;
-    // The reference runs through the same primitive as every other query here — the
+    // The reference runs through the same primitive as every other query here - the
     // prediction is judged against what the verified solution ACTUALLY returns.
     const ref = await runQuery(solutionQuery, exampleData);
     if (liveQuestion.current !== ranFor) return;
@@ -240,7 +240,7 @@ export const SqlPlayground: React.FC<SqlPlaygroundProps> = ({
       </div>
 
       <div style={{ padding: '1.25rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-        {/* 14 · TestWriter — sits ABOVE the editor so "predict, then write" reads as
+        {/* 14 · TestWriter - sits ABOVE the editor so "predict, then write" reads as
             the intended order, not an afterthought. */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
           <div>
@@ -257,7 +257,7 @@ export const SqlPlayground: React.FC<SqlPlaygroundProps> = ({
               onClick={() => setPredictOpen(o => !o)}
             >
               <ListChecks size={13} aria-hidden="true" />
-              <span>TestWriter — predict the rows first</span>
+              <span>TestWriter - predict the rows first</span>
             </button>
           </div>
           {predictOpen && (
@@ -267,7 +267,7 @@ export const SqlPlayground: React.FC<SqlPlaygroundProps> = ({
               background: 'hsl(var(--bg-secondary) / 0.3)',
             }}>
               <label htmlFor={`sql-predict-${questionId}`} style={{ fontSize: '0.74rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.55 }}>
-                Before writing SQL, type the rows you expect the correct answer to return —
+                Before writing SQL, type the rows you expect the correct answer to return -
                 one row per line, cells separated by commas,{' '}
                 <code style={{ fontFamily: 'var(--font-mono)' }}>NULL</code> for a null.
                 Columns: <strong>{expectedOutput.headers.join(', ') || 'see the expected output above'}</strong>.
@@ -293,7 +293,7 @@ export const SqlPlayground: React.FC<SqlPlaygroundProps> = ({
                   <span>Diff against the reference output</span>
                 </button>
                 <span style={{ fontSize: '0.68rem', color: 'hsl(var(--text-muted))' }}>
-                  Runs the verified solution behind the scenes — its SQL stays hidden.
+                  Runs the verified solution behind the scenes - its SQL stays hidden.
                 </span>
               </div>
               {predNote && (
@@ -341,7 +341,7 @@ export const SqlPlayground: React.FC<SqlPlaygroundProps> = ({
         )}
 
         {/* A MySQL-only construct is the learner being RIGHT and the browser engine being
-            limited — it must never be shown as their mistake. */}
+            limited - it must never be shown as their mistake. */}
         {result?.unsupportedDialect && (
           <div className="animate-fade" style={{
             display: 'flex', gap: '0.6rem', padding: '0.75rem 1rem', borderRadius: '10px',
@@ -378,7 +378,7 @@ export const SqlPlayground: React.FC<SqlPlaygroundProps> = ({
               color: `hsl(var(--${matched ? 'easy' : 'hard'}))`,
             }}>
               {matched ? <Check size={16} /> : <X size={16} />}
-              <span>{matched ? 'Correct — your rows match the expected answer.' : result.mismatch}</span>
+              <span>{matched ? 'Correct - your rows match the expected answer.' : result.mismatch}</span>
             </div>
             {ownDiff && (
               <div style={{
@@ -387,7 +387,7 @@ export const SqlPlayground: React.FC<SqlPlaygroundProps> = ({
               }}>
                 <ListChecks size={14} aria-hidden="true" style={{ flexShrink: 0, marginTop: '2px', color: 'hsl(var(--secondary))' }} />
                 <span>
-                  TestWriter — your prediction vs THIS query's output: {ownDiff.matched} of {ownDiff.total} row{ownDiff.total === 1 ? '' : 's'} predicted
+                  TestWriter - your prediction vs THIS query's output: {ownDiff.matched} of {ownDiff.total} row{ownDiff.total === 1 ? '' : 's'} predicted
                   {ownDiff.extra.length > 0
                     ? `, ${ownDiff.extra.length} predicted row${ownDiff.extra.length === 1 ? '' : 's'} did not appear`
                     : ''}.

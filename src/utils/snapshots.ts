@@ -1,10 +1,10 @@
 /**
- * Auto-snapshots + profiles (features 35–36) — the safety net UNDER every other
+ * Auto-snapshots + profiles (features 35–36) - the safety net UNDER every other
  * restore feature.
  *
  * Every restore path this app has ever shipped (file import, gist pull, and now
  * profile switching) REPLACES the live localStorage state. That is the right
- * semantic — merging two progress histories would invent data — but it means one
+ * semantic - merging two progress histories would invent data - but it means one
  * confirmed-too-fast dialog can vaporise months. This module writes one full
  * copy of the APP_KEY payload into IndexedDB per local day and keeps the last 7,
  * so "I restored the wrong thing" is a seven-day mistake, never a permanent one.
@@ -16,7 +16,7 @@
  * separate bucket that restores can't touch.
  *
  * Profiles reuse the exact same stored shape (a BackupPayload under a name), so
- * a profile is just a snapshot with a human name and no expiry — one storage
+ * a profile is just a snapshot with a human name and no expiry - one storage
  * idiom, one validator, one restore path.
  *
  * Everything here is fire-and-forget-safe: no function throws to its caller.
@@ -38,7 +38,7 @@ const KEEP = 7;
 // 'active-profile' lives in localStorage but is DELIBERATELY NOT in APP_KEY:
 // it names which of THIS browser's IndexedDB profiles is loaded, and IndexedDB
 // does not travel with a backup. Carried to another device it would point at a
-// profile that doesn't exist there — a lie — and being outside APP_KEY also
+// profile that doesn't exist there - a lie - and being outside APP_KEY also
 // means restoreEntries()'s replace-all pass can never clobber the pointer
 // mid-switch.
 const ACTIVE_KEY = 'active-profile';
@@ -48,14 +48,14 @@ const ACTIVE_KEY = 'active-profile';
 export const idbSupported = (): boolean => typeof indexedDB !== 'undefined';
 
 interface SnapshotRow {
-  /** Local YYYY-MM-DD the snapshot describes — the store key. */
+  /** Local YYYY-MM-DD the snapshot describes - the store key. */
   date: string;
   savedAt: string;
   payload: BackupPayload;
 }
 
 interface ProfileRow {
-  /** The learner's chosen name — the store key. */
+  /** The learner's chosen name - the store key. */
   name: string;
   savedAt: string;
   payload: BackupPayload;
@@ -133,7 +133,7 @@ let attemptedThisLoad = false;
 
 /**
  * Called from App on mount. Writes today's snapshot if today doesn't have one
- * yet, then trims to the newest KEEP. Failures are swallowed on purpose — the
+ * yet, then trims to the newest KEEP. Failures are swallowed on purpose - the
  * next app open simply tries again.
  */
 export const maybeSnapshotToday = async (): Promise<void> => {
@@ -146,13 +146,13 @@ export const maybeSnapshotToday = async (): Promise<void> => {
     const row: SnapshotRow = { date: today, savedAt: new Date().toISOString(), payload: buildBackupPayload() };
     await withStore(SNAP_STORE, 'readwrite', s => s.put(row));
     // FIFO trim. Keys are YYYY-MM-DD strings, so lexicographic order IS age
-    // order — the oldest dates fall off the front.
+    // order - the oldest dates fall off the front.
     const all = ((await withStore(SNAP_STORE, 'readonly', s => s.getAllKeys())) as string[]).sort();
     for (const stale of all.slice(0, Math.max(0, all.length - KEEP))) {
       await withStore(SNAP_STORE, 'readwrite', s => s.delete(stale));
     }
   } catch {
-    // Quota, private-window flakiness, a blocked open — all non-events here.
+    // Quota, private-window flakiness, a blocked open - all non-events here.
   }
 };
 
@@ -172,7 +172,7 @@ export const listSnapshots = async (): Promise<SnapshotMeta[]> => {
 };
 
 /**
- * Entries ready for restoreEntries(), re-validated through parseBackup — a
+ * Entries ready for restoreEntries(), re-validated through parseBackup - a
  * stored snapshot gets zero more trust than a hand-edited file, because
  * anything with devtools access could have rewritten it.
  */
@@ -204,7 +204,7 @@ export const listProfiles = async (): Promise<ProfileMeta[]> => {
 };
 
 /** Store the CURRENT live payload under `name` (overwriting that name's old
- *  copy — saving is how a profile stays fresh). False = it didn't happen. */
+ *  copy - saving is how a profile stays fresh). False = it didn't happen. */
 export const saveProfile = async (name: string): Promise<boolean> => {
   if (!idbSupported() || !name) return false;
   try {

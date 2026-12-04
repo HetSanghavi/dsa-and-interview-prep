@@ -4,7 +4,7 @@ import { traceRun, isPyodideReady, type TraceRunResult, type TraceStep } from '.
 import { PythonHighlighter } from './PythonHighlighter';
 
 /**
- * Step through YOUR code — the guided player's scrubber, pointed at the learner's own run.
+ * Step through YOUR code - the guided player's scrubber, pointed at the learner's own run.
  *
  * Lands at: src/components/LocalsTimeline.tsx
  *
@@ -12,13 +12,13 @@ import { PythonHighlighter } from './PythonHighlighter';
  * That teaches the algorithm, but never answers "why did MY version put 3 in `left`?"
  * This panel does: it re-executes the learner's playground code on the exact custom-input
  * call they just ran, with sys.settrace recording every line, and lets them scrub
- * through it. Same visual language as the guided player on purpose — highlighted
- * current line over PythonHighlighter, a vars table beside it — so the skill of
+ * through it. Same visual language as the guided player on purpose - highlighted
+ * current line over PythonHighlighter, a vars table beside it - so the skill of
  * reading a trace transfers between the two.
  */
 
 interface LocalsTimelineProps {
-  /** The learner's editor code, verbatim — trace line numbers index into it 1:1. */
+  /** The learner's editor code, verbatim - trace line numbers index into it 1:1. */
   code: string;
   /** First top-level def in that code; the function every custom-input line calls. */
   fnName: string;
@@ -27,7 +27,7 @@ interface LocalsTimelineProps {
 }
 
 // 400 recorded steps is plenty to debug a small input and small enough that the
-// snapshot payload stays trivial. traceRun ABORTS the call there — see its docstring.
+// snapshot payload stays trivial. traceRun ABORTS the call there - see its docstring.
 const MAX_STEPS = 400;
 
 // One hue per event kind, all from existing tokens so the chips read like the rest
@@ -49,8 +49,8 @@ export const LocalsTimeline: React.FC<LocalsTimelineProps> = ({ code, fnName, ar
   // must not paint a timeline that no longer describes the editor's contents.
   const runToken = useRef(0);
 
-  // A trace is a replay of ONE exact (code, args) pair. If either changes — the
-  // learner edits the editor above, or retypes the arguments — the old timeline's
+  // A trace is a replay of ONE exact (code, args) pair. If either changes - the
+  // learner edits the editor above, or retypes the arguments - the old timeline's
   // line numbers and values silently stop describing reality, so it is dropped
   // rather than left on screen to mislead.
   const signature = useMemo(
@@ -131,17 +131,17 @@ export const LocalsTimeline: React.FC<LocalsTimelineProps> = ({ code, fnName, ar
   const steps = result.steps;
   const safeIdx = steps.length > 0 ? Math.min(idx, steps.length - 1) : 0;
   const step = steps.length > 0 ? steps[safeIdx] : null;
-  // "What just changed?" is the whole point of stepping — values that differ from
+  // "What just changed?" is the whole point of stepping - values that differ from
   // the previous step get the highlight so the eye lands on the mutation. The
   // comparison has to come from the SAME frame though: the literally-previous step
   // can belong to a callee that just returned, and comparing a caller's locals
   // against a callee's lights up the entire caller frame as "mutated" on every
-  // return — exactly backwards for the recursion the depth badge exists to explain.
+  // return - exactly backwards for the recursion the depth badge exists to explain.
   // traceRun emits no frame id, so identify the frame by walking back over the
   // nested steps (depth > ours) to the previous step at our own depth. Two stops
   // mean the frame has only just opened, so everything in it is genuinely new:
   // a step SHALLOWER than ours (we reached our caller), or a `return` recorded at
-  // our depth (that closed a sibling call — e.g. successive f(x) calls from one
+  // our depth (that closed a sibling call - e.g. successive f(x) calls from one
   // comprehension, where no caller step is recorded between them).
   const prevSameFrameLocals = (): Record<string, string> | null => {
     if (!step) return null;
@@ -221,7 +221,7 @@ export const LocalsTimeline: React.FC<LocalsTimelineProps> = ({ code, fnName, ar
             borderBottom: '1px solid hsl(var(--border-color))',
           }}
         >
-          Stopped after {MAX_STEPS} recorded steps and aborted the call there — the cap is
+          Stopped after {MAX_STEPS} recorded steps and aborted the call there - the cap is
           what keeps an accidental infinite loop from freezing this tab. Everything up to
           the cutoff is below.
         </p>
@@ -240,18 +240,18 @@ export const LocalsTimeline: React.FC<LocalsTimelineProps> = ({ code, fnName, ar
           }}
         >
           {result.error}
-          {steps.length > 0 && ' — scrub to the last step to see the state it crashed in.'}
+          {steps.length > 0 && ' - scrub to the last step to see the state it crashed in.'}
         </p>
       )}
 
       {steps.length === 0 ? (
         <p style={{ margin: 0, padding: '1rem', fontSize: '0.78rem', color: 'hsl(var(--text-muted))', lineHeight: 1.5 }}>
           No lines of your function ran
-          {result.error ? ' — the call failed before entering it (check the arguments).' : '.'}
+          {result.error ? ' - the call failed before entering it (check the arguments).' : '.'}
         </p>
       ) : (
         <div className="guided-grid-split" style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr' }}>
-          {/* Left: the learner's own code with the current line lit — the exact
+          {/* Left: the learner's own code with the current line lit - the exact
               affordance the guided player trained them to read. */}
           <div style={{ maxHeight: '420px', overflowY: 'auto' }}>
             <PythonHighlighter code={code} activeLine={step?.line} />
@@ -354,7 +354,7 @@ export const LocalsTimeline: React.FC<LocalsTimelineProps> = ({ code, fnName, ar
                   marginBottom: '0.4rem',
                 }}
               >
-                {/* 'line' events fire BEFORE the line executes — naming that here keeps
+                {/* 'line' events fire BEFORE the line executes - naming that here keeps
                     the table honest about which moment it shows. */}
                 {step?.event === 'line'
                   ? 'Locals before this line runs'
@@ -364,7 +364,7 @@ export const LocalsTimeline: React.FC<LocalsTimelineProps> = ({ code, fnName, ar
               </div>
               {localNames.length === 0 ? (
                 <p style={{ margin: 0, fontSize: '0.74rem', color: 'hsl(var(--text-muted))' }}>
-                  No locals yet — the frame just opened.
+                  No locals yet - the frame just opened.
                 </p>
               ) : (
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.75rem' }}>
@@ -409,7 +409,7 @@ export const LocalsTimeline: React.FC<LocalsTimelineProps> = ({ code, fnName, ar
         </div>
       )}
 
-      {/* Footer: the run's overall outcome — kept out of the per-step area so
+      {/* Footer: the run's overall outcome - kept out of the per-step area so
           scrubbing never hides it. */}
       {(result.returned != null || result.stdout.trim() !== '') && (
         <div

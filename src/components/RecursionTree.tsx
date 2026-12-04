@@ -2,12 +2,12 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronDown, GitBranch } from 'lucide-react';
 
 /**
- * Recursion call tree — rebuilt from the guided trace's call-stack snapshots.
+ * Recursion call tree - rebuilt from the guided trace's call-stack snapshots.
  *
  * Lands at: src/components/RecursionTree.tsx
  *
  * The stack column in the guided player shows one path at a time; what it can
- * never show is the SHAPE of the recursion — how many branches, how deep, where
+ * never show is the SHAPE of the recursion - how many branches, how deep, where
  * backtracking happens. This reconstructs the full call tree from the push/pop
  * sequence across steps and lights up the path that is on the stack right now,
  * so "the recursion tree" stops being a phrase and becomes a picture.
@@ -41,7 +41,7 @@ interface BuiltTree {
 }
 
 const buildTree = (trace: any[]): BuiltTree => {
-  // Only 'call stack' snapshots are recursion frames — monotonic stacks, queues
+  // Only 'call stack' snapshots are recursion frames - monotonic stacks, queues
   // and "current path" accumulators use the same visual but are not call trees.
   const stacks: (string[] | null)[] = trace.map(s =>
     s && s.stackLabel === 'call stack' && Array.isArray(s.stack) ? s.stack.map(String) : null,
@@ -61,7 +61,7 @@ const buildTree = (trace: any[]): BuiltTree => {
     if (stack) {
       // Longest prefix where the snapshot agrees with the current path is kept;
       // everything past it was popped. A pop-then-repush of an IDENTICAL label
-      // between two snapshots would merge into one node — traces record every
+      // between two snapshots would merge into one node - traces record every
       // intermediate state, so in practice the shrink step is always visible.
       let d = 0;
       while (d < stack.length && d + 1 < path.length && nodes[path[d + 1]].label === stack[d]) d++;
@@ -112,7 +112,7 @@ export const RecursionTree: React.FC<RecursionTreeProps> = ({ trace, currentStep
   useEffect(() => { setOpen(false); }, [trace]);
 
   // Fewer than 6 distinct stack states means the recursion is too shallow for a
-  // tree to say anything the stack column doesn't already — render nothing.
+  // tree to say anything the stack column doesn't already - render nothing.
   if (built.distinctStates < 6) return null;
 
   const { nodes, pathPerStep, maxDepth, leafCount } = built;
@@ -146,7 +146,7 @@ export const RecursionTree: React.FC<RecursionTreeProps> = ({ trace, currentStep
         }}
       >
         <GitBranch size={14} color="hsl(var(--primary))" />
-        <span style={{ flex: 1 }}>Call tree — how this recursion actually branches</span>
+        <span style={{ flex: 1 }}>Call tree - how this recursion actually branches</span>
         <ChevronDown
           size={15}
           color="hsl(var(--text-muted))"
@@ -211,7 +211,7 @@ export const RecursionTree: React.FC<RecursionTreeProps> = ({ trace, currentStep
                       fill={isTop ? 'hsl(var(--secondary))' : isRoot ? 'hsl(var(--text-muted))' : 'hsl(var(--text-primary))'}
                     >
                       {nd.label}
-                      <title>{isRoot ? 'program entry' : `${nd.label} — first entered at step ${nd.createdAt + 1}`}</title>
+                      <title>{isRoot ? 'program entry' : `${nd.label} - first entered at step ${nd.createdAt + 1}`}</title>
                     </text>
                   </g>
                 );

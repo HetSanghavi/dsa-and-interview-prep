@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 /**
  * The two motion pieces that need to LIVE somewhere instead of decorating an
  * existing element: the top scroll-progress beam and the cursor aura. Both are
- * pure chrome — zero listeners of their own (the motion engine feeds the cursor
+ * pure chrome - zero listeners of their own (the motion engine feeds the cursor
  * position through CSS vars), both vanish under reduced-motion / motion-off /
  * print via their CSS classes.
  */
@@ -35,7 +35,7 @@ export const ScrollProgressBar: React.FC = () => {
 };
 
 export const CursorAura: React.FC = () => {
-  // Pointer-precision devices only — a touch screen has no cursor to flatter.
+  // Pointer-precision devices only - a touch screen has no cursor to flatter.
   const fine = typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches;
   if (!fine) return null;
   return <div className="fx-cursor-aura" aria-hidden="true" />;

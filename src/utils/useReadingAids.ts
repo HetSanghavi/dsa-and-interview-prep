@@ -14,9 +14,9 @@ import { useEffect, useRef, useState, type RefObject } from 'react';
 export interface ReadingAids {
   /** Attach to the block whose read-through the progress bar reports. */
   ref: RefObject<HTMLDivElement | null>;
-  /** 0..1 — fraction of the container that has scrolled past the viewport. */
+  /** 0..1 - fraction of the container that has scrolled past the viewport. */
   fraction: number;
-  /** True once the reader is more than two screens down — the bar alone can't
+  /** True once the reader is more than two screens down - the bar alone can't
    *  say "you have a long way back", so a button appears when it matters. */
   showTop: boolean;
   toTop: () => void;
@@ -41,7 +41,7 @@ export const useReadingAids = (): ReadingAids => {
       const rect = el.getBoundingClientRect();
       const scrollable = rect.height - window.innerHeight;
       if (scrollable <= 0) {
-        // Content fits in one screen — a full bar is the honest reading of
+        // Content fits in one screen - a full bar is the honest reading of
         // "everything is already in view", and it never jitters near 0/1.
         setFraction(1);
         return;
@@ -61,7 +61,7 @@ export const useReadingAids = (): ReadingAids => {
     measure();
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
-    // Collapsing a section changes the container's height with NO scroll event —
+    // Collapsing a section changes the container's height with NO scroll event -
     // ResizeObserver keeps the bar honest there; browsers without it (feature-
     // detected) still get correct values on the next scroll, just not instantly.
     let ro: ResizeObserver | null = null;

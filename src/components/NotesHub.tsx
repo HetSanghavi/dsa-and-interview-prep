@@ -7,20 +7,20 @@ import { readText, writeText } from '../utils/persistence';
 import { maybeSnapshotNote } from './NoteHistory';
 
 /**
- * Feature 31 — everything you ever wrote, one searchable place (a Stats section).
+ * Feature 31 - everything you ever wrote, one searchable place (a Stats section).
  *
  * The site collects three kinds of learner writing, each stored per question and
  * each only visible on that question's own page: notes (`notes-<id>`), the
  * pre-reveal plan (`plan-<id>`) and the Feynman explain-back (`explain-<id>`).
  * Scattered like that they are write-only memory. This card walks localStorage,
- * groups all three by question, and makes them searchable AND editable in place —
+ * groups all three by question, and makes them searchable AND editable in place -
  * the edit writes straight back to the same key the problem page reads.
  *
  * Lands at: src/components/NotesHub.tsx  (mounted in the Stats grid)
  */
 
 interface NotesHubProps {
-  /** Jump straight to a DSA problem page — Stats' existing onOpenQuestion prop. */
+  /** Jump straight to a DSA problem page - Stats' existing onOpenQuestion prop. */
   onOpenQuestion: (q: Question) => void;
   /** Bumped by Stats whenever the tab re-activates; the cue to re-scan storage. */
   refresh: number;
@@ -29,7 +29,7 @@ interface NotesHubProps {
 type EntryKind = 'plan' | 'notes' | 'explain';
 
 interface Entry {
-  key: string; // the exact localStorage key — editing writes back here
+  key: string; // the exact localStorage key - editing writes back here
   kind: EntryKind;
   text: string;
 }
@@ -38,12 +38,12 @@ interface Group {
   id: string;
   title: string;
   topic: string;
-  question?: Question; // present only for DSA — the one kind Stats can open
+  question?: Question; // present only for DSA - the one kind Stats can open
   entries: Entry[];
 }
 
 /** Chronological order of authorship: the plan came before the reveal, notes during,
- *  the explain-back after — reading a group top-to-bottom replays the session. */
+ *  the explain-back after - reading a group top-to-bottom replays the session. */
 const KIND_ORDER: EntryKind[] = ['plan', 'notes', 'explain'];
 const KIND_LABEL: Record<EntryKind, string> = {
   plan: 'Plan (written before the reveal)',
@@ -53,7 +53,7 @@ const KIND_LABEL: Record<EntryKind, string> = {
 
 const collectGroups = (): Group[] => {
   // Same key discipline as buildNotesMarkdown in utils/backup.ts: plan-config and
-  // plan-weeks are the study planner's JSON, not learner prose — without the skip
+  // plan-weeks are the study planner's JSON, not learner prose - without the skip
   // they'd surface as gibberish entries for phantom questions "config" and "weeks".
   const perQuestion = new Map<string, Entry[]>();
   for (let i = 0; i < localStorage.length; i++) {
@@ -62,7 +62,7 @@ const collectGroups = (): Group[] => {
     const m = /^(notes|plan|explain)-(.+)$/.exec(k);
     if (!m) continue;
     const text = readText(k);
-    // An emptied textarea leaves "" behind — that is a deleted note, not a note.
+    // An emptied textarea leaves "" behind - that is a deleted note, not a note.
     if (!text.trim()) continue;
     const list = perQuestion.get(m[2]) ?? [];
     list.push({ key: k, kind: m[1] as EntryKind, text });
@@ -96,7 +96,7 @@ const collectGroups = (): Group[] => {
 export const NotesHub: React.FC<NotesHubProps> = ({ onOpenQuestion, refresh }) => {
   const [query, setQuery] = useState('');
 
-  // Re-scanned only when the Stats tab re-activates — a snapshot, not a live feed.
+  // Re-scanned only when the Stats tab re-activates - a snapshot, not a live feed.
   // The textareas below are deliberately UNCONTROLLED over this snapshot: edits
   // write straight to localStorage, and filtering against the snapshot (not the
   // live draft) means a group can never vanish under the cursor mid-edit because
@@ -134,7 +134,7 @@ export const NotesHub: React.FC<NotesHubProps> = ({ onOpenQuestion, refresh }) =
       {groups.length === 0 ? (
         <p style={{ fontSize: '0.85rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.6 }}>
           Notes, pre-reveal plans and explain-backs you write on any problem page all
-          collect here — searchable, and editable without leaving this tab.
+          collect here - searchable, and editable without leaving this tab.
         </p>
       ) : (
         <>
@@ -161,7 +161,7 @@ export const NotesHub: React.FC<NotesHubProps> = ({ onOpenQuestion, refresh }) =
 
           {visible.length === 0 ? (
             <p style={{ fontSize: '0.8rem', color: 'hsl(var(--text-muted))' }}>
-              Nothing matches “{query.trim()}” — the search covers titles, topics and the text itself.
+              Nothing matches “{query.trim()}” - the search covers titles, topics and the text itself.
             </p>
           ) : (
             <div style={{ maxHeight: '480px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -218,7 +218,7 @@ export const NotesHub: React.FC<NotesHubProps> = ({ onOpenQuestion, refresh }) =
                           // Notes edited HERE honour the problem page's history
                           // contract too: a keystroke landing after five quiet
                           // minutes snapshots the outgoing text into notehist-<id>
-                          // first. Only 'notes' entries participate — plans and
+                          // first. Only 'notes' entries participate - plans and
                           // explain-backs have no history feature to feed.
                           if (e.kind === 'notes') maybeSnapshotNote(g.id, readText(e.key));
                           writeText(e.key, ev.target.value);

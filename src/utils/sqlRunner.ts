@@ -35,7 +35,7 @@ export interface SqlCheckResult extends SqlRunResult {
 }
 
 /**
- * MySQL constructs with no SQLite equivalent at the GRAMMAR level — a shim function
+ * MySQL constructs with no SQLite equivalent at the GRAMMAR level - a shim function
  * cannot rescue these, so we refuse to run rather than blame the learner.
  */
 const MYSQL_ONLY_SYNTAX =
@@ -94,7 +94,7 @@ const installMysqlShims = (db: Database) => {
     };
     return String(fmt).replace(/%[A-Za-z%]/g, tok => map[tok] ?? tok);
   });
-  // The cheap-but-common MySQL functions SQLite lacks — each one line, each saving a
+  // The cheap-but-common MySQL functions SQLite lacks - each one line, each saving a
   // "no such function" error on a query that is perfectly correct MySQL.
   fn('YEAR', 1, (v: any) => { const d = toDate(v); return d ? d.getUTCFullYear() : null; });
   fn('MONTH', 1, (v: any) => { const d = toDate(v); return d ? d.getUTCMonth() + 1 : null; });
@@ -149,7 +149,7 @@ export const runQuery = async (query: string, tables: SqlTable[]): Promise<SqlRu
       error:
         'This uses MySQL-only syntax (INTERVAL n DAY, SEPARATOR, parenthesised UNION, ' +
         'or multi-table DELETE). It is correct for LeetCode, but the in-browser engine ' +
-        'is SQLite and cannot parse it — run it on LeetCode instead.',
+        'is SQLite and cannot parse it - run it on LeetCode instead.',
       elapsedMs: performance.now() - started,
     };
   }
@@ -178,14 +178,14 @@ export const runQuery = async (query: string, tables: SqlTable[]): Promise<SqlRu
   }
 };
 
-// Cells are joined with a control character no real data contains — joining with ''
+// Cells are joined with a control character no real data contains - joining with ''
 // would make ["ab","c"] and ["a","bc"] indistinguishable and pass wrong answers.
 const CELL_SEP = '\u0001';
 
 const normCell = (c: string | number | null | undefined): string => {
   if (c === null || c === undefined) return '∅';
   // 100 and 100.00 are the same answer; MySQL and SQLite just print them differently.
-  // Applied to real numbers and PLAIN decimal strings only — '0123' and '1e2' are text
+  // Applied to real numbers and PLAIN decimal strings only - '0123' and '1e2' are text
   // that merely looks numeric, and collapsing them would equate distinct answers.
   if (typeof c === 'number') return String(Number(c.toFixed(4)));
   if (/^-?(0|[1-9]\d*)(\.\d+)?$/.test(c)) return String(Number(Number(c).toFixed(4)));
@@ -198,7 +198,7 @@ const norm = (rows: (string | number | null)[][]) => rows.map(normRow).sort();
 /**
  * Run the learner's query and say whether it produced the right answer.
  *
- * Row ORDER is only enforced when the query itself sorts — otherwise SQL makes no
+ * Row ORDER is only enforced when the query itself sorts - otherwise SQL makes no
  * ordering promise and marking an unordered result wrong would be teaching a lie.
  */
 export const checkQuery = async (
@@ -207,7 +207,7 @@ export const checkQuery = async (
   expected: SqlTable,
 ): Promise<SqlCheckResult> => {
   // Mutation questions (Delete Duplicate Emails) are graded on the TABLE AFTER the
-  // statement, not on a result set — a correct DELETE returns no rows and would be
+  // statement, not on a result set - a correct DELETE returns no rows and would be
   // failed as "0 rows". Run the mutation, then read the table it touched.
   const mutation = query.match(/^\s*(?:DELETE\s+FROM|UPDATE|INSERT\s+INTO)\s+`?"?(\w+)/i);
   if (mutation) {
@@ -254,7 +254,7 @@ export const checkQuery = async (
 
   const expectedRows = expected?.rows || [];
   // Only an OUTERMOST ORDER BY promises row order. One inside OVER (...), a CTE or a
-  // subquery does not — stripping parenthesised groups to a fixed point before testing
+  // subquery does not - stripping parenthesised groups to a fixed point before testing
   // keeps a correct unordered answer from being failed on row position.
   let topLevel = query;
   for (let prev = ''; prev !== topLevel; ) {
@@ -288,7 +288,7 @@ export const checkQuery = async (
       ...result,
       matches: false,
       mismatch:
-        `Row ${firstDiff + 1} differs — expected [${want[firstDiff].split(CELL_SEP).join(', ')}], ` +
+        `Row ${firstDiff + 1} differs - expected [${want[firstDiff].split(CELL_SEP).join(', ')}], ` +
         `got [${got[firstDiff].split(CELL_SEP).join(', ')}].` +
         (ordered ? ' (Your query has ORDER BY, so row order is being checked too.)' : ''),
     };
@@ -325,10 +325,10 @@ export const runFreeform = async (schemaSql: string, querySql: string): Promise<
 
   let db: Database | null = null;
   try {
-    db = await buildDatabase([]); // empty db — the schema text is the only source of tables
+    db = await buildDatabase([]); // empty db - the schema text is the only source of tables
     if (schemaSql.trim()) {
       try {
-        // db.run executes every statement in the text, in order — one call covers
+        // db.run executes every statement in the text, in order - one call covers
         // the CREATE TABLEs and their INSERTs together.
         db.run(schemaSql);
       } catch (err) {
@@ -341,12 +341,12 @@ export const runFreeform = async (schemaSql: string, querySql: string): Promise<
       }
     }
     if (!querySql.trim()) {
-      // Schema alone is a legitimate run — "do my CREATE TABLEs parse?" is worth knowing.
+      // Schema alone is a legitimate run - "do my CREATE TABLEs parse?" is worth knowing.
       return { ok: true, ...blank, elapsedMs: performance.now() - started };
     }
     const results = db.exec(querySql);
     // Unlike runQuery (one graded SELECT), a sandbox query box often holds several
-    // statements — show the LAST result set, the one the learner is building toward.
+    // statements - show the LAST result set, the one the learner is building toward.
     const last = results[results.length - 1];
     return {
       ok: true,
@@ -371,7 +371,7 @@ export const runFreeform = async (schemaSql: string, querySql: string): Promise<
 // SQLite's error strings are terse and assume you already know SQLite. The decoder maps
 // the twelve messages learners actually hit to a plain-language cause plus the first
 // thing worth trying. Order matters: specific messages sit above the near-"X" syntax
-// catch-all, which would otherwise swallow them. Returning null is the honest default —
+// catch-all, which would otherwise swallow them. Returning null is the honest default -
 // a wrong guess about what went wrong is worse than showing only the raw error.
 
 export interface SqlErrorHint {
@@ -388,7 +388,7 @@ const ERROR_DECODERS: { re: RegExp; hint: (m: RegExpMatchArray) => SqlErrorHint 
       cause: `The engine cannot find a column named ${m[1]} in any table this query can see.`,
       fix:
         `Check the spelling against the table definitions. If ${m[1]} is an alias you created in ` +
-        `SELECT, it does not exist yet in WHERE — repeat the expression there, or filter in HAVING.`,
+        `SELECT, it does not exist yet in WHERE - repeat the expression there, or filter in HAVING.`,
     }),
   },
   {
@@ -396,7 +396,7 @@ const ERROR_DECODERS: { re: RegExp; hint: (m: RegExpMatchArray) => SqlErrorHint 
     hint: m => ({
       cause: `No table named ${m[1]} exists in this database.`,
       fix:
-        `Check the spelling. In the sandbox, make sure its CREATE TABLE is in the schema box — ` +
+        `Check the spelling. In the sandbox, make sure its CREATE TABLE is in the schema box - ` +
         `the database is rebuilt from that text on every run, so nothing survives from earlier runs.`,
     }),
   },
@@ -404,20 +404,20 @@ const ERROR_DECODERS: { re: RegExp; hint: (m: RegExpMatchArray) => SqlErrorHint 
     re: /ambiguous column name:\s*([\w."'`]+)/i,
     hint: m => ({
       cause: `${m[1]} exists in more than one of the joined tables, and the engine refuses to guess which one you mean.`,
-      fix: `Prefix it with the table's alias (t.${m[1]}) everywhere it appears — in SELECT, ON, WHERE, GROUP BY and ORDER BY.`,
+      fix: `Prefix it with the table's alias (t.${m[1]}) everywhere it appears - in SELECT, ON, WHERE, GROUP BY and ORDER BY.`,
     }),
   },
   {
     re: /GROUP BY clause is required before HAVING/i,
     hint: () => ({
-      cause: 'HAVING filters groups, and this query never made any — there is no GROUP BY.',
-      fix: 'Add a GROUP BY, or — if you are filtering plain rows rather than aggregates — the condition belongs in WHERE.',
+      cause: 'HAVING filters groups, and this query never made any - there is no GROUP BY.',
+      fix: 'Add a GROUP BY, or - if you are filtering plain rows rather than aggregates - the condition belongs in WHERE.',
     }),
   },
   {
     re: /misuse of aggregate/i,
     hint: () => ({
-      cause: 'An aggregate (COUNT, SUM, MAX…) is being used where row-level values live — most often inside WHERE or a JOIN condition.',
+      cause: 'An aggregate (COUNT, SUM, MAX…) is being used where row-level values live - most often inside WHERE or a JOIN condition.',
       fix:
         'WHERE runs before groups exist, so it cannot see aggregates. Filter on them in HAVING ' +
         '(after GROUP BY), or compute the aggregate in a subquery and compare against that.',
@@ -426,16 +426,16 @@ const ERROR_DECODERS: { re: RegExp; hint: (m: RegExpMatchArray) => SqlErrorHint 
   {
     re: /no such function:\s*(\w+)/i,
     hint: m => ({
-      cause: `${m[1]} is not a function this engine (SQLite) knows — it may be perfectly valid MySQL.`,
+      cause: `${m[1]} is not a function this engine (SQLite) knows - it may be perfectly valid MySQL.`,
       fix:
         `Check the spelling first. If it is a MySQL function, use the SQLite equivalent ` +
-        `(IFNULL, ||, strftime…) — or run the query on LeetCode, where the grader really is MySQL.`,
+        `(IFNULL, ||, strftime…) - or run the query on LeetCode, where the grader really is MySQL.`,
     }),
   },
   {
     re: /datatype mismatch/i,
     hint: () => ({
-      cause: 'A value of one type was forced into a column that demands another — the classic case is text into an INTEGER PRIMARY KEY.',
+      cause: 'A value of one type was forced into a column that demands another - the classic case is text into an INTEGER PRIMARY KEY.',
       fix: 'Compare the INSERT values against the column types, in order. Quoted numbers are text; unquoted words are column references, not strings.',
     }),
   },
@@ -458,7 +458,7 @@ const ERROR_DECODERS: { re: RegExp; hint: (m: RegExpMatchArray) => SqlErrorHint 
   {
     re: /(\d+)\s+values?\s+for\s+(\d+)\s+columns?|has\s+(\d+)\s+columns?\s+but\s+(\d+)\s+values?/i,
     hint: () => ({
-      cause: 'An INSERT row does not have exactly one value per column — the counts disagree.',
+      cause: 'An INSERT row does not have exactly one value per column - the counts disagree.',
       fix:
         'Count the commas: every parenthesised row must match the column list. Naming the ' +
         'columns (INSERT INTO t (a, b) VALUES …) turns silent position bugs into clear errors.',
@@ -467,7 +467,7 @@ const ERROR_DECODERS: { re: RegExp; hint: (m: RegExpMatchArray) => SqlErrorHint 
   {
     re: /incomplete input/i,
     hint: () => ({
-      cause: 'The statement ended mid-sentence — usually an unclosed parenthesis or quote.',
+      cause: 'The statement ended mid-sentence - usually an unclosed parenthesis or quote.',
       fix:
         "Count '(' against ')' and check every string has its closing quote. A missing " +
         'semicolon between two statements can also make them read as one broken one.',
@@ -478,7 +478,7 @@ const ERROR_DECODERS: { re: RegExp; hint: (m: RegExpMatchArray) => SqlErrorHint 
   {
     re: /near "([^"]*)":\s*syntax error/i,
     hint: m => ({
-      cause: `The parser gave up right at "${m[1]}" — the actual mistake is almost always just BEFORE that word.`,
+      cause: `The parser gave up right at "${m[1]}" - the actual mistake is almost always just BEFORE that word.`,
       fix:
         `Read backwards from "${m[1]}": a missing comma in SELECT, clauses out of order ` +
         '(WHERE → GROUP BY → HAVING → ORDER BY → LIMIT), a stray trailing comma, or a reserved word used as a name.',
@@ -499,8 +499,8 @@ export const decodeSqlError = (raw: string | null | undefined): SqlErrorHint | n
 // ---- TestWriter: predicted-rows parsing & diffing -------------------------------------
 //
 // The playground's TestWriter asks the learner to type the rows they EXPECT before
-// running anything. The text is CSV-ish on purpose — one row per line, commas between
-// cells — because that is how people jot tables on paper. Parsing and diffing live here
+// running anything. The text is CSV-ish on purpose - one row per line, commas between
+// cells - because that is how people jot tables on paper. Parsing and diffing live here
 // so the prediction is judged by the SAME normalisation the grader uses (100 vs 100.00,
 // NULL spelling); a second, subtly different comparison would fail predictions the
 // grader would pass.
@@ -551,7 +551,7 @@ export interface PredictionDiff {
   matched: number;
   /** Row count of the actual output. */
   total: number;
-  /** Rows the actual output has that the prediction lacks — cells ready to display. */
+  /** Rows the actual output has that the prediction lacks - cells ready to display. */
   missing: string[][];
   /** Predicted rows the actual output does not contain. */
   extra: string[][];
@@ -561,7 +561,7 @@ export interface PredictionDiff {
 
 /**
  * Multiset comparison, deliberately ignoring row order: a prediction is a claim about
- * WHICH rows come back, and without ORDER BY, SQL itself makes no ordering promise —
+ * WHICH rows come back, and without ORDER BY, SQL itself makes no ordering promise -
  * grading order here would be stricter than the actual grader.
  */
 export const diffPrediction = (
@@ -569,7 +569,7 @@ export const diffPrediction = (
   actualRows: (string | number | null)[][],
   expectedWidth: number,
 ): PredictionDiff => {
-  // Count each normalised actual row, then let predictions consume the counts —
+  // Count each normalised actual row, then let predictions consume the counts -
   // duplicates matter (predicting a row once when it appears twice is a miss).
   const want = new Map<string, number>();
   for (const r of actualRows) {

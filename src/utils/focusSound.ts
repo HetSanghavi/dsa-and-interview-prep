@@ -1,5 +1,5 @@
 /**
- * Focus sounds (feature 37) — brown / white / rain-ish noise straight out of
+ * Focus sounds (feature 37) - brown / white / rain-ish noise straight out of
  * WebAudio. No audio assets: each flavour is a 2-second looped buffer of
  * generated noise (rain = white noise pushed through a biquad band-pass), so
  * the PWA's precache grows by zero bytes and offline never matters.
@@ -7,11 +7,11 @@
  * The engine is a module-level singleton on purpose: FocusTimer re-renders
  * twice a second while running, and component-owned AudioContexts would stack
  * a new hiss on every remount. One context, created lazily on first play and
- * then suspended/resumed — browsers cap live contexts, and suspend is the
+ * then suspended/resumed - browsers cap live contexts, and suspend is the
  * documented way to hold one without burning the audio thread.
  *
  * The preference ('focus-sound', in APP_KEY) is just {kind, volume}. Playback
- * state is NOT persisted — sound is strictly slaved to the running timer, and
+ * state is NOT persisted - sound is strictly slaved to the running timer, and
  * an autoplaying page after reload would violate both autoplay policy and
  * common decency.
  *
@@ -56,7 +56,7 @@ const ctxCtor = (): AudioContextCtor | null => {
   );
 };
 
-/** Honest feature gate for the UI: no constructor, no picker — just a sentence. */
+/** Honest feature gate for the UI: no constructor, no picker - just a sentence. */
 export const soundSupported = (): boolean => ctxCtor() !== null;
 
 let ctx: AudioContext | null = null;
@@ -65,7 +65,7 @@ let source: AudioBufferSourceNode | null = null;
 let filter: BiquadFilterNode | null = null;
 let playingKind: Exclude<SoundKind, 'off'> | null = null;
 
-// Two seconds of random samples loops without an audible seam — noise has no
+// Two seconds of random samples loops without an audible seam - noise has no
 // phrase to notice repeating, unlike any real recording would.
 const NOISE_SECONDS = 2;
 
@@ -75,7 +75,7 @@ const buildBuffer = (ac: AudioContext, kind: Exclude<SoundKind, 'off'>): AudioBu
   const data = buf.getChannelData(0);
   if (kind === 'brown') {
     // Brown = leaky-integrated white: each sample leans on the previous one,
-    // which tilts the energy toward the low end — the deep rumble people mean
+    // which tilts the energy toward the low end - the deep rumble people mean
     // by "brown noise". The 3.5 gain rebalances the integration's quietness so
     // all three flavours sit at a comparable loudness on the same slider.
     let last = 0;
@@ -85,7 +85,7 @@ const buildBuffer = (ac: AudioContext, kind: Exclude<SoundKind, 'off'>): AudioBu
       data[i] = last * 3.5;
     }
   } else {
-    // Plain white for both 'white' and 'rain' — rain is this same buffer heard
+    // Plain white for both 'white' and 'rain' - rain is this same buffer heard
     // through the band-pass biquad wired up in startSound, not different data.
     for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * 0.6;
   }
@@ -94,14 +94,14 @@ const buildBuffer = (ac: AudioContext, kind: Exclude<SoundKind, 'off'>): AudioBu
 
 // Square the slider position: ear response is roughly logarithmic, and a linear
 // gain map leaves the whole bottom half of the slider sounding identical. The
-// 0.5 ceiling keeps "max" at ambience level — this is a room, not a concert.
+// 0.5 ceiling keeps "max" at ambience level - this is a room, not a concert.
 const sliderToGain = (volume: number) => Math.max(0, Math.min(1, volume)) ** 2 * 0.5;
 
 /**
  * (Re)start the loop for `kind`. Always called downstream of a user gesture
  * (starting/resuming the timer, picking a sound), which is what autoplay policy
  * requires for the resume() to stick. Returns false when WebAudio is missing or
- * the context refuses — callers already show the unsupported sentence.
+ * the context refuses - callers already show the unsupported sentence.
  */
 export const startSound = (kind: Exclude<SoundKind, 'off'>, volume: number): boolean => {
   const Ctor = ctxCtor();
@@ -119,7 +119,7 @@ export const startSound = (kind: Exclude<SoundKind, 'off'>, volume: number): boo
       filter = ctx.createBiquadFilter();
       filter.type = 'bandpass';
       filter.frequency.value = 1100; // rain's hiss lives in the low kHz
-      filter.Q.value = 0.7; // wide skirt — narrow Q whistles instead of rains
+      filter.Q.value = 0.7; // wide skirt - narrow Q whistles instead of rains
       source.connect(filter);
       filter.connect(gain);
     } else {
@@ -135,13 +135,13 @@ export const startSound = (kind: Exclude<SoundKind, 'off'>, volume: number): boo
   }
 };
 
-/** Live volume while playing — a ramp, not a jump, so dragging doesn't crackle. */
+/** Live volume while playing - a ramp, not a jump, so dragging doesn't crackle. */
 export const setSoundVolume = (volume: number) => {
   if (gain && ctx) gain.gain.setTargetAtTime(sliderToGain(volume), ctx.currentTime, 0.05);
 };
 
 /** Full stop: tear down the source graph and suspend the context. Suspend, not
- *  close — a fresh context per 25-minute block leaks them on some browsers,
+ *  close - a fresh context per 25-minute block leaks them on some browsers,
  *  while one suspended context costs nothing. */
 export const stopSound = () => {
   try {

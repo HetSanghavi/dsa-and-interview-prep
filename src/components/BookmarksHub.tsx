@@ -6,7 +6,7 @@ import { sqlQuestions } from '../data/sqlQuestions';
 import { STORAGE_KEYS, readStringArray, readText } from '../utils/persistence';
 
 /**
- * Feature 30 — every bookmark, one list (a Stats section).
+ * Feature 30 - every bookmark, one list (a Stats section).
  *
  * Bookmarks are scattered across two hubs and umpteen topic tabs; the flag is easy
  * to set and easy to lose. This card is the other half of the contract: everything
@@ -22,7 +22,7 @@ import { STORAGE_KEYS, readStringArray, readText } from '../utils/persistence';
  */
 
 interface BookmarksHubProps {
-  /** Jump straight to a DSA problem page — Stats' existing onOpenQuestion prop. */
+  /** Jump straight to a DSA problem page - Stats' existing onOpenQuestion prop. */
   onOpenQuestion: (q: Question) => void;
   /** Bumped by Stats whenever the tab re-activates; the cue to re-read storage. */
   refresh: number;
@@ -31,14 +31,14 @@ interface BookmarksHubProps {
 interface Row {
   id: string;
   title: string;
-  /** Topic first, then up to two interview patterns (DSA only — SQL has no patterns). */
+  /** Topic first, then up to two interview patterns (DSA only - SQL has no patterns). */
   chips: string[];
   noteLine: string | null;
-  /** Present only for DSA rows — the one kind Stats can navigate to. */
+  /** Present only for DSA rows - the one kind Stats can navigate to. */
   question?: Question;
 }
 
-/** The first non-empty line of the learner's note — the "why did I flag this?"
+/** The first non-empty line of the learner's note - the "why did I flag this?"
  *  memory jog. Truncated hard: this is a scent trail, not the note itself. */
 const firstNoteLine = (id: string): string | null => {
   const line = readText(`notes-${id}`)
@@ -75,7 +75,7 @@ export const BookmarksHub: React.FC<BookmarksHubProps> = ({ onOpenQuestion, refr
         id: q.id,
         title: q.title,
         // Nine questions carry their own topic inside `patterns` too (the Greedy
-        // and Binary Search ones), and the chip below is keyed on its label — so
+        // and Binary Search ones), and the chip below is keyed on its label - so
         // dedupe or those rows render the same chip twice and trip React's
         // duplicate-key path.
         chips: [...new Set([q.topic, ...(q.patterns || []).slice(0, 2)])],
@@ -135,7 +135,7 @@ export const BookmarksHub: React.FC<BookmarksHubProps> = ({ onOpenQuestion, refr
       {total === 0 ? (
         <p style={{ fontSize: '0.85rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.6 }}>
           Nothing flagged yet. The bookmark toggle on any DSA or SQL problem builds a
-          shortlist here — the problems you owe yourself another look at.
+          shortlist here - the problems you owe yourself another look at.
         </p>
       ) : (
         /* Internal scroll instead of an ever-taller card: this list can reach dozens
@@ -143,7 +143,7 @@ export const BookmarksHub: React.FC<BookmarksHubProps> = ({ onOpenQuestion, refr
         <div style={{ maxHeight: '420px', overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
           {dsaRows.map(row => (
             /* DSA rows navigate via Stats' existing onOpenQuestion wiring. The
-               row IS the button — no icon-only target, so the text is the label. */
+               row IS the button - no icon-only target, so the text is the label. */
             <button
               key={row.id}
               type="button"
@@ -156,12 +156,12 @@ export const BookmarksHub: React.FC<BookmarksHubProps> = ({ onOpenQuestion, refr
           ))}
           {sqlRows.map(row => (
             /* SQL rows are honestly non-navigable: Stats' jump wiring can only open
-               DSA problem pages. A dead-looking button would be a lie — render a
+               DSA problem pages. A dead-looking button would be a lie - render a
                plain row and say where the click-through lives. */
             <div
               key={row.id}
               style={rowLayout}
-              title="SQL bookmarks open from the SQL tab — this panel can only jump to DSA problems."
+              title="SQL bookmarks open from the SQL tab - this panel can only jump to DSA problems."
             >
               {rowInner(row)}
             </div>

@@ -7,7 +7,7 @@ interface FigureBlockProps {
 }
 
 /**
- * Inline SVG figures for the concepts prose struggles with — drawn in-house
+ * Inline SVG figures for the concepts prose struggles with - drawn in-house
  * instead of hotlinking GeeksforGeeks/StackOverflow images, because embedded
  * copies of other people's diagrams rot when URLs die, vanish offline (this is
  * a PWA), and aren't ours to ship. These are: theme-aware (they use CSS tokens),

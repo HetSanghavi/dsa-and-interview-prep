@@ -22,12 +22,12 @@ interface MockDrillProps {
 }
 
 /**
- * Timed mock drill — an interview simulation, not a quiz.
+ * Timed mock drill - an interview simulation, not a quiz.
  *
  * Solving with unlimited time and a visible solution tab measures knowledge. Interviews
  * measure knowledge under a clock, on a problem you didn't pick. This screen recreates
  * that: a random set, one shared countdown, no pause button, and a report that feeds the
- * same review ladder as everything else — so a drill you bombed schedules its own revenge.
+ * same review ladder as everything else - so a drill you bombed schedules its own revenge.
  *
  * The countdown is derived from a stored start timestamp, never from a ticking counter:
  * a counter freezes whenever the tab sleeps or reloads, which is exactly the accidental
@@ -51,15 +51,15 @@ interface DrillState {
   problems: DrillProblem[];
   /** Index of the problem currently in front of the learner. */
   current: number;
-  /** Epoch ms the current problem was reached — for the per-problem split. */
+  /** Epoch ms the current problem was reached - for the per-problem split. */
   problemStartedAt: number;
   /** Set once the drill ends; only ever lives in memory (storage is cleared by then). */
   finishedAt?: number;
-  /** Lockdown practice (feature 11: "Vegeta mode") — leaving the tab auto-submits,
+  /** Lockdown practice (feature 11: "Vegeta mode") - leaving the tab auto-submits,
    *  and copy/paste are blocked for the duration. Stamped into the drill itself
    *  (not read from a separate setting) so a reload mid-drill still enforces it. */
   vegetaMode?: boolean;
-  /** Why the drill actually ended — the results screen tells a very different
+  /** Why the drill actually ended - the results screen tells a very different
    *  story for "you got caught leaving" than for "the clock ran out". */
   endedReason?: 'clock' | 'left-tab' | 'finished';
 }
@@ -69,9 +69,9 @@ const KEY = 'mockDrill';
 const PER_PROBLEM_MS = 35 * 60_000;
 
 const LENGTHS = [
-  { count: 1, label: '1 problem', hint: '35 min — one phone-screen round' },
-  { count: 3, label: '3 problems', hint: '105 min — a full onsite block' },
-  { count: 5, label: '5 problems', hint: '175 min — an endurance session' },
+  { count: 1, label: '1 problem', hint: '35 min - one phone-screen round' },
+  { count: 3, label: '3 problems', hint: '105 min - a full onsite block' },
+  { count: 5, label: '5 problems', hint: '175 min - an endurance session' },
 ];
 
 const MIXES: { key: MixKey; label: string; hint: string; allowed: Question['difficulty'][] }[] = [
@@ -80,7 +80,7 @@ const MIXES: { key: MixKey; label: string; hint: string; allowed: Question['diff
   { key: 'medium-hard', label: 'Medium – Hard', hint: 'Onsite loops and finals', allowed: ['Medium', 'Hard'] },
 ];
 
-// Same three honest answers, same hues, as RecallRating — the drill feeds the same ladder.
+// Same three honest answers, same hues, as RecallRating - the drill feeds the same ladder.
 const RECALLS: { key: Recall; label: string; hue: string; icon: React.ReactNode }[] = [
   { key: 'easy', label: 'Got it', hue: 'easy', icon: <Zap size={13} /> },
   { key: 'shaky', label: 'Shaky', hue: 'medium', icon: <Meh size={13} /> },
@@ -143,7 +143,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
   const [results, setResults] = useState<DrillState | null>(null);
   const [length, setLength] = useState(3);
   const [mix, setMix] = useState<MixKey>('any');
-  // Setup-screen toggle for the NEXT drill — plain component state, same as
+  // Setup-screen toggle for the NEXT drill - plain component state, same as
   // length/mix, not persisted between visits. Once a drill starts it is copied
   // onto DrillState itself (see start()), which IS persisted.
   const [vegetaModeSetting, setVegetaModeSetting] = useState(false);
@@ -151,7 +151,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
   // ---- Friend-challenge preset (utils/challenge.ts) ---------------------------
   // A challenge link parsed by App lands here as validated question ids. Read at
   // init for the reloaded-with-a-preset case, and again on the event App fires
-  // when a banner is accepted — App's effects run AFTER this component's first
+  // when a banner is accepted - App's effects run AFTER this component's first
   // render (it stays mounted app-wide), so init-time state alone would always
   // miss a live accept.
   const [preset, setPreset] = useState<DrillPreset | null>(
@@ -173,7 +173,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
   const [now, setNow] = useState(() => Date.now());
   const panelRef = useRef<HTMLDivElement>(null);
   const [panelHidden, setPanelHidden] = useState(false);
-  // Vegeta mode's listeners read this instead of closing over `drill` directly —
+  // Vegeta mode's listeners read this instead of closing over `drill` directly -
   // they only re-subscribe when vegetaMode flips, so a closed-over `drill` would
   // go stale the moment the learner advances to the next problem mid-drill.
   const drillRef = useRef<DrillState | null>(null);
@@ -182,12 +182,12 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
   const byId = useMemo(() => new Map(dsaQuestions.map((q) => [q.id, q])), []);
 
   // An active drill claims the screen (feature 28): a display that dozes off
-  // mid-countdown is an accidental skip-ahead — the clock is a timestamp and
+  // mid-countdown is an accidental skip-ahead - the clock is a timestamp and
   // keeps bleeding while the screen sleeps. Released automatically on finish,
   // abandon, and unmount; silently absent where the API is unsupported.
   useWakeLock(!!drill);
 
-  // Fullscreen state (feature 30), kept honest by the browser's own event — Esc
+  // Fullscreen state (feature 30), kept honest by the browser's own event - Esc
   // and F11 leave fullscreen without asking us, so the icon must follow
   // fullscreenElement instead of remembering what we last requested.
   const [isFullscreen, setIsFullscreen] = useState(
@@ -199,7 +199,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
     return () => document.removeEventListener('fullscreenchange', onFsChange);
   }, []);
   // iOS Safari ships no element fullscreen: the toggle renders disabled-with-a-
-  // reason there rather than vanishing — an honest "can't" beats a silent nothing.
+  // reason there rather than vanishing - an honest "can't" beats a silent nothing.
   const fullscreenSupported =
     typeof document !== 'undefined' &&
     typeof document.documentElement.requestFullscreen === 'function';
@@ -208,12 +208,12 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
       if (document.fullscreenElement) await document.exitFullscreen();
       else await document.documentElement.requestFullscreen();
     } catch {
-      // Request denied (sandboxed frame, gesture rules) — the fullscreenchange
+      // Request denied (sandboxed frame, gesture rules) - the fullscreenchange
       // listener already keeps the icon truthful, so there is nothing to repair.
     }
   };
 
-  // Every transition lands in localStorage immediately — "I accidentally closed the tab"
+  // Every transition lands in localStorage immediately - "I accidentally closed the tab"
   // is not an excuse an interviewer accepts, so the drill shouldn't accept it either.
   useEffect(() => {
     if (drill) writeJson(KEY, drill);
@@ -230,17 +230,17 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
 
   // App hides this component with display:none instead of unmounting it (see wiring),
   // so the drill survives navigation. When our inline panel loses its offsetParent it is
-  // invisible — that's the moment the floating bar must take over as the only clock.
+  // invisible - that's the moment the floating bar must take over as the only clock.
   useEffect(() => {
     const hidden = !!panelRef.current && panelRef.current.offsetParent === null;
     if (hidden !== panelHidden) setPanelHidden(hidden);
   });
 
   const finish = (finalState: DrillState, endedAt: number, endedReason: DrillState['endedReason'] = 'clock') => {
-    // The drill is over — clear the saved copy so a reload cannot resurrect a dead clock.
+    // The drill is over - clear the saved copy so a reload cannot resurrect a dead clock.
     removeStoredValue(KEY);
     // A one-line record outlives the cleared drill state: the weekly digest and the
-    // readiness radar read this log — without it, finished drills simply vanish.
+    // readiness radar read this log - without it, finished drills simply vanish.
     const rawLog = readJson<unknown>('drill-log', []);
     const log = Array.isArray(rawLog) ? rawLog : [];  // corrupted key must not eat results
     writeJson('drill-log', [
@@ -248,7 +248,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
       {
         // todayISO, not toISOString().slice(0,10): every reader of this log windows on
         // LOCAL calendar days (digest's "last 7 days", the personal-bests date), so a
-        // UTC stamp pushed an evening drill west of Greenwich onto tomorrow — outside
+        // UTC stamp pushed an evening drill west of Greenwich onto tomorrow - outside
         // the window that was meant to contain it. Older rows keep whatever date they
         // were written with; re-dating a learner's history after the fact would move
         // drills they remember doing.
@@ -261,7 +261,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
         usedMs: Math.max(0, endedAt - finalState.startedAt),
       },
     ].slice(-60));
-    // Every problem dispatched inside the budget — the exact outcome the whole
+    // Every problem dispatched inside the budget - the exact outcome the whole
     // simulation trains for. Skips still count as finishing on your own terms;
     // timeouts (and never-reached problems, which the clock effect stamps as
     // 'timeout' before calling finish) do not.
@@ -293,10 +293,10 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
 
   // ---- Vegeta mode: lockdown enforcement ---------------------------------------
   // Every listener here is gated on drill?.vegetaMode and stays live even while
-  // this component is display:none (App hides, never unmounts it — see wiring),
+  // this component is display:none (App hides, never unmounts it - see wiring),
   // which is exactly what lets a learner tab away to ProblemViewer to solve while
   // this keeps watching. Honest about its own limits: a browser tab cannot
-  // actually PREVENT navigation or app-switching, only detect it and react —
+  // actually PREVENT navigation or app-switching, only detect it and react -
   // real lockdown software works at the OS level, this does not pretend to.
   useEffect(() => {
     if (!drill?.vegetaMode) return;
@@ -320,7 +320,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
       window.setTimeout(() => setCopyBlockedFlash(false), 1600);
     };
 
-    // The only real lever a browser exposes for "warn before leaving" — a
+    // The only real lever a browser exposes for "warn before leaving" - a
     // generic confirm, never a custom message (browsers ignore custom text here).
     const onBeforeUnload = (e: BeforeUnloadEvent) => {
       e.preventDefault();
@@ -344,7 +344,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
 
   const start = () => {
     // A pending friend challenge overrides the random draw: same problems, same
-    // order, so both people run the same gauntlet. Consumed on start — a preset
+    // order, so both people run the same gauntlet. Consumed on start - a preset
     // is an invitation, not a setting.
     if (preset) {
       const picked = preset.ids
@@ -355,7 +355,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
       if (picked.length > 0) {
         const t = Date.now();
         // `now` only advances from the once-a-second interval, which exists solely while
-        // a drill runs — so it is as stale as the time since mount. Re-stamp it with the
+        // a drill runs - so it is as stale as the time since mount. Re-stamp it with the
         // same instant the drill starts, or the first paint of the clock shows the budget
         // plus all that idle drift before the first tick corrects it.
         setNow(t);
@@ -371,7 +371,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
         });
         return;
       }
-      // Every id vanished in a data update — fall through to a normal draw.
+      // Every id vanished in a data update - fall through to a normal draw.
     }
     const allowed = new Set(MIXES.find((m) => m.key === mix)!.allowed);
     const solved = new Set(readStringArray(STORAGE_KEYS.solvedDsaIds));
@@ -418,7 +418,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
   };
 
   // Whatever happened under the clock feeds the same 1/3/7/21/45 ladder as the rest of
-  // the site — a drill that doesn't schedule the follow-up teaches the same lesson twice.
+  // the site - a drill that doesn't schedule the follow-up teaches the same lesson twice.
   const log = (id: string, recall: Recall) => {
     gradeQuestion(id, recall);
     setLogged((l) => ({ ...l, [id]: recall }));
@@ -463,7 +463,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
             </p>
           </div>
 
-          {/* Mode selector — four flavours of pressure. Only 'Classic timed' uses the
+          {/* Mode selector - four flavours of pressure. Only 'Classic timed' uses the
               length/difficulty pickers below; the other modes own their whole
               lifecycle in their own components and never touch this drill's state
               machine. Secondary hue so they don't read as the pickers' siblings. */}
@@ -508,7 +508,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
             }}
           >
             <p style={{ fontSize: '0.85rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.6 }}>
-              35 minutes per problem, one shared countdown for the whole set — banking time on an
+              35 minutes per problem, one shared countdown for the whole set - banking time on an
               easy one buys thinking room on a hard one. There is no pause button; there isn't one
               in the interview either. Reloading the page does not stop the clock.
             </p>
@@ -523,7 +523,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
                       key={l.count}
                       onClick={() => setLength(l.count)}
                       className="lift"
-                      // Selection is otherwise carried by colour alone — same reason the
+                      // Selection is otherwise carried by colour alone - same reason the
                       // mode buttons above announce their state.
                       aria-pressed={active}
                       style={{
@@ -571,7 +571,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
               </div>
             </div>
 
-            {/* [learnsci] Lockdown practice — named after the user's own request for
+            {/* [learnsci] Lockdown practice - named after the user's own request for
                 "what test platforms have": leave the tab and it submits itself,
                 copy/paste are blocked. Off by default; a friend's casual practice
                 shouldn't accidentally get harsher than they wanted. */}
@@ -589,12 +589,12 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
               <span aria-hidden="true" style={{ fontSize: '1.1rem', lineHeight: 1 }}>⚡</span>
               <span style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
                 <span style={{ fontWeight: 700, fontSize: '0.85rem', color: vegetaModeSetting ? 'hsl(var(--hard))' : 'hsl(var(--text-primary))' }}>
-                  Vegeta Mode {vegetaModeSetting ? '— ON' : '(off)'}
+                  Vegeta Mode {vegetaModeSetting ? '- ON' : '(off)'}
                 </span>
                 <span style={{ fontSize: '0.72rem', color: 'hsl(var(--text-muted))', lineHeight: 1.5 }}>
                   Lockdown practice, like a real proctored test: switch tabs or leave and the drill
                   submits itself on the spot, copy/paste are blocked for the whole round. This is a
-                  browser tab, not real lockdown software — it can detect you leaving and react, it
+                  browser tab, not real lockdown software - it can detect you leaving and react, it
                   cannot literally stop you from leaving.
                 </span>
               </span>
@@ -602,11 +602,11 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
               <button className="btn btn-primary" onClick={start} disabled={poolSize === 0 && !preset}>
-                <Play size={16} /> Start drill — {fmt((preset ? preset.ids.length : Math.min(length, poolSize)) * PER_PROBLEM_MS)} on the clock
+                <Play size={16} /> Start drill - {fmt((preset ? preset.ids.length : Math.min(length, poolSize)) * PER_PROBLEM_MS)} on the clock
               </button>
               <span style={{ fontSize: '0.75rem', color: 'hsl(var(--text-muted))' }}>
                 {preset
-                  ? `Friend challenge armed — the next drill runs their exact ${preset.ids.length} problem${preset.ids.length === 1 ? '' : 's'}, length and band above are ignored.`
+                  ? `Friend challenge armed - the next drill runs their exact ${preset.ids.length} problem${preset.ids.length === 1 ? '' : 's'}, length and band above are ignored.`
                   : `Drawing from ${poolSize} problems in the ${MIXES.find((m) => m.key === mix)!.label} band, unsolved ones first.`}
               </span>
               {preset && (
@@ -674,7 +674,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
                 fullscreenSupported
                   ? isFullscreen
                     ? 'Exit fullscreen'
-                    : 'Fullscreen — just you and the clock'
+                    : 'Fullscreen - just you and the clock'
                   : 'Fullscreen is not supported in this browser'
               }
               className="lift"
@@ -739,7 +739,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
 
             <p style={{ fontSize: '0.82rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.6 }}>
               Open the problem, work it like the interviewer is watching, and come back honest.
-              "Done" means you'd have said "I'm confident in this" out loud — not "the editor
+              "Done" means you'd have said "I'm confident in this" out loud - not "the editor
               stopped complaining".
             </p>
 
@@ -750,10 +750,10 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
                 <ExternalLink size={16} /> Open problem
               </button>
               <button className="btn btn-secondary" onClick={() => advance('done')}>
-                <CheckCircle size={16} /> Done — next
+                <CheckCircle size={16} /> Done - next
               </button>
               <button className="btn btn-secondary" onClick={() => advance('skipped')}>
-                <SkipForward size={16} /> Skip — next
+                <SkipForward size={16} /> Skip - next
               </button>
             </div>
           </div>
@@ -778,12 +778,12 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
             <p style={{ color: 'hsl(var(--text-secondary))', fontSize: '0.9rem' }}>
               {results.endedReason === 'left-tab' && (
                 <span style={{ display: 'block', color: 'hsl(var(--hard))', fontWeight: 600, marginBottom: '0.3rem' }}>
-                  You switched tabs or left with Vegeta Mode on, so it submitted the drill right there —
+                  You switched tabs or left with Vegeta Mode on, so it submitted the drill right there -
                   everything still in progress counted as out of time.
                 </span>
               )}
               Used {fmt(Math.max(0, (results.finishedAt ?? results.startedAt + results.budgetMs) - results.startedAt))} of {fmt(results.budgetMs)}.
-              The numbers don't matter unless they change your queue — log each problem honestly below.
+              The numbers don't matter unless they change your queue - log each problem honestly below.
             </p>
           </div>
 
@@ -806,7 +806,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
                     <button
                       onClick={() => onOpenQuestion(q)}
-                      title="Reopen the problem — reviewing now is when logging is honest"
+                      title="Reopen the problem - reviewing now is when logging is honest"
                       style={{
                         background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left',
                         fontSize: '0.95rem', fontWeight: 700, color: 'hsl(var(--text-primary))',
@@ -837,7 +837,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
                       className="animate-pop"
                       style={{ fontSize: '0.75rem', fontWeight: 600, color: `hsl(var(--${RECALLS.find((r) => r.key === rated)!.hue}))` }}
                     >
-                      Logged as "{RECALLS.find((r) => r.key === rated)!.label}" — it's on the review ladder now.
+                      Logged as "{RECALLS.find((r) => r.key === rated)!.label}" - it's on the review ladder now.
                     </span>
                   ) : (
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -871,13 +871,13 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
             <button
               className="btn btn-secondary"
               onClick={() => {
-                // Titles, not ids, go into the link — human-inspectable and
+                // Titles, not ids, go into the link - human-inspectable and
                 // stable across id churn; the receiver re-validates them anyway.
                 const titles = results.problems
                   .map((p) => byId.get(p.id)?.title)
                   .filter((t): t is string => !!t);
                 const url = buildChallengeUrl(titles, mix);
-                if (!url) return; // encoder APIs missing — nothing honest to copy
+                if (!url) return; // encoder APIs missing - nothing honest to copy
                 const fallback = () => { window.prompt('Copy this challenge link:', url); };
                 // Clipboard needs a secure context; the prompt fallback still
                 // hands the link over instead of failing silently.
@@ -895,7 +895,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
             </button>
             {challengeCopied && (
               <span className="animate-pop" style={{ fontSize: '0.75rem', color: 'hsl(var(--easy))' }}>
-                Send it — same problems, same clock.
+                Send it - same problems, same clock.
               </span>
             )}
           </div>
@@ -904,7 +904,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
 
       {/* ============================== FLOATING TIMER BAR ============================== */}
       {/* Portaled to <body> so it stays visible even while App hides this component's
-          panel with display:none (a portal escapes hidden ancestors — it isn't a DOM
+          panel with display:none (a portal escapes hidden ancestors - it isn't a DOM
           descendant). Rendered only when the panel is off-screen: on the drill screen
           itself the big clock already does this job. */}
       {drill && currentQ && panelHidden &&
@@ -916,7 +916,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
               zIndex: 120, display: 'flex', alignItems: 'center', gap: '0.6rem',
               padding: '0.5rem 1rem', borderRadius: '999px',
               border: '1px solid hsl(var(--border-color))',
-              boxShadow: '0 8px 24px hsl(var(--primary) / 0.25)',
+              boxShadow: '0 8px 24px hsl(0 0% 0% / 0.4)',
               maxWidth: 'min(92vw, 560px)',
             }}
           >
@@ -936,7 +936,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
           document.body,
         )}
 
-      {/* Vegeta Mode's copy/paste block feedback — portaled the same way as the timer
+      {/* Vegeta Mode's copy/paste block feedback - portaled the same way as the timer
           bar above, since the attempt can happen on ANY page while this panel is
           hidden. A silently-swallowed keystroke would read as a bug, not a rule. */}
       {copyBlockedFlash &&
@@ -954,7 +954,7 @@ export const MockDrill: React.FC<MockDrillProps> = ({ onOpenQuestion }) => {
               fontSize: '0.8rem', fontWeight: 700, color: 'hsl(var(--hard))',
             }}
           >
-            ⚡ Blocked — Vegeta Mode disables copy/paste
+            ⚡ Blocked - Vegeta Mode disables copy/paste
           </div>,
           document.body,
         )}

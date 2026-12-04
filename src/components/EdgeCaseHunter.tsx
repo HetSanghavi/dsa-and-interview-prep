@@ -5,17 +5,17 @@ import type { Question } from '../data/dsaQuestions';
 import { fmtMs, shuffle } from './drillModes';
 
 /**
- * Edge-case hunter — the "what could break this?" reflex, timed.
+ * Edge-case hunter - the "what could break this?" reflex, timed.
  *
  * Interviewers rarely fail candidates for a slow algorithm; they fail them for never
  * asking "what if the list is empty?". This mode gives you a statement and three
  * minutes to list every input that could hurt, THEN shows the cases interviewers
- * actually probe — self-checked, because only you know whether "empty input" in your
+ * actually probe - self-checked, because only you know whether "empty input" in your
  * words and theirs are the same case. The score is self-reported on purpose, which is
  * also why it never feeds the drill log: claims must not masquerade as measured
  * outcomes in a history the readiness radar treats as measured.
  *
- * The countdown is a deadline timestamp — a sleeping tab delays the repaint, never
+ * The countdown is a deadline timestamp - a sleeping tab delays the repaint, never
  * the deadline. A reload abandons the hunt; at three minutes, restarting is cheaper
  * than resurrection.
  */
@@ -37,7 +37,7 @@ export const EdgeCaseHunter: React.FC = () => {
     return () => window.clearInterval(t);
   }, [q, phase]);
 
-  // Time's up — straight to the comparison, whatever is in the box.
+  // Time's up - straight to the comparison, whatever is in the box.
   useEffect(() => {
     if (q && phase === 'hunt' && now >= deadline) setPhase('check');
   }, [now, deadline, q, phase]);
@@ -79,13 +79,13 @@ export const EdgeCaseHunter: React.FC = () => {
         </div>
         <p style={{ fontSize: '0.85rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.6 }}>
           A random problem statement, three minutes, and one job: list every edge case you
-          would test — one per line. Then you check yourself against the cases interviewers
+          would test - one per line. Then you check yourself against the cases interviewers
           are known to probe for that problem. The score is whatever you honestly claim;
           nobody is grading you but the person the grade is for.
         </p>
         <div>
           <button className="btn btn-primary" onClick={start}>
-            <Play size={16} /> Start hunting — {fmtMs(HUNT_MS)} on the clock
+            <Play size={16} /> Start hunting - {fmtMs(HUNT_MS)} on the clock
           </button>
         </div>
       </div>
@@ -140,7 +140,7 @@ export const EdgeCaseHunter: React.FC = () => {
           />
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
             <button className="btn btn-primary" onClick={() => setPhase('check')}>
-              <CheckCircle size={16} /> I'm done — check me
+              <CheckCircle size={16} /> I'm done - check me
             </button>
             <span style={{ fontSize: '0.75rem', color: 'hsl(var(--text-muted))' }}>
               {text.split('\n').filter(l => l.trim()).length} listed. When the clock hits
@@ -157,9 +157,9 @@ export const EdgeCaseHunter: React.FC = () => {
   return (
     <div className="animate-in" style={{ maxWidth: '760px', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       <div>
-        <h3 style={{ fontSize: '1.2rem', fontWeight: 800 }}>The reveal — {q.title}</h3>
+        <h3 style={{ fontSize: '1.2rem', fontWeight: 800 }}>The reveal - {q.title}</h3>
         <p style={{ fontSize: '0.82rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.6 }}>
-          Tick each probed case you genuinely had — different words, same case, counts.
+          Tick each probed case you genuinely had - different words, same case, counts.
           Anything you listed beyond these might still be a real case; interviewers keep
           short lists, not complete ones.
         </p>
@@ -210,7 +210,7 @@ export const EdgeCaseHunter: React.FC = () => {
                 <span>
                   {edge}{' '}
                   <span style={{ fontSize: '0.7rem', color: claimed.has(i) ? 'hsl(var(--easy))' : 'hsl(var(--text-muted))' }}>
-                    {claimed.has(i) ? '— I had this' : '— I had this?'}
+                    {claimed.has(i) ? '- I had this' : '- I had this?'}
                   </span>
                 </span>
               </label>
@@ -221,7 +221,7 @@ export const EdgeCaseHunter: React.FC = () => {
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
         <span style={{ fontSize: '0.9rem', fontWeight: 700, color: claimed.size === q.edgeCases.length ? 'hsl(var(--easy))' : 'hsl(var(--text-primary))' }}>
-          {claimed.size}/{q.edgeCases.length} covered — self-reported, so it's only as honest as you were.
+          {claimed.size}/{q.edgeCases.length} covered - self-reported, so it's only as honest as you were.
         </span>
         <button className="btn btn-primary" onClick={start}>
           <RotateCcw size={16} /> Hunt another

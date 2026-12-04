@@ -5,14 +5,14 @@
  * you: an instance method on a non-public `class Solution`, no imports, and any
  * `ListNode` / `TreeNode` / `Job` it needs merely DESCRIBED in a javadoc comment
  * rather than declared. That is three separate reasons javac rejects the text
- * verbatim, and a fourth — no `main` — why the JVM would have nothing to start.
+ * verbatim, and a fourth - no `main` - why the JVM would have nothing to start.
  *
  * So this module assembles a whole compilation unit around the port: imports, the
  * missing types, the port itself, and a `public class Main` whose `main` body the
  * learner owns. It is the direct counterpart of pythonRunner.ts's PREAMBLE, which
  * pre-defines ListNode/TreeNode/Node for the same reason.
  *
- * Everything here is pure string work on purpose — it can be (and was) verified by
+ * Everything here is pure string work on purpose - it can be (and was) verified by
  * feeding its output to a real javac, with no browser involved.
  *
  * What it deliberately does NOT do is guess arguments silently. `suggestMainBody`
@@ -32,7 +32,7 @@ export interface JavaEntry {
   method: string;
   returnType: string;
   params: JavaParam[];
-  /** What that class's constructor wants — empty for the usual `new Solution()`. */
+  /** What that class's constructor wants - empty for the usual `new Solution()`. */
   ctorParams: JavaParam[];
 }
 
@@ -119,7 +119,7 @@ const uncomment = (block: string): string =>
 /**
  * The two shapes every tree/list question shares, as supersets of every javadoc
  * variant in the data (some document only `TreeNode(int x)`, others all three
- * constructors) — a superset compiles against all of them. Exotic types get their
+ * constructors) - a superset compiles against all of them. Exotic types get their
  * javadoc definition instead, because those genuinely differ per question: `Node`
  * means `{data, next, bottom}` in one and `{val, next, random}` in the next.
  */
@@ -145,7 +145,7 @@ const CANONICAL: Record<string, string> = {
 }`,
 };
 
-/** Types the port uses but never declares — LeetCode supplies these; here we must. */
+/** Types the port uses but never declares - LeetCode supplies these; here we must. */
 const supportTypes = (source: string): { defs: string[]; caps: HarnessCaps } => {
   const blanked = blankNonCode(source);
   const candidates = new Set<string>(['ListNode', 'TreeNode']);
@@ -166,7 +166,7 @@ const supportTypes = (source: string): { defs: string[]; caps: HarnessCaps } => 
         if (def) break;
       }
     }
-    if (!def) continue; // nothing to recover — javac will name it, honestly, in the error
+    if (!def) continue; // nothing to recover - javac will name it, honestly, in the error
     if (name === 'ListNode') caps.listNode = true;
     if (name === 'TreeNode') caps.treeNode = true;
     defs.push(def);
@@ -218,7 +218,7 @@ export const readJavaEntry = (source: string): JavaEntry | null => {
 
   // The entry class is the one the method sits in, not simply the first declared: the
   // design questions (LRU cache, LFU cache) put a plain data `class Node` above the
-  // class that actually carries the API. Column 0 only — a nested `static class Pair`
+  // class that actually carries the API. Column 0 only - a nested `static class Pair`
   // is not something `main` could name, let alone instantiate.
   const classes = [
     ...blanked.matchAll(new RegExp(`(?:^|\\n)${MODIFIERS}class\\s+([A-Z]\\w*)`, 'g')),
@@ -276,7 +276,7 @@ export const parseExampleInput = (input: string): Record<string, string> => {
   return out;
 };
 
-/** Several examples append prose to a literal — `graph = [[1,3],[0,2]]  (a 4-cycle)`.
+/** Several examples append prose to a literal - `graph = [[1,3],[0,2]]  (a 4-cycle)`.
  *  Keep the bracketed value and drop whatever follows it. */
 const clipValue = (raw: string): string => {
   if (!raw.startsWith('[')) return raw;
@@ -362,7 +362,7 @@ const fromExample = (type: string, raw: string, caps: HarnessCaps): string | nul
       return /^(true|false)$/i.test(raw) ? raw.toLowerCase() : null;
     case 'char':
       return unquote(raw).length === 1 ? chr(raw) : null;
-    // A quoted literal is already unambiguous, brackets and all — `s = "()[]{}"` is a
+    // A quoted literal is already unambiguous, brackets and all - `s = "()[]{}"` is a
     // string, not a list. Only bare text has to be bracket-checked to keep `[1,2]`
     // from being handed to a String parameter.
     case 'String':
@@ -398,7 +398,7 @@ const fromExample = (type: string, raw: string, caps: HarnessCaps): string | nul
         ? `list(${items.join(', ')})`
         : null;
     case 'ListNode[]': {
-      // `lists = [[1,4,5], [1,3,4]]` — merge-k-lists hands over a list of lists.
+      // `lists = [[1,4,5], [1,3,4]]` - merge-k-lists hands over a list of lists.
       const rows = caps.listNode ? items?.map(splitList) : undefined;
       return rows && rows.length > 0 && rows.every(r => !!r && r.length > 0 && r.every(isInt))
         ? `new ListNode[]{${rows.map(r => `list(${r!.join(', ')})`).join(', ')}}`
@@ -409,7 +409,7 @@ const fromExample = (type: string, raw: string, caps: HarnessCaps): string | nul
         ? `tree(${items.map(v => (v === 'null' ? 'null' : isInt(v) ? v : 'null')).join(', ')})`
         : null;
     default: {
-      // Arrays of a question-specific type — the examples spell those out as
+      // Arrays of a question-specific type - the examples spell those out as
       // `arr = [Item(60, 10), Item(100, 20)]`, one `new` away from being Java.
       const rank = type.match(/\[\s*\]/g)?.length ?? 0;
       if (rank === 0) return null;
@@ -466,7 +466,7 @@ const placeholder = (type: string, caps: HarnessCaps): string => {
   }
 };
 
-/** How to make a value readable — arrays print as `[I@1b6d` without help. */
+/** How to make a value readable - arrays print as `[I@1b6d` without help. */
 const show = (type: string, expr: string, caps: HarnessCaps): string => {
   if (/\[\s*\]\s*\[\s*\]$/.test(type)) return `Arrays.deepToString(${expr})`;
   if (/\[\s*\]$/.test(type)) return `Arrays.toString(${expr})`;
@@ -505,8 +505,8 @@ export const suggestMainBody = (
    *
    * The two passes are the whole point. 0/1 Knapsack is `knapsack(int W, int[] wt,
    * int[] val)` against an example reading `values = […], weights = […], W = 50`: a
-   * single left-to-right pass lets `wt` grab `values` before `val` — which is a name
-   * match — ever gets a turn, and the run then prints a confident, silently wrong 0.
+   * single left-to-right pass lets `wt` grab `values` before `val` - which is a name
+   * match - ever gets a turn, and the run then prints a confident, silently wrong 0.
    * Claiming the named matches first leaves `weights` as the only value `wt` can take.
    */
   const matchAll = (all: JavaParam[]): { fits: (string | null)[]; unused: string[] } => {
@@ -547,7 +547,7 @@ export const suggestMainBody = (
   };
 
   // Constructor and method parameters compete for the same worked example, so they are
-  // matched together — `new LFUCache(capacity)` must not lose `capacity` to a later
+  // matched together - `new LFUCache(capacity)` must not lose `capacity` to a later
   // `int key`, nor claim a value the method's own parameter is named for.
   const { fits, unused } = matchAll([...entry.ctorParams, ...entry.params]);
   const ctorFits = fits.slice(0, entry.ctorParams.length);
@@ -555,13 +555,13 @@ export const suggestMainBody = (
 
   if (example) lines.push(`// Example: ${example.input.replace(/\n/g, ' ')}`);
   // A value the example spells out but no parameter takes is the tell that the example
-  // encodes structure this harness cannot build — `pos = 1` means the list's tail loops
+  // encodes structure this harness cannot build - `pos = 1` means the list's tail loops
   // back, and a plain `list(3,2,0,-4)` has no cycle, so `hasCycle` would answer a
   // confident, wrong `false`. Naming what was dropped is the difference between a
   // result the learner can trust and one that quietly misleads.
   if (unused.length) {
     lines.push(
-      `// Note: the example also sets ${unused.map(n => `\`${n}\``).join(', ')}, which nothing below uses —` +
+      `// Note: the example also sets ${unused.map(n => `\`${n}\``).join(', ')}, which nothing below uses -` +
       ' build that part by hand (a cycle, a shared node, a target reference) or the answer will not match.',
     );
   }
@@ -576,14 +576,14 @@ export const suggestMainBody = (
       return;
     }
     // These ports keep the GeeksforGeeks convention of passing a collection's own
-    // length alongside it, and the worked examples never spell that out — so derive it
+    // length alongside it, and the worked examples never spell that out - so derive it
     // from the value already declared above rather than inventing an unrelated number.
     const counted = /^(n|N|size|len|length)$/.test(p.name) ? sized[sized.length - 1] : undefined;
     if (counted && (p.type === 'int' || p.type === 'long')) {
       lines.push(`${p.type} ${p.name} = ${counted.name}${counted.type.startsWith('List<') ? '.size()' : '.length'};`);
       return;
     }
-    lines.push(`// TODO: nothing in the example fits \`${p.type} ${p.name}\` — check this value`);
+    lines.push(`// TODO: nothing in the example fits \`${p.type} ${p.name}\` - check this value`);
     lines.push(`${p.type} ${p.name} = ${placeholder(p.type, caps)};`);
   });
 
@@ -594,7 +594,7 @@ export const suggestMainBody = (
     lines.push(
       mutated
         ? `System.out.println(${show(mutated.type, mutated.name, caps)}); // ${mutated.name} was changed in place`
-        : 'System.out.println("(this method returns void — print what it changed)");',
+        : 'System.out.println("(this method returns void - print what it changed)");',
     );
   } else {
     lines.push(`${entry.returnType} out = ${call};`);
@@ -644,7 +644,7 @@ const TREE_HELPERS = `    /** LeetCode level-order (nulls allowed) -> a binary t
         return root;
     }
 
-    /** Level-order back out again, trailing nulls trimmed — same notation as the input. */
+    /** Level-order back out again, trailing nulls trimmed - same notation as the input. */
     static String show(TreeNode root) {
         List<String> out = new ArrayList<>();
         Queue<TreeNode> queue = new LinkedList<>();

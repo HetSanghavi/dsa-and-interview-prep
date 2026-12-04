@@ -28,7 +28,7 @@ interface DashboardProps {
   streak: number;
   bookmarkCount: number;
   onNavigate: (tab: string) => void;
-  /** Jump straight to a specific problem — used by the review queue. */
+  /** Jump straight to a specific problem - used by the review queue. */
   onOpenDsaQuestion: (q: Question) => void;
   solvedDsaIds: string[];
 }
@@ -49,7 +49,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   const fileInput = useRef<HTMLInputElement>(null);
 
   // [learnsci] Bumped by utils/review's 'review-changed' event. The warm-up gate
-  // grades three reviews BEFORE this content shows — without the re-read, the
+  // grades three reviews BEFORE this content shows - without the re-read, the
   // due-queue below would list the cards the warm-up just cleared.
   const [reviewTick, setReviewTick] = React.useState(0);
   React.useEffect(() => {
@@ -65,7 +65,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
     const reviews = readReviews();
     const allDue = dueQuestionIds(reviews);
     // The review ladder now has FIVE id families (dsa-*/dsa-idx-*, core-*, sqlcard-*,
-    // gloss-*, tradeoff-*) but this list can only ever open a dsaQuestions row — every
+    // gloss-*, tradeoff-*) but this list can only ever open a dsaQuestions row - every
     // other family was previously left inside `dueIds`, so the header badge counted
     // them while the "nothing due" text checked dueQuestions alone: the badge said
     // "6 due" over a panel that said "Nothing due today". Every non-DSA family is now
@@ -102,10 +102,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
   // ---- Streak mercy (display only) --------------------------------------------
   // One missed day shouldn't LOOK like starting over. When yesterday slipped but
-  // the day before had activity, the streak card swaps its zero for "paused —
+  // the day before had activity, the streak card swaps its zero for "paused -
   // solve today to resume at N". The real streak math in utils/persistence is
   // deliberately untouched: this reads studyDays directly and only changes what
-  // the card says. Memoised once per Dashboard mount — mercy flips at midnight,
+  // the card says. Memoised once per Dashboard mount - mercy flips at midnight,
   // not mid-visit.
   const mercyResumeAt = React.useMemo(() => computeStreakMercy(readStudyMeta().studyDays), []);
 
@@ -123,12 +123,12 @@ export const Dashboard: React.FC<DashboardProps> = ({
     );
   };
 
-  // Notes are the learner's own words — the part of this app no re-download can
+  // Notes are the learner's own words - the part of this app no re-download can
   // rebuild. Markdown because it outlives this site: Notion, Obsidian, plain editors.
   const exportNotes = () => {
     const md = buildNotesMarkdown();
     if (!md) {
-      window.alert('No notes to export yet — write some on a problem page first.');
+      window.alert('No notes to export yet - write some on a problem page first.');
       return;
     }
     downloadFile(`striver-sde-notes-${new Date().toISOString().slice(0, 10)}.md`, md, 'text/markdown');
@@ -155,7 +155,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
     /* [learnsci] Warm-up gate (feature 44): with the opt-in setting on, the first
        Dashboard mount of a day with 3+ reviews due shows a 60-second warm-up card
        INSTEAD of this content, which expands on finish or skip. Wrapper, not
-       overlay — "before the dashboard" is structural, not a z-index trick. */
+       overlay - "before the dashboard" is structural, not a z-index trick. */
     <WarmupGate>
     <div>
       <div style={{ marginBottom: '2rem' }}>
@@ -290,11 +290,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
           <span style={{ fontSize: '0.8rem', color: 'hsl(var(--text-secondary))' }}>Flagged questions to review</span>
         </div>
 
-        {/* [learnsci] Deliberately the least visually loud of the four — a raw
+        {/* [learnsci] Deliberately the least visually loud of the four - a raw
             visit-streak rewards showing up, not getting better, and gamification
             research on burnout (Yu-kai Chou's "immersion to burnout" pattern) flags
-            exactly this framing. Muted icon, last position, and — the actual
-            promotion — real skill data (ReadinessRadar, below) gets the prominent
+            exactly this framing. Muted icon, last position, and - the actual
+            promotion - real skill data (ReadinessRadar, below) gets the prominent
             placement a streak used to have alone. The number itself still shows;
             it just isn't the headline anymore. */}
         <div className="stat-card glass glass-hover">
@@ -305,33 +305,33 @@ export const Dashboard: React.FC<DashboardProps> = ({
           <div className="stat-val">{mercyResumeAt !== null ? 'Paused' : `${streak} ${streak === 1 ? 'Day' : 'Days'}`}</div>
           <span style={{ fontSize: '0.8rem', color: 'hsl(var(--text-secondary))' }}>
             {mercyResumeAt !== null
-              ? `Yesterday slipped after a ${mercyResumeAt}-day run — solve today and start the climb back.`
+              ? `Yesterday slipped after a ${mercyResumeAt}-day run - solve today and start the climb back.`
               : streak > 0 ? 'Tracked from your real solve activity.' : 'Start a new streak by solving one problem today.'}
           </span>
         </div>
       </div>
 
       {/* [learnsci] Skill trajectory, promoted from the Stats tab to the Dashboard's
-          top fold — "solved N problems" (and a visit streak even more so) hides the
+          top fold - "solved N problems" (and a visit streak even more so) hides the
           SHAPE of your prep; this is the shape. Still on Stats too, for anyone who
           wants it without the rest of the dashboard around it. */}
       <div style={{ marginTop: '1.5rem' }}>
         <ReadinessRadar solvedDsaIds={solvedDsaIds} reviews={reviews} />
       </div>
 
-      {/* [discover] One rotating "did you know" per visit — the app has grown
+      {/* [discover] One rotating "did you know" per visit - the app has grown
           past what anyone discovers by accident, so features introduce themselves. */}
       <div style={{ marginTop: '1.5rem' }}>
         <DiscoveryCard />
       </div>
 
-      {/* Three problems dealt by the date — the same card the Stats tab shows.
+      {/* Three problems dealt by the date - the same card the Stats tab shows.
           Uses onOpenDsaQuestion (not onNavigate) so a pick opens directly. */}
       <div style={{ marginTop: '1.5rem' }}>
         <DailyThree solvedDsaIds={solvedDsaIds} onOpenQuestion={onOpenDsaQuestion} />
       </div>
 
-      {/* Plan wizard + weekly on-track meter — the run-up to the interview cut
+      {/* Plan wizard + weekly on-track meter - the run-up to the interview cut
           into weekly targets, and this week measured against them. */}
       <div style={{ marginTop: '1.5rem' }}>
         <PlanWizard
@@ -340,15 +340,15 @@ export const Dashboard: React.FC<DashboardProps> = ({
           sqlSolvedCount={sqlSolvedCount}
           sqlTotalCount={sqlTotalCount}
         />
-        {/* Consecutive plan-weeks met — the widget is ALSO the live detector that
+        {/* Consecutive plan-weeks met - the widget is ALSO the live detector that
             feeds 'plan-met-log' (utils/planStreak). Renders nothing without a plan. */}
         <GoalStreak dsaSolvedCount={dsaSolvedCount} sqlSolvedCount={sqlSolvedCount} />
       </div>
 
-      {/* The last five problems opened — renders nothing until a trail exists. */}
+      {/* The last five problems opened - renders nothing until a trail exists. */}
       <ContinueCard onOpenDsaQuestion={onOpenDsaQuestion} />
 
-      {/* Review queue + weakest patterns — the two panels that turn "solved once"
+      {/* Review queue + weakest patterns - the two panels that turn "solved once"
           into "still know it in the interview". */}
       <div style={{ marginTop: '3rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))', gap: '1.5rem' }}>
         <div id="review-queue" className="glass animate-in" style={{ padding: '1.5rem', borderRadius: '16px', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -359,7 +359,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           {Object.keys(reviews).length === 0 ? (
             <p style={{ fontSize: '0.85rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.6 }}>
               After you attempt a problem, rate your recall on its page ("Got it / Shaky / Blanked").
-              It will come back here on a 1 → 3 → 7 → 21 → 45 day ladder — spaced repetition is the
+              It will come back here on a 1 → 3 → 7 → 21 → 45 day ladder - spaced repetition is the
               difference between solving something once and still having it in the interview.
             </p>
           ) : dueQuestions.length === 0 ? (
@@ -367,8 +367,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                 <p style={{ fontSize: '0.85rem', color: 'hsl(var(--text-secondary))' }}>
                   No problems due
-                  {dueCoreCards > 0 && ` — ${dueCoreCards} Core CS flashcard${dueCoreCards === 1 ? ' is' : 's are'} waiting`}
-                  {dueOtherCards > 0 && `${dueCoreCards > 0 ? ' and' : ' —'} ${dueOtherCards} SQL/glossary/pattern card${dueOtherCards === 1 ? ' is' : 's are'} waiting`}.
+                  {dueCoreCards > 0 && ` - ${dueCoreCards} Core CS flashcard${dueCoreCards === 1 ? ' is' : 's are'} waiting`}
+                  {dueOtherCards > 0 && `${dueCoreCards > 0 ? ' and' : ' -'} ${dueOtherCards} SQL/glossary/pattern card${dueOtherCards === 1 ? ' is' : 's are'} waiting`}.
                 </p>
                 {dueCoreCards > 0 && (
                   <button className="btn btn-secondary" style={{ alignSelf: 'flex-start', padding: '0.45rem 0.9rem', fontSize: '0.8rem' }} onClick={() => onNavigate('core')}>
@@ -383,7 +383,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               </div>
             ) : (
             <p style={{ fontSize: '0.85rem', color: 'hsl(var(--text-secondary))' }}>
-              Nothing due today — {Object.keys(reviews).length} review{Object.keys(reviews).length === 1 ? ' is' : 's are'} scheduled and resting. Come back tomorrow.
+              Nothing due today - {Object.keys(reviews).length} review{Object.keys(reviews).length === 1 ? ' is' : 's are'} scheduled and resting. Come back tomorrow.
             </p>
             )
           ) : (
@@ -439,7 +439,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             Thinnest patterns
           </h3>
           <p style={{ fontSize: '0.78rem', color: 'hsl(var(--text-muted))' }}>
-            Interviewers name patterns, not topics. These are yours with the least coverage — open DSA → "By Pattern" to drill one.
+            Interviewers name patterns, not topics. These are yours with the least coverage - open DSA → "By Pattern" to drill one.
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
             {weakPatterns.map(w => {
@@ -459,16 +459,16 @@ export const Dashboard: React.FC<DashboardProps> = ({
           </div>
         </div>
 
-        {/* What the last 7 days actually looked like — reviews, blanks by pattern,
+        {/* What the last 7 days actually looked like - reviews, blanks by pattern,
             focus sessions and drills, compressed into headlines. */}
         <DigestCard />
 
-        {/* Contests are the only real deadlines this practice has — keep the
+        {/* Contests are the only real deadlines this practice has - keep the
             next two in view, on the learner's own clock. */}
         <ContestCountdown />
       </div>
 
-      {/* Progress backup — months of solves, notes and schedules live in localStorage,
+      {/* Progress backup - months of solves, notes and schedules live in localStorage,
           one cache-clear away from gone. Put the file in the learner's hands. */}
       <div className="glass animate-in" style={{ marginTop: '1.5rem', padding: '1rem 1.5rem', borderRadius: '16px', display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
         <span style={{ fontSize: '0.82rem', color: 'hsl(var(--text-secondary))', flex: 1, minWidth: '240px' }}>
@@ -487,7 +487,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           onChange={e => { const f = e.target.files?.[0]; if (f) importProgress(f); e.target.value = ''; }} />
       </div>
 
-      {/* Data freedom row — the same data, but off this machine: a private gist for
+      {/* Data freedom row - the same data, but off this machine: a private gist for
           cross-device sync, and a share card for the humans keeping you honest. */}
       <div style={{ marginTop: '1.5rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))', gap: '1.5rem' }}>
         <GistSync />

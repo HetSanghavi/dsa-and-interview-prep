@@ -3,14 +3,14 @@ import { ChevronDown, Eraser, PenLine, Trash2 } from 'lucide-react';
 import { readText, removeStoredValue, writeText } from '../utils/persistence';
 
 /**
- * Per-question sketchpad — draw the diagram you would draw on a real whiteboard.
+ * Per-question sketchpad - draw the diagram you would draw on a real whiteboard.
  *
  * Lands at: src/components/Whiteboard.tsx
- * Storage: 'sketch-<questionId>' (PNG data URL) — registered in utils/backup.ts APP_KEY.
+ * Storage: 'sketch-<questionId>' (PNG data URL) - registered in utils/backup.ts APP_KEY.
  *
  * Interviews are drawn as much as they are spoken: two pointers converging, a
  * tree being pruned, a matrix being swept. Typing notes cannot rehearse that.
- * This is deliberately minimal — pencil, eraser, two colors — because a tool
+ * This is deliberately minimal - pencil, eraser, two colors - because a tool
  * palette is procrastination with extra steps.
  */
 
@@ -20,14 +20,14 @@ const W = 860;
 const H = 420;
 
 // Literal HSL (not var()) because canvas strokes are raster pixels, not styled
-// DOM — matching the site's cyan/pink so sketches feel native to the page.
+// DOM - matching the site's lime/sky so sketches feel native to the page.
 const COLORS = [
-  { name: 'cyan', css: 'hsl(190, 95%, 44%)' },
-  { name: 'pink', css: 'hsl(320, 80%, 60%)' },
+  { name: 'lime', css: 'hsl(84, 81%, 55%)' },
+  { name: 'sky', css: 'hsl(199, 89%, 64%)' },
 ];
 
 /** Data-URL byte cap. Past this, saving would chew through the ~5MB origin quota
- *  a few sketches at a time — skip the save and say so instead of failing later. */
+ *  a few sketches at a time - skip the save and say so instead of failing later. */
 const SAVE_CAP = 500_000;
 
 interface WhiteboardProps {
@@ -35,7 +35,7 @@ interface WhiteboardProps {
 }
 
 export const Whiteboard: React.FC<WhiteboardProps> = ({ questionId }) => {
-  const [open, setOpen] = useState(false); // default closed — sketching is opt-in
+  const [open, setOpen] = useState(false); // default closed - sketching is opt-in
   const [tool, setTool] = useState<'pen' | 'eraser'>('pen');
   const [colorIdx, setColorIdx] = useState(0);
   const [note, setNote] = useState<string | null>(null);
@@ -45,7 +45,7 @@ export const Whiteboard: React.FC<WhiteboardProps> = ({ questionId }) => {
   const supported = typeof window !== 'undefined' && 'PointerEvent' in window;
   const storageKey = `sketch-${questionId}`;
 
-  // Question swap collapses the pad and resets transient UI — a sketch for Two
+  // Question swap collapses the pad and resets transient UI - a sketch for Two
   // Sum opening pre-expanded on Word Ladder would just be confusing.
   useEffect(() => {
     setOpen(false);
@@ -54,7 +54,7 @@ export const Whiteboard: React.FC<WhiteboardProps> = ({ questionId }) => {
     drawing.current = null;
   }, [questionId]);
 
-  // (Re)load the saved sketch whenever the canvas actually exists — it mounts
+  // (Re)load the saved sketch whenever the canvas actually exists - it mounts
   // only while open, so closing and reopening must repaint from storage.
   useEffect(() => {
     if (!open || !supported) return;
@@ -89,7 +89,7 @@ export const Whiteboard: React.FC<WhiteboardProps> = ({ questionId }) => {
   const strokeTo = (canvas: HTMLCanvasElement, from: { x: number; y: number }, to: { x: number; y: number }) => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    // Eraser removes pixels to transparency rather than painting background —
+    // Eraser removes pixels to transparency rather than painting background -
     // the pad's tint stays visible underneath, like a real whiteboard wipe.
     ctx.globalCompositeOperation = tool === 'eraser' ? 'destination-out' : 'source-over';
     ctx.strokeStyle = COLORS[colorIdx].css;
@@ -108,7 +108,7 @@ export const Whiteboard: React.FC<WhiteboardProps> = ({ questionId }) => {
     try {
       const url = canvas.toDataURL('image/png');
       if (url.length > SAVE_CAP) {
-        setNote('This sketch got too detailed to auto-save (500 KB cap) — it stays on screen, but it will not survive leaving the page.');
+        setNote('This sketch got too detailed to auto-save (500 KB cap) - it stays on screen, but it will not survive leaving the page.');
         return;
       }
       writeText(storageKey, url);
@@ -116,7 +116,7 @@ export const Whiteboard: React.FC<WhiteboardProps> = ({ questionId }) => {
     } catch {
       // Quota or serialization failure: the drawing is still on screen; only
       // persistence failed, and the honest move is to say exactly that.
-      setNote('Saving the sketch failed (storage may be full) — it stays on screen for now.');
+      setNote('Saving the sketch failed (storage may be full) - it stays on screen for now.');
     }
   };
 
@@ -138,7 +138,7 @@ export const Whiteboard: React.FC<WhiteboardProps> = ({ questionId }) => {
   const onPointerUp = () => {
     if (!drawing.current) return;
     drawing.current = null;
-    persist(); // save per stroke — closing the card mid-thought loses nothing
+    persist(); // save per stroke - closing the card mid-thought loses nothing
   };
 
   const clearAll = () => {
@@ -177,11 +177,11 @@ export const Whiteboard: React.FC<WhiteboardProps> = ({ questionId }) => {
       {open && (
         <div className="animate-fade" style={{ padding: '0 1.5rem 1.25rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
           {!supported ? (
-            // Honest fallback: no pointer events means no drawing — say so instead
+            // Honest fallback: no pointer events means no drawing - say so instead
             // of rendering a canvas that silently ignores every touch.
             <p style={{ fontSize: '0.85rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.6 }}>
               This browser does not support pointer drawing, so the sketchpad is
-              unavailable here. Paper works just as well — the point is to draw the
+              unavailable here. Paper works just as well - the point is to draw the
               structure before you code it.
             </p>
           ) : (

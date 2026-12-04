@@ -3,12 +3,12 @@ import { Megaphone, X } from 'lucide-react';
 import { readText, writeText } from '../utils/persistence';
 
 /**
- * "What's new" — a bell beside the sidebar logo with an unread dot, opening a
+ * "What's new" - a bell beside the sidebar logo with an unread dot, opening a
  * hardcoded changelog. Five waves of features shipped into this app and nothing
  * ever announced itself; a learner who was here in week one has no reason to
  * suspect the palette now runs actions or that flashcards print.
  *
- * The dot compares 'whatsnew-seen' against LATEST and nothing else — no dates,
+ * The dot compares 'whatsnew-seen' against LATEST and nothing else - no dates,
  * no counts, no server. Opening the panel writes LATEST and the dot dies until
  * a genuinely new release entry lands. Hardcoded is the honest choice here:
  * the changelog ships WITH the code it describes, so they can never disagree.
@@ -24,12 +24,12 @@ interface Release {
   items: string[];
 }
 
-/** Newest first. Bump LATEST only when a new entry lands — a dot that cries
+/** Newest first. Bump LATEST only when a new entry lands - a dot that cries
  *  wolf teaches people to ignore it, which un-ships this whole feature. */
 const RELEASES: Release[] = [
   {
     version: '5',
-    name: 'Wave 5 — the app learns to introduce itself',
+    name: 'Wave 5 - the app learns to introduce itself',
     items: [
       'The ⌘K palette grew quick actions (start a drill, random unsolved problem, export a backup, flip the theme, open settings) and now searches every Core CS and DSA theory section by title and opening words.',
       'A first-run guided tour spotlights the six rooms that matter; replay it any time from Display settings.',
@@ -39,9 +39,9 @@ const RELEASES: Release[] = [
   },
   {
     version: '4',
-    name: 'Wave 4 — comfort and data freedom',
+    name: 'Wave 4 - comfort and data freedom',
     items: [
-      'Display settings in the sidebar footer: text size, font, high contrast, reduce motion — plus a full light theme.',
+      'Display settings in the sidebar footer: text size, font, high contrast, reduce motion - plus a full light theme.',
       'One-file progress backup with a safe (rolls back on failure) restore, notes exported as Markdown, and private-gist sync for moving between devices.',
       'Install as an app: works offline, and the app icon carries your due-review count where the browser supports badges.',
       'Achievements, personal records, streak mercy and a friend-compare mirror on the Stats tab.',
@@ -49,17 +49,17 @@ const RELEASES: Release[] = [
   },
   {
     version: '3',
-    name: 'Wave 3 — Core CS joins the ladder',
+    name: 'Wave 3 - Core CS joins the ladder',
     items: [
       'Theory decks for OOP, OS, DBMS, Networks, LLD, HLD, behavioral prep and Python idioms: chapters, interview Q&A with follow-ups, and flashcards.',
-      'Flashcards come due on the same 1 → 3 → 7 → 21 → 45 day review ladder as your problems — one queue, one honesty muscle.',
+      'Flashcards come due on the same 1 → 3 → 7 → 21 → 45 day review ladder as your problems - one queue, one honesty muscle.',
       'An in-browser Python playground graded by each problem’s real tests, and a SQL sandbox that actually runs your queries.',
       'Print any chapter as-is, or a whole deck as fold-in-half paper flashcards.',
     ],
   },
   {
     version: '2',
-    name: 'Wave 2 — practice under pressure',
+    name: 'Wave 2 - practice under pressure',
     items: [
       'Timed mock drills whose clock is a timestamp: reloading or closing the tab does not pause it. Challenge links let a friend race the same set.',
       'Spaced repetition: rate your recall after an attempt and the schedule brings the problem back before you forget it.',
@@ -69,11 +69,11 @@ const RELEASES: Release[] = [
   },
   {
     version: '1',
-    name: 'Wave 1 — the sheet itself',
+    name: 'Wave 1 - the sheet itself',
     items: [
       'The Striver SDE sheet and the SQL Top 50, every problem with brute-force and optimal approaches, complexity, edge cases and follow-ups.',
       'Step-by-step execution traces you can play, hint ladders that unlock one rung at a time, and a notes scratchpad per problem.',
-      'Solved and bookmark tracking, streaks and per-topic progress — stored locally, in your browser, yours.',
+      'Solved and bookmark tracking, streaks and per-topic progress - stored locally, in your browser, yours.',
     ],
   },
 ];
@@ -86,7 +86,7 @@ export const WhatsNew: React.FC = () => {
   const bellRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  // Opening IS seeing — the dot's only job is to get the panel opened once.
+  // Opening IS seeing - the dot's only job is to get the panel opened once.
   const show = () => {
     writeText(SEEN_KEY, LATEST);
     setUnseen(false);
@@ -104,7 +104,7 @@ export const WhatsNew: React.FC = () => {
         ref={bellRef}
         type="button"
         onClick={show}
-        aria-label={unseen ? "What's new — unread updates" : "What's new"}
+        aria-label={unseen ? "What's new - unread updates" : "What's new"}
         title="What's new"
         style={{
           position: 'relative', marginLeft: 'auto', background: 'none', border: 'none',
@@ -130,7 +130,7 @@ export const WhatsNew: React.FC = () => {
   return (
     <>
       {/* Keep the bell mounted while the panel is open so focus has a home to
-          return to on Esc — a popover that strands focus is a keyboard trap's
+          return to on Esc - a popover that strands focus is a keyboard trap's
           quieter cousin. */}
       <button
         ref={bellRef}
@@ -206,7 +206,7 @@ export const WhatsNew: React.FC = () => {
           ))}
 
           <span style={{ fontSize: '0.72rem', color: 'hsl(var(--text-muted))', borderTop: '1px solid hsl(var(--border-color))', paddingTop: '0.75rem', lineHeight: 1.5 }}>
-            This log ships with the code it describes — nothing here phones home.
+            This log ships with the code it describes - nothing here phones home.
           </span>
         </div>
       </div>

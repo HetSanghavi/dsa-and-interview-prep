@@ -6,14 +6,14 @@ import { hashSeed, mulberry32 } from '../utils/practiceRandom';
 
 interface ClozeRecallProps {
   questionId: string;
-  /** The Optimal approach's code — the version worth being able to reproduce cold. */
+  /** The Optimal approach's code - the version worth being able to reproduce cold. */
   code: string;
 }
 
 /**
  * Fill in the missing lines.
  *
- * Re-reading a solution feels like studying and mostly is not — the eye recognises
+ * Re-reading a solution feels like studying and mostly is not - the eye recognises
  * every line and the hand could produce none of them. This takes the optimal code,
  * removes the 3–5 lines that actually carry the algorithm (the loop condition, the
  * pointer nudge, the return), and makes the learner type them back. It is a smaller,
@@ -28,7 +28,7 @@ interface Blank {
   lineIdx: number;
   /** What the learner must reproduce: the code before any inline comment, trimmed. */
   answer: string;
-  /** The inline comment stays visible — it says WHY the line exists, which is
+  /** The inline comment stays visible - it says WHY the line exists, which is
    *  exactly the cue that should pull the line back out of memory. */
   comment: string;
   indent: string;
@@ -44,7 +44,7 @@ interface ClozeStore {
   attempts: ClozeAttempt[];
 }
 
-// Strict shape check before trusting localStorage — a stale or hand-edited blob
+// Strict shape check before trusting localStorage - a stale or hand-edited blob
 // must degrade to "no history", never to a crash on the problem page.
 const isClozeStore = (v: unknown): v is ClozeStore => {
   if (!v || typeof v !== 'object') return false;
@@ -78,7 +78,7 @@ const splitComment = (line: string): { codePart: string; comment: string } => {
 };
 
 /**
- * Pick the blanks. Lines are scored by how load-bearing they are — loop conditions,
+ * Pick the blanks. Lines are scored by how load-bearing they are - loop conditions,
  * returns, branch tests, recursion calls and pointer updates are where algorithms
  * actually live; `def` lines and bare `else:` are scaffolding anyone can guess.
  * A seeded sub-1 jitter breaks ties per-question without ever outranking a line
@@ -134,7 +134,7 @@ const pickBlanks = (code: string, questionId: string): Blank[] => {
 };
 
 // Whitespace-insensitive: `price<min_price` and `price < min_price` are the same
-// recall. Everything else — names, operators, the colon — has to come from memory.
+// recall. Everything else - names, operators, the colon - has to come from memory.
 const norm = (s: string) => s.replace(/\s+/g, '');
 
 type LineState = 'idle' | 'correct' | 'wrong' | 'revealed';
@@ -152,7 +152,7 @@ export const ClozeRecall: React.FC<ClozeRecallProps> = ({ questionId, code }) =>
     readJson(`cloze-${questionId}`, emptyStore, isClozeStore),
   );
 
-  // The viewer can jump between problems while this stays mounted — stale inputs
+  // The viewer can jump between problems while this stays mounted - stale inputs
   // would then be "answers" to the WRONG question's blanks.
   useEffect(() => {
     setTyped({});
@@ -178,7 +178,7 @@ export const ClozeRecall: React.FC<ClozeRecallProps> = ({ questionId, code }) =>
       revealed: revealed.size,
       total: blanks.length,
     };
-    // Re-checking while fixing lines is one attempt refined, not many attempts —
+    // Re-checking while fixing lines is one attempt refined, not many attempts -
     // same-day checks overwrite the last entry, the way review regrades correct
     // themselves instead of climbing the ladder twice.
     const past =
@@ -207,7 +207,7 @@ export const ClozeRecall: React.FC<ClozeRecallProps> = ({ questionId, code }) =>
     setGraded(true);
   };
 
-  // Under 2 blanks means the code is nearly all scaffolding — nothing worth drilling,
+  // Under 2 blanks means the code is nearly all scaffolding - nothing worth drilling,
   // and a one-blank "quiz" would just be annoying.
   if (blanks.length < 2) return null;
 
@@ -254,13 +254,13 @@ export const ClozeRecall: React.FC<ClozeRecallProps> = ({ questionId, code }) =>
 
       <p style={{ fontSize: '0.82rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.55 }}>
         The scaffolding is free; the {blanks.length} load-bearing lines are yours to supply.
-        Spacing doesn't matter — the names, operators and colons do. The comments stay
+        Spacing doesn't matter - the names, operators and colons do. The comments stay
         visible on purpose: recalling a line from its <em>why</em> is the skill.
       </p>
 
       <div
         style={{
-          background: '#090d16', borderRadius: '10px', padding: '1rem 1.25rem',
+          background: '#0d0d0d', borderRadius: '10px', padding: '1rem 1.25rem',
           overflowX: 'auto', fontFamily: 'var(--font-mono)', fontSize: '0.85rem',
           lineHeight: 1.7, border: '1px solid hsl(var(--border-color))',
         }}
@@ -277,7 +277,7 @@ export const ClozeRecall: React.FC<ClozeRecallProps> = ({ questionId, code }) =>
                 key={idx}
                 style={{
                   whiteSpace: 'pre', minHeight: '1.25rem',
-                  color: isComment ? '#10b981' : '#f8fafc',
+                  color: isComment ? '#8a8a8a' : '#f8fafc',
                   fontStyle: isComment ? 'italic' : undefined,
                 }}
               >
@@ -320,7 +320,7 @@ export const ClozeRecall: React.FC<ClozeRecallProps> = ({ questionId, code }) =>
                 <button
                   onClick={() => reveal(blank)}
                   aria-label={`Reveal missing line ${n}`}
-                  title="Reveal this line — it won't count as recalled"
+                  title="Reveal this line - it won't count as recalled"
                   style={{
                     background: 'none', border: 'none', cursor: 'pointer',
                     color: 'hsl(var(--text-muted))', padding: '0.15rem', display: 'inline-flex',
@@ -330,7 +330,7 @@ export const ClozeRecall: React.FC<ClozeRecallProps> = ({ questionId, code }) =>
                 </button>
               )}
               {blank.comment && (
-                <span style={{ color: '#10b981', fontStyle: 'italic', opacity: 0.85, whiteSpace: 'pre-wrap' }}>
+                <span style={{ color: '#8a8a8a', fontStyle: 'italic', opacity: 0.85, whiteSpace: 'pre-wrap' }}>
                   {blank.comment}
                 </span>
               )}
@@ -349,7 +349,7 @@ export const ClozeRecall: React.FC<ClozeRecallProps> = ({ questionId, code }) =>
         {checked && !allPerfect && (
           <span style={{ fontSize: '0.78rem', color: 'hsl(var(--text-secondary))' }}>
             {correctCount}/{blanks.length} from memory
-            {revealed.size > 0 ? `, ${revealed.size} revealed` : ''} — the misses are the
+            {revealed.size > 0 ? `, ${revealed.size} revealed` : ''} - the misses are the
             lines to re-derive, not re-read.
           </span>
         )}
@@ -368,13 +368,13 @@ export const ClozeRecall: React.FC<ClozeRecallProps> = ({ questionId, code }) =>
             Every line came back out of your head, no peeking. That's what "Got it" means.
           </span>
           <button className="btn btn-secondary" onClick={grade} style={{ color: 'hsl(var(--easy))' }}>
-            <Zap size={14} /> Log it — schedule the next review
+            <Zap size={14} /> Log it - schedule the next review
           </button>
         </div>
       )}
       {graded && (
         <span className="animate-pop" style={{ fontSize: '0.78rem', fontWeight: 600, color: 'hsl(var(--easy))' }}>
-          Logged as "Got it" — it's on the review ladder now.
+          Logged as "Got it" - it's on the review ladder now.
         </span>
       )}
     </div>

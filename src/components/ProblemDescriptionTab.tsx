@@ -9,7 +9,7 @@ import companyTags from '../data/companyTags.json';
 interface ProblemDescriptionTabProps {
   question: Question;
   /** The pill row's "Hint" chip jumps to Editorial rather than owning its own
-   *  gated hint content — HintLadder lives there and stays behind the single
+   *  gated hint content - HintLadder lives there and stays behind the single
    *  approachesRevealed gate ProblemViewer owns. */
   onOpenEditorial: () => void;
 }
@@ -43,7 +43,7 @@ const exampleLabel: React.CSSProperties = { fontWeight: 700, color: 'hsl(var(--t
 /**
  * The LeetCode "Description" tab: title + difficulty, the Topics/Companies/Hint
  * pill row, problem statement, example walkthrough, constraints, and the
- * "Key things to know" prerequisites card. Ungated — this is always the
+ * "Key things to know" prerequisites card. Ungated - this is always the
  * default view of a problem, revealed or not.
  */
 export const ProblemDescriptionTab: React.FC<ProblemDescriptionTabProps> = ({ question, onOpenEditorial }) => {
@@ -60,7 +60,7 @@ export const ProblemDescriptionTab: React.FC<ProblemDescriptionTabProps> = ({ qu
           Day {question.day} • {question.topic}
         </span>
         {/* Folklore, not fact: aggregated from widely-shared interview reports, so
-            the copy says "commonly reported at" — never "asked by". */}
+            the copy says "commonly reported at" - never "asked by". */}
         {companies.length > 0 && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap', marginTop: '0.4rem' }}>
             <span style={{ fontSize: '0.68rem', color: 'hsl(var(--text-muted))' }}>Commonly reported at</span>
@@ -81,10 +81,10 @@ export const ProblemDescriptionTab: React.FC<ProblemDescriptionTabProps> = ({ qu
         )}
       </div>
 
-      {/* Topics / Companies / Hint — LeetCode's pill row under the title. Topics
+      {/* Topics / Companies / Hint - LeetCode's pill row under the title. Topics
           and Companies are informational chips (the data's already shown above);
           Hint is the one live control, and it is honest about what it does: it
-          switches to Editorial, which owns the real (gated) hint ladder — this
+          switches to Editorial, which owns the real (gated) hint ladder - this
           pill never leaks a hint on its own. */}
       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
         <span style={pillStyle}><Tag size={12} />{question.topic}</span>
@@ -106,7 +106,7 @@ export const ProblemDescriptionTab: React.FC<ProblemDescriptionTabProps> = ({ qu
       </p>
 
       {/* Each example is its own "Example N:" heading plus an indented, left-ruled
-          transcript — the shape the statement itself is written in, rather than a
+          transcript - the shape the statement itself is written in, rather than a
           run of identical cards. */}
       {question.examples.length > 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '0.25rem' }}>

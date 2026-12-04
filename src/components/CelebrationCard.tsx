@@ -4,14 +4,14 @@ import { readJson, writeJson } from '../utils/persistence';
 import { fireConfetti } from '../utils/Confetti';
 
 /**
- * Celebration settings — the off switch for the confetti moments.
+ * Celebration settings - the off switch for the confetti moments.
  *
  * Celebrations are a default-on gift, and gifts need a return counter: some
  * people find confetti patronising, some are presenting their screen, some just
  * grew out of it. utils/Confetti.ts reads the same 'celebrations' key at every
  * fireConfetti entry (raw localStorage, because that module is deliberately
  * dependency-free), so one toggle here silences every celebration site at once
- * — the solve toggles, drills, achievements — without touching any of them.
+ * - the solve toggles, drills, achievements - without touching any of them.
  *
  * `sounds` ships as a reserved, always-false slot: the key's shape is public API
  * for the backup file the moment it exists, so the field is claimed now rather
@@ -39,7 +39,7 @@ export const CelebrationCard: React.FC = () => {
     const next: Celebrations = { ...prefs, confetti: on, sounds: false };
     writeJson(KEY, next);
     setPrefs(next);
-    // Turning it ON earns an immediate demo burst — proof the switch works
+    // Turning it ON earns an immediate demo burst - proof the switch works
     // beats a sentence promising it does. (Still a no-op under reduced motion.)
     if (on) fireConfetti();
   };
@@ -96,7 +96,7 @@ export const CelebrationCard: React.FC = () => {
         <div style={{ flex: 1 }}>
           <p style={{ fontSize: '0.85rem', fontWeight: 600 }}>Sounds</p>
           <p style={{ fontSize: '0.72rem', color: 'hsl(var(--text-muted))', marginTop: '0.1rem' }}>
-            Reserved for a future update — always off for now.
+            Reserved for a future update - always off for now.
           </p>
         </div>
         <button

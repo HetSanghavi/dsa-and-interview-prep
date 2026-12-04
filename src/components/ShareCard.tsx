@@ -3,7 +3,7 @@ import { Share2, Download, Image } from 'lucide-react';
 import { dsaQuestions } from '../data/dsaQuestions';
 
 /**
- * "Share your progress" — a 1200x630 PNG drawn on a canvas, sized like an OG image so it
+ * "Share your progress" - a 1200x630 PNG drawn on a canvas, sized like an OG image so it
  * lands cleanly in chats and feeds. A streak someone can show a friend is a streak they
  * keep; the card is accountability disguised as bragging.
  *
@@ -34,7 +34,7 @@ const token = (name: string, alpha?: number): string => {
   return alpha !== undefined ? `hsl(${v} / ${alpha})` : `hsl(${v})`;
 };
 
-/** Ellipsize to fit — canvas text does not wrap, it just runs off the card. */
+/** Ellipsize to fit - canvas text does not wrap, it just runs off the card. */
 const fitText = (ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string => {
   if (ctx.measureText(text).width <= maxWidth) return text;
   let t = text;
@@ -216,7 +216,7 @@ export const ShareCard: React.FC<ShareCardProps> = ({
         await navigator.share({
           files: [file],
           title: 'My interview prep progress',
-          text: `${pct}% through ${SITE_NAME} — ${solved}/${total} problems.`,
+          text: `${pct}% through ${SITE_NAME} - ${solved}/${total} problems.`,
         });
         return;
       } catch (e) {
@@ -231,7 +231,7 @@ export const ShareCard: React.FC<ShareCardProps> = ({
     a.download = 'striver-progress.png';
     a.click();
     URL.revokeObjectURL(url);
-    setNote('Saved striver-progress.png — post it wherever your accountability lives.');
+    setNote('Saved striver-progress.png - post it wherever your accountability lives.');
   };
 
   return (

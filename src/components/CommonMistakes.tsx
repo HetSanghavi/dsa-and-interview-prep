@@ -5,10 +5,10 @@ import commonMistakesJson from '../data/commonMistakes.json';
 /**
  * The 3-5 slips people actually make on THIS problem (off-by-one on the window
  * bounds, forgetting the empty-array case, ...), rendered right after the last
- * approach card — the fix reads best while the code it fixes is still on screen.
+ * approach card - the fix reads best while the code it fixes is still on screen.
  *
  * Keyed by question TITLE (same convention as companyTags.json and dsaPatterns.json)
- * and rendered only when the title has entries — a problem without curated mistakes
+ * and rendered only when the title has entries - a problem without curated mistakes
  * gets no empty shell.
  *
  * Lands at: src/components/CommonMistakes.tsx  (mounted in ProblemViewer inside the

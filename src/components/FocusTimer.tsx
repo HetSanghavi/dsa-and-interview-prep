@@ -28,12 +28,12 @@ interface FocusTimerProps {
  * Floating 25/5 pomodoro that turns "I studied today" into minutes-per-problem.
  *
  * The timer listens for the 'question-open' event ProblemViewer dispatches, so
- * whatever problem is on screen silently collects the work minutes — no manual
+ * whatever problem is on screen silently collects the work minutes - no manual
  * "start tracking X" step, because a step you have to remember is a step you skip.
  * Only WORK minutes are logged; breaks are rest, not study.
  *
  * Like MockDrill's clock, remaining time is derived from a stored end timestamp,
- * never from a decrementing counter — a throttled background tab can delay the
+ * never from a decrementing counter - a throttled background tab can delay the
  * repaint but never stretch the 25 minutes. Unlike the drill, pausing is allowed:
  * this is a personal metronome, not an interview simulation.
  */
@@ -48,7 +48,7 @@ interface FocusSession {
   /** Ms left, frozen at pause time; meaningful only while paused. */
   pausedRemainingMs: number;
   running: boolean;
-  /** Fully completed 25-minute blocks this sitting — the visible score. */
+  /** Fully completed 25-minute blocks this sitting - the visible score. */
   blocks: number;
 }
 
@@ -63,7 +63,7 @@ const fmtMinutes = (m: number) => (m >= 60 ? `${Math.floor(m / 60)}h ${String(m 
 export const FocusTimer: React.FC<FocusTimerProps> = ({ onLogged }) => {
   const [session, setSession] = useState<FocusSession | null>(null);
   const [now, setNow] = useState(() => Date.now());
-  // State for display, ref for event handlers — commits happen inside listeners
+  // State for display, ref for event handlers - commits happen inside listeners
   // where state snapshots would be stale.
   const [questionId, setQuestionId] = useState<string | null>(null);
   const questionIdRef = useRef<string | null>(null);
@@ -114,7 +114,7 @@ export const FocusTimer: React.FC<FocusTimerProps> = ({ onLogged }) => {
   };
 
   // Whichever problem the learner opens becomes the attribution target. Switching
-  // problems mid-block banks the minutes so far against the OLD problem first —
+  // problems mid-block banks the minutes so far against the OLD problem first -
   // otherwise a 24-minute struggle would be credited to the problem you fled to.
   useEffect(() => {
     const onOpen = (e: Event) => {
@@ -136,7 +136,7 @@ export const FocusTimer: React.FC<FocusTimerProps> = ({ onLogged }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Repaint twice a second while running — display only; remaining time is
+  // Repaint twice a second while running - display only; remaining time is
   // always re-derived from endsAt on render.
   useEffect(() => {
     if (!session?.running) return;
@@ -146,11 +146,11 @@ export const FocusTimer: React.FC<FocusTimerProps> = ({ onLogged }) => {
 
   // A running work phase claims the screen (feature 28): the 25 minutes are the
   // point, and a dozing display quietly pauses what should not pause. Breaks and
-  // pauses release the claim — resting eyes deserve the normal screen-off rules.
+  // pauses release the claim - resting eyes deserve the normal screen-off rules.
   useWakeLock(!!session && session.running && session.phase === 'work');
 
-  // [platform-safety] Sound runs exactly while the timer runs — work AND break
-  // (the noise is a room, not a reward) — and stops on pause, stop, or unmount.
+  // [platform-safety] Sound runs exactly while the timer runs - work AND break
+  // (the noise is a room, not a reward) - and stops on pause, stop, or unmount.
   // Volume changes ride setSoundVolume live instead of restarting the source,
   // which is why volume is deliberately absent from the deps.
   const soundShouldPlay = !!session && session.running;
@@ -161,7 +161,7 @@ export const FocusTimer: React.FC<FocusTimerProps> = ({ onLogged }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [soundShouldPlay, sound.kind]);
 
-  // Tab hidden = suspend, tab back = resume (only while still running) — noise
+  // Tab hidden = suspend, tab back = resume (only while still running) - noise
   // from a hidden tab is how a sound feature gets hated. Suspend keeps the
   // audio graph, so returning resumes the same loop instead of rebuilding it.
   useEffect(() => {
@@ -263,12 +263,12 @@ export const FocusTimer: React.FC<FocusTimerProps> = ({ onLogged }) => {
       </h3>
       <p style={{ fontSize: '0.82rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.6 }}>
         25 minutes on, 5 off. While it runs, whichever problem you have open quietly
-        collects the minutes — the "where the minutes went" chart below is built from them.
+        collects the minutes - the "where the minutes went" chart below is built from them.
       </p>
       <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
         {session ? (
           <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'hsl(var(--accent))' }}>
-            Running — {isWork ? 'focus' : 'break'} · {fmt(remaining)} left
+            Running - {isWork ? 'focus' : 'break'} · {fmt(remaining)} left
           </span>
         ) : (
           <button className="btn btn-primary" onClick={start}>
@@ -280,7 +280,7 @@ export const FocusTimer: React.FC<FocusTimerProps> = ({ onLogged }) => {
         </span>
       </div>
 
-      {/* Focus sound (feature 37): generated brown/white/rain noise — WebAudio
+      {/* Focus sound (feature 37): generated brown/white/rain noise - WebAudio
           only, zero assets. Plays only while the timer runs; volume is live. */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', borderTop: '1px solid hsl(var(--border-color))', paddingTop: '0.8rem' }}>
         <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.78rem', fontWeight: 700, color: 'hsl(var(--text-secondary))' }}>
@@ -317,13 +317,13 @@ export const FocusTimer: React.FC<FocusTimerProps> = ({ onLogged }) => {
             )}
             {!session && sound.kind !== 'off' && (
               <span style={{ fontSize: '0.7rem', color: 'hsl(var(--text-muted))' }}>
-                Starts with the timer — nothing plays while it's stopped.
+                Starts with the timer - nothing plays while it's stopped.
               </span>
             )}
           </>
         ) : (
           <span style={{ fontSize: '0.7rem', color: 'hsl(var(--text-muted))', lineHeight: 1.5 }}>
-            This browser doesn't offer WebAudio, so there's nothing to play — the
+            This browser doesn't offer WebAudio, so there's nothing to play - the
             timer itself works fine without it.
           </span>
         )}
@@ -343,7 +343,7 @@ export const FocusTimer: React.FC<FocusTimerProps> = ({ onLogged }) => {
               display: 'flex', alignItems: 'center', gap: '0.75rem',
               padding: '0.7rem 0.9rem', borderRadius: '14px',
               border: '1px solid hsl(var(--border-color))',
-              boxShadow: '0 8px 24px hsl(var(--accent) / 0.25)',
+              boxShadow: '0 8px 24px hsl(0 0% 0% / 0.4)',
               maxWidth: 'min(92vw, 340px)',
             }}
           >
@@ -370,7 +370,7 @@ export const FocusTimer: React.FC<FocusTimerProps> = ({ onLogged }) => {
                 {isWork
                   ? attributed
                     ? `→ ${attributed.title}`
-                    : 'No problem open — logging unassigned'
+                    : 'No problem open - logging unassigned'
                   : `Break · ${session.blocks} block${session.blocks === 1 ? '' : 's'} done`}
               </span>
             </div>

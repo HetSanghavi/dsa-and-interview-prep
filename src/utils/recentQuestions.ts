@@ -1,5 +1,5 @@
 /**
- * Recently-opened problems — the two-line memory behind the Dashboard's
+ * Recently-opened problems - the two-line memory behind the Dashboard's
  * "Continue where you left off" card.
  *
  * Lands at: src/utils/recentQuestions.ts
@@ -12,7 +12,7 @@
 import { readJson, writeJson } from './persistence';
 import { todayISO } from './review';
 
-/** In backup.ts APP_KEY as `recent-questions$` — a solve trail is worth restoring. */
+/** In backup.ts APP_KEY as `recent-questions$` - a solve trail is worth restoring. */
 const KEY = 'recent-questions';
 
 // The card shows 5; a little slack means one stale id (question removed in a

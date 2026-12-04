@@ -41,14 +41,14 @@ export const DSAHub: React.FC<DSAHubProps> = ({
   // the same 191 questions by the technique their optimal actually uses.
   const [lens, setLens] = useState<'topic' | 'pattern' | 'company'>('topic');
   const [selectedPattern, setSelectedPattern] = useState<string | null>(null);
-  // Company folklore lens — the pattern lens's regrouping trick, keyed on where a
+  // Company folklore lens - the pattern lens's regrouping trick, keyed on where a
   // question is commonly reported. Null = the overview cards are on screen.
   const [selectedCompany, setSelectedCompany] = useState<string | null>(null);
   // Trade-off flashcards for one pattern: non-null replaces the pattern overview
   // grid with that pattern's deck (PatternDeck.tsx); its back button clears this.
   const [deckPattern, setDeckPattern] = useState<string | null>(null);
 
-  // [discover] ⌘K Theory hits land here — same consume-then-listen shape as
+  // [discover] ⌘K Theory hits land here - same consume-then-listen shape as
   // CoreHub: sessionStorage covers "picked before this hub mounted", the
   // 'open-theory' event covers "picked while it was already on screen".
   const [theoryScrollIdx, setTheoryScrollIdx] = useState<number | null>(null);
@@ -96,7 +96,7 @@ export const DSAHub: React.FC<DSAHubProps> = ({
     } else if (lens === 'pattern') {
       if (!selectedPattern || !(q.patterns || []).includes(selectedPattern)) return false;
     } else {
-      // Company lens: same shape as the pattern branch — no company picked yet means
+      // Company lens: same shape as the pattern branch - no company picked yet means
       // the overview cards are on screen and this list stays empty behind them.
       if (!selectedCompany || !companiesOf(q.title).includes(selectedCompany)) return false;
     }
@@ -115,7 +115,7 @@ export const DSAHub: React.FC<DSAHubProps> = ({
   });
 
   // j/k walks a highlight cursor down the visible rows; o/Enter opens, s marks
-  // solved, b bookmarks. The ⌘K palette jumps anywhere — this walks the list
+  // solved, b bookmarks. The ⌘K palette jumps anywhere - this walks the list
   // you're already looking at, hands never leaving the keyboard.
   const listRef = React.useRef<HTMLDivElement>(null);
   const kbdIndex = useListNavigation({
@@ -130,7 +130,7 @@ export const DSAHub: React.FC<DSAHubProps> = ({
     /* .dsa-screen scopes the "Print topic pack" page-swap CSS to this hub */
     <div className="dsa-screen" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       {/* Page header + lens switch share one row. Six stacked header blocks at a
-          2rem gutter pushed the actual question list below the fold — a first-time
+          2rem gutter pushed the actual question list below the fold - a first-time
           visitor opened Arrays and concluded the sheet was empty. The list is the
           product; the chrome above it earns one row, not a screen. */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
@@ -143,7 +143,7 @@ export const DSAHub: React.FC<DSAHubProps> = ({
           </p>
         </div>
 
-      {/* Lens switch — study by sheet topic, or by the pattern an interviewer would name */}
+      {/* Lens switch - study by sheet topic, or by the pattern an interviewer would name */}
       <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', gap: '0.25rem', background: 'hsl(var(--bg-secondary) / 0.5)', padding: '0.25rem', borderRadius: '8px', border: '1px solid hsl(var(--border-color))' }}>
           <button
@@ -246,7 +246,7 @@ export const DSAHub: React.FC<DSAHubProps> = ({
       </div>
       )}
 
-      {/* [learnsci] Transfer test — on the pattern overview, any 100%-solved
+      {/* [learnsci] Transfer test - on the pattern overview, any 100%-solved
           pattern earns a congratulation plus one of its own problems dealt back
           in disguise ("Mystery problem"). Renders nothing until then. */}
       {lens === 'pattern' && !selectedPattern && (
@@ -254,14 +254,14 @@ export const DSAHub: React.FC<DSAHubProps> = ({
       )}
 
       {lens === 'pattern' && !selectedPattern && deckPattern ? (
-        /* Trade-off deck for one pattern — grades land in the same reviewSchedule
+        /* Trade-off deck for one pattern - grades land in the same reviewSchedule
            ledger as problems and every other deck (ids tradeoff-<slug>-<i>). */
         <PatternDeck pattern={deckPattern} onBack={() => setDeckPattern(null)} />
       ) : lens === 'company' && !selectedCompany ? (
-        /* Company overview — reported-question counts + solved coverage per company */
+        /* Company overview - reported-question counts + solved coverage per company */
         <CompanyCards solvedQuestionIds={solvedQuestionIds} onPick={setSelectedCompany} />
       ) : lens === 'pattern' && !selectedPattern ? (
-        /* Pattern overview — coverage per interview pattern, worst gaps obvious at a glance */
+        /* Pattern overview - coverage per interview pattern, worst gaps obvious at a glance */
         <div className="stagger" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))', gap: '1rem' }}>
           {patternGroups.map(([p, qs]) => {
             const solved = qs.filter(q => solvedQuestionIds.includes(q.id)).length;
@@ -295,7 +295,7 @@ export const DSAHub: React.FC<DSAHubProps> = ({
                 <div style={{ height: '6px', borderRadius: '3px', background: 'hsl(var(--bg-tertiary))', overflow: 'hidden' }}>
                   <div style={{
                     width: `${pct}%`, height: '100%', borderRadius: '3px',
-                    background: pct === 100 ? 'hsl(var(--easy))' : 'linear-gradient(90deg, hsl(var(--primary)), hsl(var(--secondary)))',
+                    background: pct === 100 ? 'hsl(var(--easy))' : 'hsl(var(--primary))',
                     transition: 'width 0.5s ease',
                   }} />
                 </div>
@@ -314,7 +314,7 @@ export const DSAHub: React.FC<DSAHubProps> = ({
           })}
         </div>
       ) : activeSubTab === 'theory' && lens === 'topic' && theory ? (
-        /* Academic Theory view — wrapped in ReadingAids (feature 49) for the
+        /* Academic Theory view - wrapped in ReadingAids (feature 49) for the
            progress bar, per-section collapse and back-to-top on this long read */
         <ReadingAids>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
@@ -332,15 +332,15 @@ export const DSAHub: React.FC<DSAHubProps> = ({
             </p>
           </div>
 
-          {/* Layered deep-dive sections — collapsible for skimming (feature 49);
+          {/* Layered deep-dive sections - collapsible for skimming (feature 49);
               CollapsibleSection reproduces the exact glass-card + h3 header this
               card had. Collapse state is session-only useState by design. */}
           {(theory.sections || []).map((section, idx) => (
-            /* [discover] data-theory-section — ⌘K Theory hits scroll here */
+            /* [discover] data-theory-section - ⌘K Theory hits scroll here */
             <div key={idx} data-theory-section={idx}>
               <CollapsibleSection title={section.title}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                {/* Content may embed ASCII diagrams inside ``` fences — render those in monospace */}
+                {/* Content may embed ASCII diagrams inside ``` fences - render those in monospace */}
                 {section.content.split('```').map((segment, segIdx) =>
                   segIdx % 2 === 1 ? (
                     <pre
@@ -390,16 +390,16 @@ export const DSAHub: React.FC<DSAHubProps> = ({
             </div>
           ))}
 
-          {/* Glossary — every term the prose leans on, in one browsable place. The same
+          {/* Glossary - every term the prose leans on, in one browsable place. The same
               definitions appear as hover tooltips wherever the terms occur in text. */}
           <div className="glass" style={{ padding: '2rem', borderRadius: '16px', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: 'hsl(var(--secondary))', borderBottom: '1px solid hsl(var(--border-color))', paddingBottom: '0.6rem' }}>
-              Glossary — the words this site keeps using
+              Glossary - the words this site keeps using
             </h3>
             <p style={{ fontSize: '0.85rem', color: 'hsl(var(--text-muted))' }}>
               Anywhere these appear in the text, hover (or focus) the dotted underline for the definition.
             </p>
-            {/* Feature 33: the same terms as a recall deck — reading a definition
+            {/* Feature 33: the same terms as a recall deck - reading a definition
                 is recognition; saying it before the flip is the interview skill. */}
             <GlossDeck />
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))', gap: '1.25rem' }}>
@@ -418,7 +418,7 @@ export const DSAHub: React.FC<DSAHubProps> = ({
       ) : (
         /* Questions view */
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-          {/* Things to Know Before Solving — COLLAPSED by default. It is genuinely
+          {/* Things to Know Before Solving - COLLAPSED by default. It is genuinely
               useful and genuinely tall; expanded it was the last thing standing
               between a new visitor and the question list they came for. */}
           {lens === 'topic' && theory && (
@@ -629,7 +629,7 @@ export const DSAHub: React.FC<DSAHubProps> = ({
 
                         {/* Bookmark. Same split as the Solve cell: the cell stays the
                             wide click target, the button inside is what assistive tech
-                            reads — an icon-only <button> with no label announces as a
+                            reads - an icon-only <button> with no label announces as a
                             bare "button" twenty times down the list. */}
                         <div
                           style={{ textAlign: 'right' }}
@@ -666,7 +666,7 @@ export const DSAHub: React.FC<DSAHubProps> = ({
         </div>
       )}
 
-      {/* Feature 34: the paper topic pack — never visible on screen; revealed by
+      {/* Feature 34: the paper topic pack - never visible on screen; revealed by
           html[data-print="topic"] while every on-screen sibling is hidden. */}
       <TopicPackSheet topic={selectedTopic} />
     </div>

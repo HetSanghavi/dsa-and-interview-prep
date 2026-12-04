@@ -12,17 +12,17 @@ import {
 } from '../utils/review';
 
 /**
- * Trade-off deck — one flashcard deck per interview pattern, opened from the
+ * Trade-off deck - one flashcard deck per interview pattern, opened from the
  * pattern's card in DSAHub's By Pattern view.
  *
  * The pattern lens teaches WHICH technique a problem wants; interviews are won on
- * the follow-up — "what does that choice cost, and against what?" These cards drill
+ * the follow-up - "what does that choice cost, and against what?" These cards drill
  * exactly that axis. Deliberately shared-nothing with SqlDeck/CoreHub (the house
  * precedent SqlDeck itself set): extracting their entangled deck machinery would put
  * three shipping surfaces at risk to save ~100 lines.
  *
  * Grades land in the SAME reviewSchedule ledger as problems, SQL cards and Core CS
- * cards, under ids `tradeoff-<pattern-slug>-<index>` — a shaky Two Pointers
+ * cards, under ids `tradeoff-<pattern-slug>-<index>` - a shaky Two Pointers
  * trade-off resurfaces in 3 days exactly like a shaky DP problem. No new storage
  * key: the ledger ('reviewSchedule') is already in backup.ts's APP_KEY.
  */
@@ -49,7 +49,7 @@ const cardsByPattern: Record<string, TradeoffCard[]> = (() => {
   return out;
 })();
 
-/** How DSAHub decides whether a pattern card shows a Trade-offs button at all —
+/** How DSAHub decides whether a pattern card shows a Trade-offs button at all -
  *  a button opening an empty deck teaches only disappointment. */
 export const tradeoffCount = (pattern: string): number => (cardsByPattern[pattern] ?? []).length;
 
@@ -75,7 +75,7 @@ const buildQueue = (pattern: string, cards: TradeoffCard[], state: ReviewState):
   return [...due, ...fresh.slice(0, NEW_PER_SESSION)];
 };
 
-/** Same triad, hues and order as RecallRating, CoreHub and SqlDeck — one recall
+/** Same triad, hues and order as RecallRating, CoreHub and SqlDeck - one recall
  *  ladder across the site means one muscle memory for honesty. */
 const GRADES: { key: Recall; label: string; hint: string; icon: React.ReactNode; hue: string }[] = [
   { key: 'easy',    label: 'Got it',  hint: 'Said it before flipping', icon: <Zap size={15} />,      hue: 'easy' },
@@ -106,7 +106,7 @@ interface PatternDeckProps {
 export const PatternDeck: React.FC<PatternDeckProps> = ({ pattern, onBack }) => {
   const cards = cardsByPattern[pattern] ?? [];
   const [reviews, setReviews] = useState<ReviewState>(() => readReviews());
-  // Session queue is a positional snapshot, not live-derived — recomputing per
+  // Session queue is a positional snapshot, not live-derived - recomputing per
   // grade would reshuffle cards under the learner's hands (SqlDeck's rule).
   const [queue, setQueue] = useState<string[]>(() => buildQueue(pattern, cards, readReviews()));
   const [pos, setPos] = useState(0);
@@ -129,7 +129,7 @@ export const PatternDeck: React.FC<PatternDeckProps> = ({ pattern, onBack }) => 
       const r = reviews[cardId(pattern, i)];
       if (!r) { fresh += 1; return; }
       if (r.due <= today) due += 1;
-      // step >= 3 mirrors reviewStats' "mature" cutoff — this deck and Stats
+      // step >= 3 mirrors reviewStats' "mature" cutoff - this deck and Stats
       // must tell the same story about the same ledger.
       if (r.step >= 3) mature += 1; else learning += 1;
     });
@@ -152,7 +152,7 @@ export const PatternDeck: React.FC<PatternDeckProps> = ({ pattern, onBack }) => 
     return cards[idx] ?? null;
   }, [currentId, cards]);
 
-  // Grading is the ONLY way a card advances — never on flip, never on skip.
+  // Grading is the ONLY way a card advances - never on flip, never on skip.
   const grade = (recall: Recall) => {
     if (!currentId) return;
     setReviews(gradeQuestion(currentId, recall, reviews));
@@ -203,7 +203,7 @@ export const PatternDeck: React.FC<PatternDeckProps> = ({ pattern, onBack }) => 
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
         {backButton}
         <h3 style={{ fontSize: '1.15rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <Scale size={18} color="hsl(var(--secondary))" /> {pattern} — trade-offs
+          <Scale size={18} color="hsl(var(--secondary))" /> {pattern} - trade-offs
         </h3>
       </div>
 
@@ -249,7 +249,7 @@ export const PatternDeck: React.FC<PatternDeckProps> = ({ pattern, onBack }) => 
           {!showBack ? (
             <>
               <p style={{ fontSize: '0.8rem', color: 'hsl(var(--text-muted))' }}>
-                Answer out loud with a cost attached — "X, because it buys Y at the price of Z".
+                Answer out loud with a cost attached - "X, because it buys Y at the price of Z".
               </p>
               <button
                 type="button"
@@ -272,7 +272,7 @@ export const PatternDeck: React.FC<PatternDeckProps> = ({ pattern, onBack }) => 
               >
                 {currentCard.back}
               </div>
-              {/* Grading is the only exit — flipping never schedules anything */}
+              {/* Grading is the only exit - flipping never schedules anything */}
               <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
                 {GRADES.map(g => (
                   <button
@@ -317,7 +317,7 @@ export const PatternDeck: React.FC<PatternDeckProps> = ({ pattern, onBack }) => 
             {freshBeyondQueue > 0
               ? `${freshBeyondQueue} new card${freshBeyondQueue === 1 ? '' : 's'} ${freshBeyondQueue === 1 ? 'is' : 'are'} waiting beyond today's cap of ${NEW_PER_SESSION}.`
               : nextDueDays !== null
-                ? `The next card comes back in ${nextDueDays} day${nextDueDays === 1 ? '' : 's'} — that gap is the schedule working, not a reason to re-cram.`
+                ? `The next card comes back in ${nextDueDays} day${nextDueDays === 1 ? '' : 's'} - that gap is the schedule working, not a reason to re-cram.`
                 : 'Every card in this deck is scheduled. Come back when some fall due.'}
           </p>
           <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
@@ -327,7 +327,7 @@ export const PatternDeck: React.FC<PatternDeckProps> = ({ pattern, onBack }) => 
               </button>
             )}
             {/* Covers the tab sitting open across midnight, or grades recorded
-                elsewhere — every deck shares the one ledger. */}
+                elsewhere - every deck shares the one ledger. */}
             <button type="button" className="btn btn-secondary lift" onClick={resetDeck}>
               <RotateCcw size={14} /> Rebuild deck
             </button>

@@ -14,7 +14,7 @@ export default defineConfig(({ command }) => ({
     //
     // "autoUpdate", not "prompt": under prompt the precached bundle keeps being
     // served until someone notices a toast and clicks it, so a returning visitor
-    // sits on a stale build indefinitely — including one with a bug that has
+    // sits on a stale build indefinitely - including one with a bug that has
     // already been fixed and deployed. That is exactly what happened with the
     // invisible dashboard heading: the fix was live and the visitor still saw the
     // break. Correctness of what is on screen beats never reloading unasked; the
@@ -27,8 +27,8 @@ export default defineConfig(({ command }) => ({
         short_name: 'Striver SDE',
         description:
           'DSA & SQL interview prep: brute force to optimal, with runnable code and step-by-step walkthroughs.',
-        theme_color: '#0b0f19',
-        background_color: '#0b0f19',
+        theme_color: '#0a0a0a',
+        background_color: '#0a0a0a',
         display: 'standalone',
         icons: [
           { src: 'icon-192.svg', sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
@@ -36,7 +36,7 @@ export default defineConfig(({ command }) => ({
         ],
         // Long-press (Android) / right-click (desktop) on the installed icon jumps
         // straight into a work mode. Relative URLs on purpose: base is './' so the
-        // app may live under a subpath (GitHub Pages project site) — an absolute
+        // app may live under a subpath (GitHub Pages project site) - an absolute
         // '/?tab=…' would escape the app there. App.tsx validates ?tab= on boot.
         shortcuts: [
           { name: 'Mock Drill', short_name: 'Drill', url: './?tab=drill', icons: [{ src: 'icon-192.svg', sizes: '192x192', type: 'image/svg+xml' }] },
@@ -54,7 +54,7 @@ export default defineConfig(({ command }) => ({
           {
             // Pyodide streams from jsDelivr on first Run: ~25 core files, plus
             // stdlib wheels that arrive lazily as learners' code imports them.
-            // CacheFirst because the URL is version-pinned — the content at it
+            // CacheFirst because the URL is version-pinned - the content at it
             // never changes, so revalidating is pure wasted round-trips. The
             // entry cap sits far above the core file count so late-arriving
             // wheels never evict the interpreter itself.
@@ -67,7 +67,7 @@ export default defineConfig(({ command }) => ({
             },
           },
           {
-            // The font pair index.css imports — cached so offline keeps the real
+            // The font pair index.css imports - cached so offline keeps the real
             // typefaces instead of falling back mid-revision.
             urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\//,
             handler: 'CacheFirst',
@@ -87,7 +87,7 @@ export default defineConfig(({ command }) => ({
     // which is what actually determines load time.
     //
     // NOTE: a manualChunks() splitting the JSON into separate chunks was tried and made
-    // the build hang — dsaQuestions.ts pulls the data in synchronously, so forcing it
+    // the build hang - dsaQuestions.ts pulls the data in synchronously, so forcing it
     // apart produces a chunk graph rolldown cannot settle. Real splitting needs the data
     // to be dynamically imported first.
     chunkSizeWarningLimit: 5000,

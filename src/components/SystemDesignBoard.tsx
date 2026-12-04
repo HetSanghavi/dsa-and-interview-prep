@@ -3,22 +3,22 @@ import { Boxes, ChevronDown, MoveDiagonal2, Trash2, Type, Waypoints } from 'luci
 import { readJson, writeJson } from '../utils/persistence';
 
 /**
- * Per-chapter system-design board — box, arrow, label. Not pixels.
+ * Per-chapter system-design board - box, arrow, label. Not pixels.
  *
  * Lands at: src/components/SystemDesignBoard.tsx
- * Storage: 'hld-board-<sectionKey>' (a small Shape[] JSON array, not an image) —
+ * Storage: 'hld-board-<sectionKey>' (a small Shape[] JSON array, not an image) -
  * registered in utils/backup.ts APP_KEY.
  *
  * A DSA sketch (Whiteboard.tsx, unchanged) draws pointers converging and trees
- * being pruned — organic shapes freehand actually suits. A system-design sketch
- * draws services and the data flow between them, and every real HLD interview —
+ * being pruned - organic shapes freehand actually suits. A system-design sketch
+ * draws services and the data flow between them, and every real HLD interview -
  * and every mock-interview tool built for one (Excalidraw is the de facto choice
- * candidates reach for) — grades boxes-and-arrows, not brush strokes. Structured
+ * candidates reach for) - grades boxes-and-arrows, not brush strokes. Structured
  * primitives also buy a real behavior freehand can't: move a box and its arrows
  * follow, because an arrow stores WHICH boxes it connects, not two fixed points.
  *
  * Deliberately small: box, arrow, label, move, rename, delete. No resize, no
- * z-order, no colors-per-box, no undo — the interview skill this rehearses is
+ * z-order, no colors-per-box, no undo - the interview skill this rehearses is
  * "can you sketch the architecture while you talk," not "can you use a tool."
  */
 
@@ -43,7 +43,7 @@ const isShape = (v: unknown): v is Shape => {
 };
 const isShapeArray = (v: unknown): v is Shape[] => Array.isArray(v) && v.every(isShape);
 
-/** Where a ray from a box's center toward (tx, ty) crosses its own border —
+/** Where a ray from a box's center toward (tx, ty) crosses its own border -
  *  arrows are clipped to the box edge, not floated from its center. */
 const edgePoint = (b: BoxShape, tx: number, ty: number) => {
   const cx = b.x + b.w / 2;
@@ -56,7 +56,7 @@ const edgePoint = (b: BoxShape, tx: number, ty: number) => {
 };
 
 interface SystemDesignBoardProps {
-  /** Unique per chapter section — CoreHub already keys FigureBlock the same way. */
+  /** Unique per chapter section - CoreHub already keys FigureBlock the same way. */
   sectionKey: string;
 }
 
@@ -73,7 +73,7 @@ export const SystemDesignBoard: React.FC<SystemDesignBoardProps> = ({ sectionKey
   const genId = () => `s${nextId.current++}`;
 
   // CoreHub wraps each section in a plain-index key (`key={idx}`), the same for
-  // every subject — switching HLD Blocks -> HLD Cases can reuse this component's
+  // every subject - switching HLD Blocks -> HLD Cases can reuse this component's
   // fiber across sections instead of remounting it, exactly the scenario
   // Whiteboard.tsx's own questionId effect exists for. Re-read on every
   // sectionKey change (mount included) rather than trusting the lazy useState
@@ -89,7 +89,7 @@ export const SystemDesignBoard: React.FC<SystemDesignBoardProps> = ({ sectionKey
   }, [sectionKey]);
 
   /** Every logical edit (add/delete/rename/connect/clear) goes through here so
-   *  storage always matches state — using the FUNCTIONAL setState form, not a
+   *  storage always matches state - using the FUNCTIONAL setState form, not a
    *  variable closed over from render, is what stops two edits in the same
    *  React batch from each computing off the same stale array and one clobbering
    *  the other (confirmed against a real double-click before this existed). */
@@ -168,7 +168,7 @@ export const SystemDesignBoard: React.FC<SystemDesignBoardProps> = ({ sectionKey
     setSelectedId(shape.id);
     const p = toBoard(e);
     // The drag must start even if capture is refused (e.g. a browser quirk, or a
-    // pointerId the capture subsystem doesn't recognize) — capture only keeps the
+    // pointerId the capture subsystem doesn't recognize) - capture only keeps the
     // drag smooth if the pointer leaves the SVG, it isn't what makes dragging work.
     try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* drag still proceeds */ }
     dragRef.current = { id: shape.id, dx: p.x - shape.x, dy: p.y - shape.y };
@@ -213,7 +213,7 @@ export const SystemDesignBoard: React.FC<SystemDesignBoardProps> = ({ sectionKey
         <span style={{ flex: 1, fontSize: '1rem', fontWeight: 700 }}>
           System-design board
           <span style={{ marginLeft: '0.6rem', fontSize: '0.75rem', fontWeight: 500, color: 'hsl(var(--text-muted))' }}>
-            sketch the architecture — boxes and arrows, like the room expects
+            sketch the architecture - boxes and arrows, like the room expects
           </span>
         </span>
         <ChevronDown size={16} color="hsl(var(--text-muted))" style={{ transform: open ? 'rotate(180deg)' : 'none', transition: 'transform var(--transition-fast)' }} />
@@ -335,7 +335,7 @@ export const SystemDesignBoard: React.FC<SystemDesignBoardProps> = ({ sectionKey
           </svg>
 
           <p style={{ fontSize: '0.68rem', color: 'hsl(var(--text-muted))', lineHeight: 1.5, display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-            <MoveDiagonal2 size={11} /> Move a box and its arrows follow — they're stored as connections, not lines.
+            <MoveDiagonal2 size={11} /> Move a box and its arrows follow - they're stored as connections, not lines.
             Saves with your progress; this board only, not the JSON backup's image weight.
           </p>
         </div>

@@ -2,21 +2,21 @@
  * FSRS-6 scheduling core (Free Spaced Repetition Scheduler).
  *
  * The old 1/3/7/21/45 ladder advanced or reset by a fixed rung regardless of how
- * overdue a review was, or how hard earlier reviews on that item had been — every
+ * overdue a review was, or how hard earlier reviews on that item had been - every
  * "easy" climbed the same rung whether it was trivial or a near-miss. FSRS instead
- * tracks two numbers per item — stability (days until recall probability decays to
- * 90%) and difficulty (1-10) — and grows the interval by how much slack the last
+ * tracks two numbers per item - stability (days until recall probability decays to
+ * 90%) and difficulty (1-10) - and grows the interval by how much slack the last
  * review actually had, via the forgetting-curve model. It schedules the SAME three
  * grades this app already collects; nothing about the grading UI changes.
  *
  * Every constant and formula below is copied verbatim from the official reference
  * implementation, ts-fsrs@5.4.1 (github.com/open-spaced-repetition/ts-fsrs), FSRS-6
- * algorithm — downloaded and read from the published npm package rather than
+ * algorithm - downloaded and read from the published npm package rather than
  * recalled, since a wrong digit in a 21-value parameter array would silently
  * mis-schedule every review in the app.
  */
 
-/** Again / Hard / Good — this app has no fourth "Easy" button. */
+/** Again / Hard / Good - this app has no fourth "Easy" button. */
 export type FsrsRating = 1 | 2 | 3;
 
 export interface FsrsState {
@@ -65,11 +65,11 @@ const nextRecallStability = (d: number, s: number, r: number, rating: FsrsRating
   return clamp(grown, S_MIN, S_MAX);
 };
 
-/** Stability after an Again review (rating 1) — the forgetting branch. */
+/** Stability after an Again review (rating 1) - the forgetting branch. */
 const nextForgetStability = (d: number, s: number, r: number) =>
   clamp(W[11] * Math.pow(d, -W[12]) * (Math.pow(s + 1, W[13]) - 1) * Math.exp((1 - r) * W[14]), S_MIN, S_MAX);
 
-/** The very first grade an item ever receives — no prior state to decay from. */
+/** The very first grade an item ever receives - no prior state to decay from. */
 export const initFsrsState = (rating: FsrsRating): FsrsState => ({
   stability: Math.max(W[rating - 1], 0.1),
   difficulty: initDifficulty(rating),

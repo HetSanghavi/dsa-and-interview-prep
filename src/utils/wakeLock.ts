@@ -1,8 +1,8 @@
 /**
- * Screen wake lock — keep the display awake while a clock the learner must obey runs.
+ * Screen wake lock - keep the display awake while a clock the learner must obey runs.
  *
  * A mock drill's countdown keeps bleeding while the screen sleeps (it is a
- * timestamp, not a counter — see MockDrill), so a dozed display is an accidental
+ * timestamp, not a counter - see MockDrill), so a dozed display is an accidental
  * skip-ahead: you wake to less time and no memory of losing it. The focus timer's
  * work phase has the same problem in miniature. Holding the screen wake lock while
  * either is active removes the trap.
@@ -14,7 +14,7 @@
  * on return for as long as claims remain outstanding.
  *
  * Feature detection is deliberately silent: where navigator.wakeLock is missing
- * the screen simply follows the OS's normal rules — there is no UI to degrade and
+ * the screen simply follows the OS's normal rules - there is no UI to degrade and
  * nothing actionable to tell the learner.
  */
 import { useEffect } from 'react';
@@ -43,14 +43,14 @@ const acquire = async () => {
     const s = await navigator.wakeLock.request('screen');
     if (holders === 0) {
       // Every claim vanished while the request was in flight (a drill finished on
-      // the same tick it started re-acquiring) — never keep a lock nobody owns.
+      // the same tick it started re-acquiring) - never keep a lock nobody owns.
       void s.release().catch(() => {});
     } else {
       sentinel = s;
     }
   } catch {
     // Denied: low-battery mode, a hidden tab, or platform policy. The drill keeps
-    // running either way — the clock is a timestamp, so honesty doesn't depend on
+    // running either way - the clock is a timestamp, so honesty doesn't depend on
     // the screen. Nothing useful to surface.
   } finally {
     acquiring = false;
@@ -66,7 +66,7 @@ const hookVisibility = () => {
   });
 };
 
-/** Claim the screen. Pair every call with releaseHold — useWakeLock does this for you. */
+/** Claim the screen. Pair every call with releaseHold - useWakeLock does this for you. */
 export const requestHold = () => {
   holders++;
   hookVisibility();

@@ -7,7 +7,7 @@ interface PythonHighlighterProps {
 
 /**
  * Tokenise one line of Python into coloured spans. Module-level export so CodeEditor's
- * live-highlight layer paints the exact same colours as this static view — one
+ * live-highlight layer paints the exact same colours as this static view - one
  * tokeniser, two surfaces, and they can never drift apart.
  */
 export const highlightPythonLine = (line: string): React.ReactNode[] => {
@@ -34,37 +34,37 @@ export const highlightPythonLine = (line: string): React.ReactNode[] => {
 
       // Identify token type and add styled node
       if (match[1]) {
-        // Comment -> Green!
+        // Comment -> Grey
         nodes.push(
-          <span key={matchIndex} style={{ color: '#10b981', fontWeight: 500, fontStyle: 'italic' }}>
+          <span key={matchIndex} style={{ color: '#8a8a8a', fontWeight: 500, fontStyle: 'italic' }}>
             {matchText}
           </span>
         );
       } else if (match[2]) {
-        // String -> Amber
+        // String -> Pale amber
         nodes.push(
-          <span key={matchIndex} style={{ color: '#fb923c' }}>
+          <span key={matchIndex} style={{ color: '#fcd34d' }}>
             {matchText}
           </span>
         );
       } else if (match[3]) {
-        // Keyword -> Violet/Indigo
+        // Keyword -> Lime
         nodes.push(
-          <span key={matchIndex} style={{ color: '#818cf8', fontWeight: 600 }}>
+          <span key={matchIndex} style={{ color: '#a3e635', fontWeight: 600 }}>
             {matchText}
           </span>
         );
       } else if (match[4]) {
-        // Builtins / Self -> Cyan
+        // Builtins / Self -> Sky
         nodes.push(
-          <span key={matchIndex} style={{ color: '#22d3ee', fontWeight: 500 }}>
+          <span key={matchIndex} style={{ color: '#7dd3fc', fontWeight: 500 }}>
             {matchText}
           </span>
         );
       } else if (match[5]) {
-        // Number -> Pink
+        // Number -> Orange
         nodes.push(
-          <span key={matchIndex} style={{ color: '#f472b6' }}>
+          <span key={matchIndex} style={{ color: '#fdba74' }}>
             {matchText}
           </span>
         );
@@ -94,7 +94,7 @@ export const PythonHighlighter: React.FC<PythonHighlighterProps> = ({ code, acti
         fontSize: '0.85rem', 
         lineHeight: '1.6',
         color: '#f8fafc',
-        background: '#090d16'
+        background: '#0d0d0d'
       }}
     >
       <code>
@@ -105,7 +105,7 @@ export const PythonHighlighter: React.FC<PythonHighlighterProps> = ({ code, acti
               key={idx} 
               style={{ 
                 minHeight: '1.25rem',
-                background: isHighlighted ? 'rgba(34, 211, 238, 0.15)' : 'transparent',
+                background: isHighlighted ? 'rgba(163, 230, 53, 0.12)' : 'transparent',
                 borderLeft: isHighlighted ? '3px solid hsl(var(--secondary))' : '3px solid transparent',
                 paddingLeft: '0.5rem',
                 marginLeft: '-0.5rem',

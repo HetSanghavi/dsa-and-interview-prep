@@ -9,7 +9,7 @@ import { glossaryMatchers, type GlossaryEntry } from '../data/glossary';
  * to define its words inline would bloat good prose; defining them where they stand
  * costs the reader nothing until the moment they need it.
  *
- * Only the FIRST occurrence per text block is marked — underlining every "window" in a
+ * Only the FIRST occurrence per text block is marked - underlining every "window" in a
  * sliding-window paragraph would turn help into noise.
  */
 
