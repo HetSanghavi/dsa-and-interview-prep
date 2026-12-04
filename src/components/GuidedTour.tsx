@@ -78,6 +78,21 @@ const STOPS: Stop[] = [
 ];
 
 const CARD_W = 340;
+/** Below this width the card docks to the bottom of the screen as a sheet. */
+const COMPACT_W = 640;
+/** Gap between the card and the viewport edge. */
+const EDGE = 12;
+
+/** Phones: the sheet owns the bottom of the screen, so park the target just
+ *  under the sticky top bar instead. Targets inside the bar itself (the nav
+ *  rail stops) are already pinned on screen and are left alone. */
+const placeForSheet = (el: Element) => {
+  const bar = document.querySelector('.sidebar');
+  if (bar?.contains(el)) return;
+  const bandTop = (bar?.getBoundingClientRect().bottom ?? 0) + 10;
+  const delta = el.getBoundingClientRect().top - bandTop;
+  if (Math.abs(delta) > 4) window.scrollBy({ top: delta, behavior: 'auto' });
+};
 
 interface GuidedTourProps {
   /** App's handleTabChange - each stop navigates so its target is on screen. */
@@ -89,6 +104,13 @@ interface GuidedTourProps {
 export const GuidedTour: React.FC<GuidedTourProps> = ({ onNavigate, onOpenSampleProblem }) => {
   const [step, setStep] = useState(-1); // -1 = closed
   const [rect, setRect] = useState<DOMRect | null>(null);
+  // The card's real rendered height. Placement used to assume ~248px, but on a
+  // phone the long stops wrap to ~280px+, so "fits below" was a lie and the
+  // card ran off the screen edge (stop 3 at 390x620).
+  const [cardH, setCardH] = useState(0);
+  // Mirror for the target-seeking effect, which runs once per stop and must not
+  // re-run (and re-scroll the page) every time the card's height settles.
+  const cardHRef = useRef(0);
   const cardRef = useRef<HTMLDivElement>(null);
 
   // First run only: open after the app has painted (an overlay racing the first
@@ -133,15 +155,35 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({ onNavigate, onOpenSample
     const seek = () => {
       const el = document.querySelector(selector);
       if (el) {
-        const r = el.getBoundingClientRect();
-        if (r.top < 0 || r.bottom > window.innerHeight) {
-          // Instant, not smooth: a glide under a dimmed overlay reads as broken,
-          // and instant is also the only reduced-motion-safe choice here.
-          el.scrollIntoView({ block: 'center', behavior: 'auto' });
+        if (window.innerWidth < COMPACT_W) {
+          placeForSheet(el);
           setRect(el.getBoundingClientRect());
-        } else {
-          setRect(r);
+          return;
         }
+        let r = el.getBoundingClientRect();
+        // Off-screen targets are centred first (instant, not smooth: a glide
+        // under a dimmed overlay reads as broken, and instant is the only
+        // reduced-motion-safe choice). Then, if the card still fits neither
+        // above nor below - a short window - the target goes to the top so the
+        // card fits underneath. Targets in the sticky rail never scroll; the
+        // card sits beside the rail instead. scrollIntoView rather than
+        // window.scrollBy because on desktop the problem page's panes can be
+        // what scrolls, not the window.
+        if (r.top < 0 || r.bottom > window.innerHeight) {
+          el.scrollIntoView({ block: 'center', behavior: 'auto' });
+          r = el.getBoundingClientRect();
+        }
+        const h = Math.max(cardHRef.current, 260);
+        const room = r.bottom + h + 32 <= window.innerHeight || r.top - h - 32 >= 0;
+        if (!room && !document.querySelector('.sidebar')?.contains(el)) {
+          const box = el as HTMLElement;
+          const prevMargin = box.style.scrollMarginTop;
+          box.style.scrollMarginTop = `${EDGE + 8}px`;
+          box.scrollIntoView({ block: 'start', behavior: 'auto' });
+          box.style.scrollMarginTop = prevMargin;
+          r = el.getBoundingClientRect();
+        }
+        setRect(r);
         return;
       }
       if (tries++ < 60) { raf = requestAnimationFrame(seek); return; }
@@ -175,6 +217,20 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({ onNavigate, onOpenSample
       window.removeEventListener('resize', remeasure);
       window.removeEventListener('scroll', remeasure, true);
     };
+  }, [step]);
+
+  // Track the card's height as it renders and as its text reflows.
+  useEffect(() => {
+    if (step < 0) return;
+    const card = cardRef.current;
+    if (!card) return;
+    const ro = new ResizeObserver(() => {
+      const h = card.getBoundingClientRect().height;
+      cardHRef.current = h;
+      setCardH(h);
+    });
+    ro.observe(card);
+    return () => ro.disconnect();
   }, [step]);
 
   // Focus follows the card each stop, so Esc/arrows land here without a global
@@ -241,14 +297,26 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({ onNavigate, onOpenSample
     window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
     document.documentElement.dataset.motion === 'off';
 
-  // Card below the cutout when there's room, above when not, centered when
-  // there's no target at all. Left edge clamped inside the viewport.
+  // Phones: a bottom sheet, full width minus the edge gap (the target was
+  // scrolled up under the top bar by placeForSheet, so the two never collide).
+  // Wider screens: below the cutout when the card's MEASURED height fits, above
+  // when that fits, beside it when the target is a narrow column (the rail),
+  // otherwise clamped inside the viewport; centered with no target.
+  const compact = window.innerWidth < COMPACT_W;
   const cardPos = (): React.CSSProperties => {
+    if (compact) return { left: EDGE, right: EDGE, bottom: EDGE };
     if (!rect) return { left: '50%', top: '50%', transform: 'translate(-50%, -50%)' };
-    const left = Math.max(12, Math.min(rect.left, window.innerWidth - CARD_W - 12));
-    if (rect.bottom + 248 < window.innerHeight) return { left, top: rect.bottom + pad + 14 };
-    if (rect.top - 248 > 0) return { left, bottom: window.innerHeight - rect.top + pad + 14 };
-    return { left: '50%', top: '50%', transform: 'translate(-50%, -50%)' };
+    const vh = window.innerHeight;
+    const h = cardH || 260;
+    const gap = pad + 14;
+    const left = Math.max(EDGE, Math.min(rect.left, window.innerWidth - CARD_W - EDGE));
+    if (rect.bottom + gap + h + EDGE <= vh) return { left, top: rect.bottom + gap };
+    if (rect.top - gap - h - EDGE >= 0) return { left, top: rect.top - gap - h };
+    const clampTop = (t: number) => Math.max(EDGE, Math.min(vh - h - EDGE, t));
+    if (rect.right + gap + CARD_W + EDGE <= window.innerWidth) {
+      return { left: rect.right + gap, top: clampTop(rect.top) };
+    }
+    return { left, top: clampTop(rect.bottom + gap) };
   };
 
   return (
@@ -290,7 +358,11 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({ onNavigate, onOpenSample
         style={{
           position: 'fixed',
           ...cardPos(),
-          width: `min(${CARD_W}px, calc(100vw - 24px))`,
+          width: compact ? 'auto' : `min(${CARD_W}px, calc(100vw - ${EDGE * 2}px))`,
+          // Never taller than the screen: on a very short viewport the text
+          // scrolls inside the card and the buttons stay reachable.
+          maxHeight: compact ? '60vh' : `calc(100vh - ${EDGE * 2}px)`,
+          overflowY: 'auto',
           padding: '1.1rem 1.25rem',
           borderRadius: '14px',
           background: 'hsl(var(--bg-secondary))', // opaque: floats over dimmed content
