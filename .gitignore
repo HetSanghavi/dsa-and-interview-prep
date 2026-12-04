@@ -35,3 +35,5 @@ __pycache__/
 # merges each _partial_ into its final <subject>.json and deletes it, so one only
 # exists mid-run and must never be committed.
 src/data/devops/_partial_*.json
+.vercel
+.env*
