@@ -1,6 +1,6 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
 import { Sidebar } from './components/Sidebar';
-import { Dashboard } from './components/Dashboard';
+import { Dashboard, DASH_TAB_KEY } from './components/Dashboard';
 import { CommandPalette } from './components/CommandPalette';
 import type { PaletteActionId } from './components/CommandPalette';
 import { GuidedTour } from './components/GuidedTour';
@@ -40,6 +40,7 @@ import {
   readStringArray,
   readStudyMeta,
   writeJson,
+  writeText,
 } from './utils/persistence';
 
 function App() {
@@ -340,6 +341,10 @@ function App() {
         // A tab switch alone left the review card 724px below the fold on a
         // 900px viewport - clicking "Review now" visibly did nothing. Scroll
         // to it once the Dashboard has actually mounted.
+        // The queue lives on the Dashboard's "Today" tab: preselect it for a fresh
+        // mount, and tell an already-open Dashboard to switch.
+        writeText(DASH_TAB_KEY, 'today');
+        window.dispatchEvent(new CustomEvent('dashboard-tab', { detail: 'today' }));
         handleTabChange('dashboard');
         requestAnimationFrame(() => {
           document.getElementById('review-queue')?.scrollIntoView({ behavior: 'smooth', block: 'start' });

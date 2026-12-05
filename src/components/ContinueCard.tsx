@@ -50,7 +50,7 @@ export const ContinueCard: React.FC<ContinueCardProps> = ({ onOpenDsaQuestion })
     <div
       className="glass animate-in"
       style={{
-        marginTop: '1.5rem', padding: '1.5rem', borderRadius: '16px',
+        padding: '1.5rem', borderRadius: '16px',
         border: '1px solid hsl(var(--border-color))',
         display: 'flex', flexDirection: 'column', gap: '1rem',
       }}

@@ -503,8 +503,8 @@ h1, h2, h3, h4, h5 {
 }
 
 .tab.active {
-  color: hsl(var(--secondary));
-  border-bottom-color: hsl(var(--secondary));
+  color: hsl(var(--text-primary));
+  border-bottom-color: hsl(var(--primary));
 }
 
 /* ProblemViewer's section strip only (.tabs-container is used nowhere else - the
@@ -537,7 +537,7 @@ h1, h2, h3, h4, h5 {
 }
 
 .tabs-container .tab.active svg {
-  color: hsl(var(--secondary));
+  color: hsl(var(--primary));
 }
 
 /* Hairline between adjacent tabs, inset top and bottom so it reads as a
@@ -1874,6 +1874,13 @@ html[data-motion="off"] .nav-item:hover {
   animation: fxA1-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--fx-stagger, 0ms);
 }
+/* The reveal owns a card's entrance. A card's own class-based entrance
+   (.animate-in/-fade/-pop, .stagger rows) would otherwise play on mount while
+   it waits, and again once the reveal finishes - the card faded in two or
+   three times. Feedback animations (shake, pulse) are untouched. */
+:is(.animate-in, .animate-fade, .animate-pop, .stagger > *):is([data-fx-reveal='pending'], [data-fx-reveal='done']) {
+  animation: none;
+}
 /* Variant poses - opt in per element with a class; A1 rise is the default. */
 @keyframes fxA1-rise   { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 @keyframes fxA2-drop   { from { opacity: 0; transform: translateY(-22px); } to { opacity: 1; transform: none; } }
@@ -2700,6 +2707,46 @@ body:has(input:focus, textarea:focus) .fx-cursor-aura { opacity: 0; }
   .sidebar .profile-btn { justify-content: center; padding: 0.5rem; gap: 0; }
   .sidebar .profile-btn__label { display: none; }
   .sidebar .profile-pop { left: calc(100% + 0.5rem); bottom: 0; }
+}
+
+/* ---------------------------------------------------------- dashboard tabs
+   Everything below the hero sits behind four tabs (Dashboard.tsx). The strip
+   reuses .tab and .tab-strip (sideways scroll on narrow screens). Panels are
+   flex columns, so [hidden] needs its own display:none to win. */
+.dash-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 2.5rem;
+  border-bottom: 1px solid hsl(var(--border-color));
+}
+.dash-tabs .tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+}
+.dash-tab-count {
+  min-width: 1.25rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  background: hsl(var(--primary));
+  color: hsl(var(--on-brand));
+}
+.dash-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+.dash-panel[hidden] { display: none; }
+/* Phones: all four tabs fit without a sideways swipe down to ~340px. */
+@media (max-width: 600px) {
+  .dash-tabs { margin-top: 2rem; gap: 0; }
+  .dash-tabs .tab { padding: 0.7rem 0.6rem; font-size: 0.84rem; }
 }
 
 /* ============================================================================

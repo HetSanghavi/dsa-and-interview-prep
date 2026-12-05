@@ -3,7 +3,7 @@ import { Code2, Database, Flame, Bookmark, ArrowRight, Award, CheckCircle, Brain
 import { dsaQuestions } from '../data/dsaQuestions';
 import type { Question } from '../data/dsaQuestions';
 import { readReviews, dueQuestionIds, daysUntilDue } from '../utils/review';
-import { readStudyMeta } from '../utils/persistence';
+import { readStudyMeta, readText, writeText } from '../utils/persistence';
 import { computeStreakMercy } from '../utils/achievements';
 import { buildBackupPayload, parseBackup, restoreEntries, downloadFile, buildNotesMarkdown, compareBackups } from '../utils/backup';
 import { GistSync } from './GistSync';
@@ -17,6 +17,20 @@ import { GoalStreak } from './GoalStreak';
 import { ContinueCard } from './ContinueCard';
 import { DiscoveryCard } from './DiscoveryCard';
 import { ReadinessRadar } from './ReadinessRadar';
+
+/** The four tabs below the hero. The hero and stat cards always show; the rest
+ *  of the Dashboard is grouped here so a first visit is not a wall of panels. */
+const DASH_TABS = [
+  { id: 'today', label: 'Today' },
+  { id: 'progress', label: 'Plan & progress' },
+  { id: 'start', label: 'Getting started' },
+  { id: 'data', label: 'Your data' },
+] as const;
+type DashTab = (typeof DASH_TABS)[number]['id'];
+/** Last tab the learner chose. App also writes it ('today') before jumping to
+ *  the review queue, so that jump lands on the tab that holds it. */
+export const DASH_TAB_KEY = 'dashboard-tab';
+const isDashTab = (v: string): v is DashTab => DASH_TABS.some(t => t.id === v);
 
 interface DashboardProps {
   dsaProgress: number;
@@ -83,6 +97,39 @@ export const Dashboard: React.FC<DashboardProps> = ({
     // reviewTick (not []): see the listener above.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reviewTick]);
+
+  // ---- Tabs -------------------------------------------------------------------
+  // First visit (nothing solved, nothing reviewed) opens on "Getting started";
+  // after that, "Today". An explicit choice is remembered.
+  const [tab, setTab] = React.useState<DashTab>(() => {
+    const saved = readText(DASH_TAB_KEY);
+    if (isDashTab(saved)) return saved;
+    const isNew = dsaSolvedCount + sqlSolvedCount === 0 && Object.keys(readReviews()).length === 0;
+    return isNew ? 'start' : 'today';
+  });
+  const chooseTab = (t: DashTab) => {
+    setTab(t);
+    writeText(DASH_TAB_KEY, t);
+  };
+  // App's "Review now" nudge asks for the Today tab while the Dashboard is open.
+  React.useEffect(() => {
+    const onAsk = (e: Event) => {
+      const want = (e as CustomEvent<string>).detail;
+      if (isDashTab(want)) setTab(want);
+    };
+    window.addEventListener('dashboard-tab', onAsk);
+    return () => window.removeEventListener('dashboard-tab', onAsk);
+  }, []);
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const onTabKey = (e: React.KeyboardEvent) => {
+    const i = DASH_TABS.findIndex(t => t.id === tab);
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const next = DASH_TABS[(i + step + DASH_TABS.length) % DASH_TABS.length].id;
+    chooseTab(next);
+    tabRefs.current[next]?.focus();
+  };
 
   // ---- Weak patterns: where coverage is thinnest ------------------------------
   // Only patterns with enough questions to mean something; sorted worst-first.
@@ -311,46 +358,49 @@ export const Dashboard: React.FC<DashboardProps> = ({
         </div>
       </div>
 
-      {/* Skill trajectory, promoted from the Stats tab to the Dashboard's
-          top fold - "solved N problems" (and a visit streak even more so) hides the
-          SHAPE of your prep; this is the shape. Still on Stats too, for anyone who
-          wants it without the rest of the dashboard around it. */}
-      <div style={{ marginTop: '1.5rem' }}>
-        <ReadinessRadar solvedDsaIds={solvedDsaIds} reviews={reviews} />
+      {/* Progressive disclosure: everything below the hero lives in one of four
+          tabs. Inactive panels are hidden, not unmounted - GoalStreak, for one,
+          is a live detector that must keep running whichever tab is open. */}
+      <div
+        className="tab-strip dash-tabs"
+        role="tablist"
+        aria-label="Dashboard sections"
+        onKeyDown={onTabKey}
+      >
+        {DASH_TABS.map(t => {
+          const dueCount = dueIds.length + dueCoreCards + dueOtherCards;
+          return (
+            <button
+              key={t.id}
+              ref={el => { tabRefs.current[t.id] = el; }}
+              id={`dash-tab-${t.id}`}
+              role="tab"
+              type="button"
+              aria-selected={tab === t.id}
+              aria-controls={`dash-panel-${t.id}`}
+              tabIndex={tab === t.id ? 0 : -1}
+              className={`tab ${tab === t.id ? 'active' : ''}`}
+              onClick={() => chooseTab(t.id)}
+            >
+              {t.label}
+              {t.id === 'today' && dueCount > 0 && (
+                <span className="dash-tab-count" aria-label={`${dueCount} due`}>{dueCount}</span>
+              )}
+            </button>
+          );
+        })}
       </div>
 
-      {/* One rotating "did you know" per visit - the app has grown
-          past what anyone discovers by accident, so features introduce themselves. */}
-      <div style={{ marginTop: '1.5rem' }}>
-        <DiscoveryCard />
-      </div>
-
-      {/* Three problems dealt by the date - the same card the Stats tab shows.
-          Uses onOpenDsaQuestion (not onNavigate) so a pick opens directly. */}
-      <div style={{ marginTop: '1.5rem' }}>
+      <div
+        role="tabpanel"
+        id="dash-panel-today"
+        aria-labelledby="dash-tab-today"
+        hidden={tab !== 'today'}
+        className="dash-panel"
+      >
         <DailyThree solvedDsaIds={solvedDsaIds} onOpenQuestion={onOpenDsaQuestion} />
-      </div>
-
-      {/* Plan wizard + weekly on-track meter - the run-up to the interview cut
-          into weekly targets, and this week measured against them. */}
-      <div style={{ marginTop: '1.5rem' }}>
-        <PlanWizard
-          dsaSolvedCount={dsaSolvedCount}
-          dsaTotalCount={dsaTotalCount}
-          sqlSolvedCount={sqlSolvedCount}
-          sqlTotalCount={sqlTotalCount}
-        />
-        {/* Consecutive plan-weeks met - the widget is ALSO the live detector that
-            feeds 'plan-met-log' (utils/planStreak). Renders nothing without a plan. */}
-        <GoalStreak dsaSolvedCount={dsaSolvedCount} sqlSolvedCount={sqlSolvedCount} />
-      </div>
-
-      {/* The last five problems opened - renders nothing until a trail exists. */}
       <ContinueCard onOpenDsaQuestion={onOpenDsaQuestion} />
-
-      {/* Review queue + weakest patterns - the two panels that turn "solved once"
-          into "still know it in the interview". */}
-      <div style={{ marginTop: '3rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))', gap: '1.5rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))', gap: '1.5rem' }}>
         <div id="review-queue" className="glass animate-in" style={{ padding: '1.5rem', borderRadius: '16px', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.15rem', fontWeight: 700 }}>
             <Brain size={18} color="hsl(var(--secondary))" />
@@ -458,7 +508,29 @@ export const Dashboard: React.FC<DashboardProps> = ({
             })}
           </div>
         </div>
+      </div>
+      </div>
 
+      <div
+        role="tabpanel"
+        id="dash-panel-progress"
+        aria-labelledby="dash-tab-progress"
+        hidden={tab !== 'progress'}
+        className="dash-panel"
+      >
+      <div>
+        <PlanWizard
+          dsaSolvedCount={dsaSolvedCount}
+          dsaTotalCount={dsaTotalCount}
+          sqlSolvedCount={sqlSolvedCount}
+          sqlTotalCount={sqlTotalCount}
+        />
+        {/* Consecutive plan-weeks met - the widget is ALSO the live detector that
+            feeds 'plan-met-log' (utils/planStreak). Renders nothing without a plan. */}
+        <GoalStreak dsaSolvedCount={dsaSolvedCount} sqlSolvedCount={sqlSolvedCount} />
+      </div>
+      <ReadinessRadar solvedDsaIds={solvedDsaIds} reviews={reviews} />
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))', gap: '1.5rem' }}>
         {/* What the last 7 days actually looked like - reviews, blanks by pattern,
             focus sessions and drills, compressed into headlines. */}
         <DigestCard />
@@ -467,10 +539,63 @@ export const Dashboard: React.FC<DashboardProps> = ({
             next two in view, on the learner's own clock. */}
         <ContestCountdown />
       </div>
+      </div>
 
+      <div
+        role="tabpanel"
+        id="dash-panel-start"
+        aria-labelledby="dash-tab-start"
+        hidden={tab !== 'start'}
+        className="dash-panel"
+      >
+      {/* Recommended Topics / Study Plan */}
+      <div>
+        <h3 style={{ fontSize: '1.5rem', marginBottom: '1.25rem' }}>How to use this sheet</h3>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '1.5rem' }}>
+          <div className="glass" style={{ padding: '1.5rem', borderRadius: '16px' }}>
+            <h4 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem', color: 'hsl(var(--text-primary))' }}>
+              <Award size={18} color="hsl(var(--primary))" />
+              <span>1. Master Two-Pointer Swaps</span>
+            </h4>
+            <p style={{ fontSize: '0.9rem', color: 'hsl(var(--text-secondary))', lineHeight: '1.5' }}>
+              Often used in sorting or reverse array questions. Understanding how left and right pointers converge can save you O(N) auxiliary space. Make sure to watch for empty or single element edge cases.
+            </p>
+          </div>
+
+          <div className="glass" style={{ padding: '1.5rem', borderRadius: '16px' }}>
+            <h4 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem', color: 'hsl(var(--text-primary))' }}>
+              <Award size={18} color="hsl(var(--primary))" />
+              <span>2. Windows and Partition CTEs</span>
+            </h4>
+            <p style={{ fontSize: '0.9rem', color: 'hsl(var(--text-secondary))', lineHeight: '1.5' }}>
+              SQL interviewers love DENSE_RANK() and ROW_NUMBER() combined with PARTITION BY. Always clarify if duplicate values should rank equally or increment.
+            </p>
+          </div>
+
+          <div className="glass" style={{ padding: '1.5rem', borderRadius: '16px' }}>
+            <h4 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem', color: 'hsl(var(--text-primary))' }}>
+              <CheckCircle size={18} color="hsl(var(--primary))" />
+              <span>3. Write Out Pseudo-code First</span>
+            </h4>
+            <p style={{ fontSize: '0.9rem', color: 'hsl(var(--text-secondary))', lineHeight: '1.5' }}>
+              Don't jump straight into syntax. Spend 5 minutes clarifying edge cases and writing the pseudo-code logic. Interviewers look for structured logical flow before compilation.
+            </p>
+          </div>
+        </div>
+      </div>
+      <DiscoveryCard />
+      </div>
+
+      <div
+        role="tabpanel"
+        id="dash-panel-data"
+        aria-labelledby="dash-tab-data"
+        hidden={tab !== 'data'}
+        className="dash-panel"
+      >
       {/* Progress backup - months of solves, notes and schedules live in localStorage,
           one cache-clear away from gone. Put the file in the learner's hands. */}
-      <div className="glass animate-in" style={{ marginTop: '1.5rem', padding: '1rem 1.5rem', borderRadius: '16px', display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+      <div className="glass animate-in" style={{ padding: '1rem 1.5rem', borderRadius: '16px', display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
         <span style={{ fontSize: '0.82rem', color: 'hsl(var(--text-secondary))', flex: 1, minWidth: '240px' }}>
           Your progress (solves, notes, code attempts, review schedule) is stored only in this browser. Keep a backup.
         </span>
@@ -486,10 +611,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
         <input ref={fileInput} type="file" accept="application/json" style={{ display: 'none' }}
           onChange={e => { const f = e.target.files?.[0]; if (f) importProgress(f); e.target.value = ''; }} />
       </div>
-
       {/* Data freedom row - the same data, but off this machine: a private gist for
           cross-device sync, and a share card for the humans keeping you honest. */}
-      <div style={{ marginTop: '1.5rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))', gap: '1.5rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))', gap: '1.5rem' }}>
         <GistSync />
         <ShareCard
           dsaSolvedCount={dsaSolvedCount}
@@ -500,41 +624,6 @@ export const Dashboard: React.FC<DashboardProps> = ({
           solvedDsaIds={solvedDsaIds}
         />
       </div>
-
-      {/* Recommended Topics / Study Plan */}
-      <div style={{ marginTop: '3rem' }}>
-        <h3 style={{ fontSize: '1.5rem', marginBottom: '1.25rem' }}>How to use this sheet</h3>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '1.5rem' }}>
-          <div className="glass" style={{ padding: '1.5rem', borderRadius: '16px' }}>
-            <h4 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem', color: 'hsl(var(--secondary))' }}>
-              <Award size={18} />
-              <span>1. Master Two-Pointer Swaps</span>
-            </h4>
-            <p style={{ fontSize: '0.9rem', color: 'hsl(var(--text-secondary))', lineHeight: '1.5' }}>
-              Often used in sorting or reverse array questions. Understanding how left and right pointers converge can save you O(N) auxiliary space. Make sure to watch for empty or single element edge cases.
-            </p>
-          </div>
-
-          <div className="glass" style={{ padding: '1.5rem', borderRadius: '16px' }}>
-            <h4 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem', color: 'hsl(var(--accent))' }}>
-              <Award size={18} />
-              <span>2. Windows and Partition CTEs</span>
-            </h4>
-            <p style={{ fontSize: '0.9rem', color: 'hsl(var(--text-secondary))', lineHeight: '1.5' }}>
-              SQL interviewers love DENSE_RANK() and ROW_NUMBER() combined with PARTITION BY. Always clarify if duplicate values should rank equally or increment.
-            </p>
-          </div>
-
-          <div className="glass" style={{ padding: '1.5rem', borderRadius: '16px' }}>
-            <h4 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem', color: 'hsl(var(--easy))' }}>
-              <CheckCircle size={18} />
-              <span>3. Write Out Pseudo-code First</span>
-            </h4>
-            <p style={{ fontSize: '0.9rem', color: 'hsl(var(--text-secondary))', lineHeight: '1.5' }}>
-              Don't jump straight into syntax. Spend 5 minutes clarifying edge cases and writing the pseudo-code logic. Interviewers look for structured logical flow before compilation.
-            </p>
-          </div>
-        </div>
       </div>
     </div>
     </WarmupGate>

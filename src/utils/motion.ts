@@ -14,9 +14,12 @@
  */
 
 const REVEAL_SELECTOR = '.glass, .stat-card, .dashboard-hero, .question-row';
-const TILT_SELECTOR = '.stat-card, .dashboard-hero';
+// Pointer effects are kept to the top of the Dashboard: the 3D tilt only on the
+// hero, the spotlight on the hero and its four stat cards. Everywhere else they
+// were noise competing with the content.
+const TILT_SELECTOR = '.dashboard-hero';
 const MAGNET_SELECTOR = '.btn-primary';
-const SPOTLIGHT_SELECTOR = '.dashboard-hero, .glass';
+const SPOTLIGHT_SELECTOR = '.dashboard-hero, .stat-card';
 const COUNTUP_SELECTOR = '.stat-val';
 
 const motionOff = () =>
@@ -29,7 +32,12 @@ let observer: IntersectionObserver | null = null;
 
 const observeReveals = (root: ParentNode) => {
   if (!observer) return;
-  root.querySelectorAll?.(REVEAL_SELECTOR).forEach(el => {
+  // querySelectorAll only searches BELOW root, so a card that is itself the
+  // added node (a component whose root mounts after an effect) was never
+  // decorated, and kept replaying its own entrance class every time it showed.
+  const targets = Array.from(root.querySelectorAll?.(REVEAL_SELECTOR) ?? []);
+  if (root instanceof HTMLElement && root.matches(REVEAL_SELECTOR)) targets.unshift(root);
+  targets.forEach(el => {
     const h = el as HTMLElement;
     if (h.dataset.fxReveal !== undefined) return;
     h.dataset.fxReveal = 'pending';
@@ -181,10 +189,29 @@ export const initMotionSystem = () => {
         el.dataset.fxReveal = 'in';
         observer!.unobserve(el);
         // The reveal animation uses fill-mode 'both', so a FINISHED animation keeps
-        // owning `transform` - which silently beats the tilt effect's inline
-        // transform on every card (tilt targets are a subset of reveal targets).
-        // Dropping the attribute once it has played hands transform back.
-        el.addEventListener('animationend', () => { delete el.dataset.fxReveal; }, { once: true });
+        // owning `transform` - which would beat the tilt effect's inline transform.
+        // 'done' (no animation in CSS) hands transform back. It must NOT delete the
+        // attribute: with it gone, the card's own entrance class (.animate-in etc.)
+        // started over, and observeReveals treated the card as new on the next DOM
+        // mutation - the same card faded in two or three times.
+        // Only the card's OWN reveal counts: animation events bubble up from children.
+        // 'animationcancel' too: a card hidden mid-reveal (its Dashboard tab switched
+        // away) never gets 'animationend', stayed 'in', and replayed on every show.
+        // The timer covers browsers that send neither (throttled background tabs):
+        // the reveal lasts 0.55s plus at most 385ms of stagger.
+        let timer = 0;
+        const finish = () => {
+          window.clearTimeout(timer);
+          el.removeEventListener('animationend', onEnd);
+          el.removeEventListener('animationcancel', onEnd);
+          if (el.dataset.fxReveal === 'in') el.dataset.fxReveal = 'done';
+        };
+        const onEnd = (ev: AnimationEvent) => {
+          if (ev.target === el) finish();
+        };
+        el.addEventListener('animationend', onEnd);
+        el.addEventListener('animationcancel', onEnd);
+        timer = window.setTimeout(finish, 1200);
         // Numbers inside a freshly revealed card count up once.
         el.querySelectorAll?.(COUNTUP_SELECTOR).forEach(n => countUp(n as HTMLElement));
         if (el.matches(COUNTUP_SELECTOR)) countUp(el);
